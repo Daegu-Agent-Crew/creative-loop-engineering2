@@ -8,16 +8,20 @@ const checks = [
   ['paper id', /<meta name="paper-id" content="(?:arxiv|doi|ssrn):[^\"]+">/],
   ['paper date', /<meta name="paper-date" content="\d{4}-\d{2}-\d{2}">/],
   ['deck date', /<meta name="deck-date" content="\d{4}-\d{2}-\d{2}">/],
+  ['authors', /<meta name="paper-authors" content="[^\"]+">/],
+  ['title', /<title>[^<]+<\/title>/],
   ['primary source', /https:\/\/(?:arxiv\.org|doi\.org|papers\.ssrn\.com)\//],
   ['limitations', /하지만 바로 돈을 벌 수 있나|한계/],
   ['not advice', /투자 조언/],
+  ['table or figure citation', /(?:Table|Figure)\s*\d+/],
+  ['exact result number', /(?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?%|0\.\d+)/],
   ['keyboard nav', /ArrowRight/],
   ['mobile viewport', /width=device-width/]
 ];
 const failures = checks.filter(([, re]) => !re.test(html)).map(([name]) => name);
 const slides = [...html.matchAll(/class="([^"]*)"/g)]
   .filter(([, classes]) => classes.split(/\s+/).includes('slide')).length;
-if (slides < 8 || slides > 14) failures.push(`slide count ${slides} (expected 8..14)`);
+if (slides < 9 || slides > 12) failures.push(`slide count ${slides} (expected 9..12)`);
 if (failures.length) {
   console.error(`FAIL ${path.basename(path.dirname(target))}: ${failures.join(', ')}`);
   process.exit(1);

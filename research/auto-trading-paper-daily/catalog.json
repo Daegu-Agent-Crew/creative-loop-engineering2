@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-11-30",
+    "paperId": "arxiv:2611.30584",
+    "title": "Do Candlestick Charts Suffice? The Incremental Economic Value of Technical Indicators in Stock Return Prediction",
+    "titleKo": "캔들차트만으로 충분할까?",
+    "published": "2026-11-23",
+    "authors": "Peng Liu, Yanyan Zheng",
+    "url": "2026-11-30/",
+    "source": "https://arxiv.org/abs/2611.30584"
+  },
+  {
     "date": "2026-11-29",
     "paperId": "arxiv:2610.16524",
     "title": "Reinforcement Learning with Hawkes-Structured Networks for Market Making",
