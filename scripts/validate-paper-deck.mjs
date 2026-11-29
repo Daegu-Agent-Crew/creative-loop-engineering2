@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const target = process.argv[2];
+if (!target) throw new Error('usage: node scripts/validate-paper-deck.mjs <deck/index.html>');
+const html = fs.readFileSync(target, 'utf8');
+const checks = [
+  ['paper id', /<meta name="paper-id" content="(?:arxiv|doi|ssrn):[^\"]+">/],
+  ['paper date', /<meta name="paper-date" content="\d{4}-\d{2}-\d{2}">/],
+  ['deck date', /<meta name="deck-date" content="\d{4}-\d{2}-\d{2}">/],
+  ['primary source', /https:\/\/(?:arxiv\.org|doi\.org|papers\.ssrn\.com)\//],
+  ['limitations', /하지만 바로 돈을 벌 수 있나|한계/],
+  ['not advice', /투자 조언/],
+  ['keyboard nav', /ArrowRight/],
+  ['mobile viewport', /width=device-width/]
+];
+const failures = checks.filter(([, re]) => !re.test(html)).map(([name]) => name);
+const slides = [...html.matchAll(/class="([^"]*)"/g)]
+  .filter(([, classes]) => classes.split(/\s+/).includes('slide')).length;
+if (slides < 8 || slides > 14) failures.push(`slide count ${slides} (expected 8..14)`);
+if (failures.length) {
+  console.error(`FAIL ${path.basename(path.dirname(target))}: ${failures.join(', ')}`);
+  process.exit(1);
+}
+console.log(`PASS ${path.basename(path.dirname(target))}: slides=${slides} source=1 limits=1 mobile=1`);
