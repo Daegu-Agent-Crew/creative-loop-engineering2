@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-01",
+    "paperId": "arxiv:2611.37390",
+    "title": "Don't Model the Price, Model the Investors: Price Forecasting through Agent Role Learning with On-Policy Distillation",
+    "titleKo": "가격 말고 투자자를 모델링하라",
+    "published": "2026-11-27",
+    "authors": "Kelvin J. L. Koa, Ziling Liu, Yuncong Liu, Zhengxi Qian, Shengqiong Wu, Michael Wooldridge, Ke-Wei Huang",
+    "url": "2026-12-01/",
+    "source": "https://arxiv.org/abs/2611.37390"
+  },
+  {
     "date": "2026-11-30",
     "paperId": "arxiv:2611.30584",
     "title": "Do Candlestick Charts Suffice? The Incremental Economic Value of Technical Indicators in Stock Return Prediction",
