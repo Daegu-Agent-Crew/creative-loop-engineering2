@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T21:40:00+09:00",
+ "updated": "2026-11-30T10:20:00+09:00",
  "selfcheck": {
   "ranAt": "2026-10-25 15:30 KST",
   "items": [
@@ -149,7 +149,7 @@
  },
  "improvements": {
   "cycle": "매주 월 10:00",
-  "next": "2026-11-30",
+  "next": "2026-12-07",
   "critic": "고립 비평관(루브릭 판정) + 자동 게이트 + 회장님 종심",
   "history": [
    {
@@ -169,6 +169,12 @@
     "what": "워크스페이스 일일 스냅샷+검증 — scripts/backup-workspace(sha256 manifest·보존14) · 크론 dg1-workspace-backup(07:40) · self-check ⑤ · 자율개선 크론 텔레그램 대상 수리",
     "verdict": "채택 — 게이트 G1-G6 전 통과+고립 비평관 루브릭 5항목 통과(잔여 위험 5건 백로그 승계)",
     "rollback": "git revert 9b74523 + 크론 00445d84 삭제"
+   },
+   {
+    "week": "2026-W49",
+    "what": "백업 강화 2단계 — backup-workspace v2.1(급감 가드 30%↓·심볼릭 링크 dereference·원자적 manifest 쓰기·타깃 소실/끊어진 링크/manifest 손상 FAIL·50MB 상한) · dg1-workspace-backup 실패 알림 배선(announce 전환, 정상 NO_REPLY 억제·FAIL 2회 시 회장님 텔레그램)",
+    "verdict": "수정 판정(고립 비평관 critic-w49) → 지시 6건 반영 후 채택 — 게이트 G1-G9 9/9 통과 + 배선 실증(정상 silent 억제·실패 delivered:true 전송 기록)",
+    "rollback": "git revert 24e5220(워크스페이스 스크립트) + creative-loop-engineering2 해당 커밋 revert + openclaw cron edit 00445d84 --no-deliver"
    }
   ]
  },

@@ -1,0 +1,14 @@
+[배선 테스트] 백업 실패 알림 경로 실증 (2026-W49 자율 개선 — 실제 전송 기록 남기기)
+
+이 잡은 일회성 테스트다. 실제 워크스페이스·실제 백업 디렉터리는 건드리지 않는다.
+
+절차:
+1. 아래 명령을 실행한다(고장 manifest 픽스처 — 의도된 실패 유도):
+   DG_WS_BKDIR=/data/data/com.termux/files/home/.cache/w49-gates/fx-corrupt python3 /data/data/com.termux/files/home/.openclaw/workspace/scripts/backup-workspace
+2. exit 1이면 동일 명령 1회만 재시도(합계 2회).
+3. 2회 모두 FAIL이면 최종 응답으로 아래 2줄을 제출한다(이 응답의 텔레그램 전달이 이 테스트의 목적이다):
+   [배선 테스트] 백업 실패(2회): <FAIL 라인 원문 그대로>
+   이 메시지가 도착하면 백업 크론의 실패 보고 경로(텔레그램)가 정상이다. 실제 백업 상태와 무관(테스트 픽스처 사용).
+4. 환경변수 DG_WS_BKDIR 지정은 이 테스트 지시문이 명시적으로 허용하는 유일한 예외다. 그 외 환경변수·수동 복구·파일 삭제 금지.
+
+attribution: agent:daeguru(cron:dg1-w49-backup-wiring-test)
