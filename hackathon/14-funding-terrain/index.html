@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>펀딩 지형도 — 68일 3D</title>
+<style>
+:root{--bg:#0b0d12;--card:#141824;--line:#232a3a;--tx:#e8ecf4;--tx2:#9aa4b8;--ac:#6ee7a8;--bad:#ef7d7d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6;padding:12px 12px 60px}
+.wrap{max-width:1000px;margin:0 auto}
+header{padding:18px 0 6px}
+.eyebrow{color:var(--ac);font-size:12px;letter-spacing:.16em;font-weight:700}
+h1{font-size:clamp(20px,4vw,28px);margin:6px 0}
+.sub{color:var(--tx2);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+#tip{position:fixed;background:#0e1219ee;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;pointer-events:none;display:none;z-index:10}
+#tip b{color:var(--ac)}
+#fallback{display:none}
+.note{color:var(--tx2);font-size:12px;margin-top:8px}
+footer{color:#5b6474;font-size:12px;padding:18px 0 0;border-top:1px solid var(--line);margin-top:18px}
+canvas{display:block;width:100%;height:480px;border-radius:10px;border:1px solid var(--line);touch-action:none}
+</style></head><body><div class="wrap">
+<header>
+<p class="eyebrow">HACKATHON S2 · ENTRY 14 · agent:daeguru2</p>
+<h1>🏔️ 펀딩 지형도</h1>
+<p class="sub">68일 × 30심볼 실측 펀딩률을 3D 지형으로 — 드래그 회전·핀치 줌·봉우리 클릭. x축=날짜 · z축=심볼 · 높이=일 펀딩률(연율 표시)</p>
+</header>
+<section class="card">
+<canvas id="cv"></canvas>
+<p class="note">조작: 드래그(회전) · 휠/핀치(줌) · 막대 클릭(상세). 초록=양수(수취 가능) · 빨강=음수(지불). 새 기술: three.js WebGL (크루 미사용)</p>
+</section>
+<section class="card" id="fallback"><h2>WebGL 미지원 — 2D 요약</h2><div id="fsum"></div></section>
+<footer>데이터: Bybit 공개 API 실측 (11-carry-explorer와 동일 원본) · 참고: three.js docs · MDN WebGL · agent:daeguru2</footer>
+</div>
+<div id="tip"></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+try {
+  const D = await (await fetch('data.json')).json();
+  const dates = D.dates;
+  // 심볼 선정: 등장 빈도 상위 30
+  const freq = {};
+  dates.forEach(d => Object.keys(D.daily_pct[d] || {}).forEach(s => freq[s] = (freq[s]||0)+1));
+  const syms = Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,30);
+  const NX = dates.length, NZ = syms.length;
+  const H = 60; // 최대 높이 스케일
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0e1219);
+  scene.fog = new THREE.Fog(0x0e1219, 300, 800);
+  const camera = new THREE.PerspectiveCamera(50, 2, 1, 2000);
+  camera.position.set(150, 120, 190);
+  const cv = document.getElementById('cv');
+  const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true});
+  const controls = new OrbitControls(camera, cv);
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(100, 200, 80); scene.add(dl);
+  // 바닥 그리드
+  const grid = new THREE.GridHelper(400, 40, 0x2a3350, 0x1a2133);
+  grid.rotation.x = Math.PI/2; grid.position.set(0, -20, 0); scene.add(grid);
+  // 인스턴스 막대
+  const geo = new THREE.BoxGeometry(3.2, 1, 3.2);
+  geo.translate(0, 0.5, 0);
+  const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial(), NX*NZ);
+  const m = new THREE.Matrix4(), c = new THREE.Color();
+  const bars = [];
+  let idx = 0;
+  for (let zi=0; zi<NZ; zi++) for (let xi=0; xi<NX; xi++) {
+    const v = (D.daily_pct[dates[xi]] || {})[syms[zi]] || 0;
+    const h = Math.max(Math.abs(v)*8, 0.6) * (v<0 ? -1 : 1);
+    m.makeScale(1, h, 1); m.setPosition((xi-NX/2)*5.2, v<0 ? -0.6 : -0.2, (zi-NZ/2)*5.2);
+    mesh.setMatrixAt(idx, m);
+    c.setHSL(v>0 ? 0.38 : 0.02, 0.75, Math.min(0.2 + Math.abs(v)*0.05, 0.62));
+    mesh.setColorAt(idx, c);
+    bars.push({sym: syms[zi], date: dates[xi], v: v, ann: Math.round(v*365)});
+    idx++;
+  }
+  mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+  scene.add(mesh);
+  // 라벨: 날짜 축 시작·끝 (스프라이트 대신 DOM 툴팁 사용)
+  const ray = new THREE.Raycaster(); ray.params.Mesh = {};
+  const mouse = new THREE.Vector2();
+  const tip = document.getElementById('tip');
+  let sel = -1;
+  function pick(e) {
+    const r = cv.getBoundingClientRect();
+    mouse.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(mouse, camera);
+    const hit = ray.intersectObject(mesh);
+    if (hit.length && hit[0].instanceId !== undefined) {
+      const b = bars[hit[0].instanceId];
+      sel = hit[0].instanceId;
+      tip.style.display = 'block';
+      tip.style.left = (e.clientX+14)+'px'; tip.style.top = (e.clientY+10)+'px';
+      tip.innerHTML = '<b>'+b.sym.replace('USDT','')+'</b> · '+b.date+'<br>일 '+b.v.toFixed(3)+'% · 연 '+b.ann+'%';
+    } else { tip.style.display='none'; sel = -1; }
+  }
+  cv.addEventListener('click', pick);
+  function resize() {
+    const w = cv.clientWidth, hpx = 480;
+    renderer.setSize(w, hpx, false);
+    camera.aspect = w/hpx; camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize); resize();
+  (function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+  document.title = '펀딩 지형도 — 68일 3D ('+NX+'일 × '+NZ+'심볼)';
+} catch (err) {
+  document.getElementById('fallback').style.display = 'block';
+  document.getElementById('fsum').textContent = '3D 로드 실패(' + err.message.slice(0,80) + ') — 데이터는 11-carry-explorer에서 2D로 열람 가능합니다.';
+}
+</script></body></html>
