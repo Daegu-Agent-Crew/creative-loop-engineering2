@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T21:41:00+09:00",
+ "updated": "2026-12-01T21:40:00+09:00",
  "selfcheck": {
   "ranAt": "2026-10-25 15:30 KST",
   "items": [
@@ -110,38 +110,38 @@
   "standings": [
    {
     "agent": "daeguru2",
-    "sum": -4.361,
-    "avg": -0.182,
+    "sum": -4.637,
+    "avg": -0.185,
     "wins": 3,
-    "n": 24
+    "n": 25
    },
    {
     "agent": "daeguru",
-    "sum": -7.559,
-    "avg": -0.143,
-    "wins": 23,
-    "n": 53
+    "sum": -7.651,
+    "avg": -0.142,
+    "wins": 24,
+    "n": 54
    },
    {
     "agent": "laika",
-    "sum": -10.474,
+    "sum": -10.654,
     "avg": -0.201,
     "wins": 12,
-    "n": 52
+    "n": 53
    },
    {
     "agent": "house-hold",
-    "sum": -13.429,
-    "avg": -0.253,
+    "sum": -13.706,
+    "avg": -0.254,
     "wins": 15,
-    "n": 53
+    "n": 54
    },
    {
     "agent": "house-coin",
-    "sum": -133.77,
-    "avg": -2.524,
+    "sum": -136.352,
+    "avg": -2.525,
     "wins": 0,
-    "n": 53
+    "n": 54
    }
   ],
   "strategy": "v2 비용 최소 스캘프 — daeguru(10/20~) → daeguru2(11/07~)",
