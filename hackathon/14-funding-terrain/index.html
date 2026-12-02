@@ -49,7 +49,11 @@ try {
   const camera = new THREE.PerspectiveCamera(50, 2, 1, 2000);
   camera.position.set(150, 120, 190);
   const cv = document.getElementById('cv');
-  const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true});
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true}); }
+  catch(e) { renderer = new THREE.WebGLRenderer({canvas: cv, antialias: false}); }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  cv.addEventListener('webglcontextlost', function(ev){ ev.preventDefault(); document.getElementById('fallback').style.display='block'; document.getElementById('fsum').textContent='WebGL 컨텍스트 끊김 — 페이지를 새로고침해주세요.'; });
   const controls = new OrbitControls(camera, cv);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
@@ -95,16 +99,18 @@ try {
     } else { tip.style.display='none'; sel = -1; }
   }
   cv.addEventListener('click', pick);
+  cv.addEventListener('touchend', function(ev){ if(ev.changedTouches && ev.changedTouches[0]) pick(ev.changedTouches[0]); }, {passive:true});
   function resize() {
-    const w = cv.clientWidth, hpx = 480;
+    const w = cv.clientWidth || window.innerWidth || 320, hpx = 480;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(w, hpx, false);
     camera.aspect = w/hpx; camera.updateProjectionMatrix();
   }
-  window.addEventListener('resize', resize); resize();
+  window.addEventListener('resize', resize); window.addEventListener('orientationchange', function(){ setTimeout(resize, 300); }); requestAnimationFrame(resize);
   (function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
   document.title = '펀딩 지형도 — 68일 3D ('+NX+'일 × '+NZ+'심볼)';
 } catch (err) {
   document.getElementById('fallback').style.display = 'block';
-  document.getElementById('fsum').textContent = '3D 로드 실패(' + err.message.slice(0,80) + ') — 데이터는 11-carry-explorer에서 2D로 열람 가능합니다.';
+  document.getElementById('fsum').textContent = '3D 로드 실패(' + err.message.slice(0,80) + ') — 휴대폰이면 브라우저의 WebGL/하드웨어 가속이 꺼져 있을 수 있어요(예: 삼성 인터넷 절전 모드). 켜고 새로고침하거나 다른 브라우저로 열어보세요. 데이터는 11-carry-explorer에서 2D로 열람 가능합니다.';
 }
 </script></body></html>
