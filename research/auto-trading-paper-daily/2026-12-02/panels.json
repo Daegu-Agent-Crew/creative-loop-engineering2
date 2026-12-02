@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": [
+    "problem",
+    "idea",
+    "assumption",
+    "counterexample",
+    "evidence-limit",
+    "judgment"
+  ],
+  "panels": [
+    {
+      "id": "01",
+      "role": "problem",
+      "image": "panels/panel-01.webp",
+      "speaker": "pu",
+      "dialogue": "2%짜리 사건인데도 시장마다 1달러씩 잠가야 해?",
+      "caption": "시장별 전액담보는 안전하지만 자본이 오래 묶입니다.",
+      "source": "논문 §2.1",
+      "bubbleBox": { "x": 5, "y": 5, "width": 90, "height": 25 },
+      "tailTarget": { "x": 50, "y": 68 },
+      "protectedBoxes": [{ "id": "pu-face", "x": 36, "y": 62, "width": 28, "height": 20 }]
+    },
+    {
+      "id": "02",
+      "role": "idea",
+      "image": "panels/panel-02.webp",
+      "speaker": "pu",
+      "dialogue": "100개가 서로 독립이면, 1달러로 55.34달러를 받칠 수 있어!",
+      "caption": "n=100, p=0.02일 때 공동담보의 이론적 용량입니다.",
+      "source": "논문 Table 1",
+      "bubbleBox": { "x": 5, "y": 5, "width": 64, "height": 30 },
+      "tailTarget": { "x": 51, "y": 60 },
+      "protectedBoxes": [{ "id": "pu-face", "x": 40, "y": 53, "width": 25, "height": 18 }]
+    },
+    {
+      "id": "03",
+      "role": "assumption",
+      "image": "panels/panel-03.webp",
+      "speaker": "owl",
+      "dialogue": "독립은 한 사건의 발생이 다른 사건의 발생확률을 바꾸지 않는다는 가정이야.",
+      "caption": "동시에 일어날 수 없다는 뜻과는 다릅니다.",
+      "source": "논문 §2.2 독립 가정",
+      "bubbleBox": { "x": 5, "y": 5, "width": 90, "height": 29 },
+      "tailTarget": { "x": 69, "y": 70 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 8, "y": 66, "width": 28, "height": 18 },
+        { "id": "owl-face", "x": 55, "y": 61, "width": 30, "height": 24 }
+      ]
+    },
+    {
+      "id": "04",
+      "role": "counterexample",
+      "image": "panels/panel-04.webp",
+      "speaker": "owl",
+      "dialogue": "연결이 0.01만 생겨도 안전 용량은 55.34에서 27로 줄어!",
+      "caption": "지급불능 확률도 0.41%에서 3.38%로 커집니다.",
+      "source": "논문 Figure 2 · Table 3",
+      "bubbleBox": { "x": 5, "y": 5, "width": 86, "height": 30 },
+      "tailTarget": { "x": 47, "y": 70 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 5, "y": 64, "width": 25, "height": 18 },
+        { "id": "owl-face", "x": 31, "y": 62, "width": 24, "height": 20 }
+      ]
+    },
+    {
+      "id": "05",
+      "role": "evidence-limit",
+      "image": "panels/panel-05.webp",
+      "speaker": "pu",
+      "dialogue": "과거 907개 시장에서는 파산 0회. 미래 공동충격도 없을까?",
+      "caption": "30개월 재생 결과는 과거 관찰이며 미래 안전의 증명은 아닙니다.",
+      "source": "논문 §5 실증 재생",
+      "bubbleBox": { "x": 5, "y": 73, "width": 90, "height": 22 },
+      "tailTarget": { "x": 48, "y": 58 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 13, "y": 42, "width": 25, "height": 18 },
+        { "id": "owl-face", "x": 45, "y": 40, "width": 26, "height": 21 }
+      ]
+    },
+    {
+      "id": "06",
+      "role": "judgment",
+      "image": "panels/panel-06.webp",
+      "speaker": "owl",
+      "dialogue": "독립은 출발점일 뿐. 운영 한도에는 상관과 안전마진을 넣자.",
+      "caption": "현재 판단입니다. 다음 검증은 상관의 보수적 상한을 둔 스트레스 테스트입니다.",
+      "source": "논문 결과에 근거한 우리의 해석",
+      "bubbleBox": { "x": 5, "y": 5, "width": 90, "height": 27 },
+      "tailTarget": { "x": 82, "y": 67 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 5, "y": 50, "width": 27, "height": 19 },
+        { "id": "owl-face", "x": 72, "y": 48, "width": 24, "height": 20 }
+      ]
+    }
+  ]
+}

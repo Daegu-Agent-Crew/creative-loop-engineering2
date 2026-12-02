@@ -1,0 +1,28 @@
+{
+  "version": "market-lab-v1",
+  "referenceImage": "market-lab-v1.webp",
+  "referenceSha256": "d02a805096387deca310ea04546d334e48328f618bcc4dedc6f72f4f5e342f55",
+  "generationRule": "매일 이 참조 이미지를 실제 이미지 입력으로 전달하고 얼굴, 비율, 색, 의상, 식별점을 유지한다. 배경과 행동만 바꾼다.",
+  "characters": [
+    {
+      "id": "pu",
+      "name": "금고지기 푸",
+      "lockedTraits": [
+        "민트색 둥근 로봇",
+        "검은 얼굴 화면",
+        "머리 위 구형 안테나",
+        "가슴의 금색 금고 바퀴 문양"
+      ]
+    },
+    {
+      "id": "owl",
+      "name": "위험검사관 올빼미",
+      "lockedTraits": [
+        "갈색 부엉이",
+        "큰 원형 안경",
+        "짙은 초록 망토",
+        "금색 원형 브로치"
+      ]
+    }
+  ]
+}
