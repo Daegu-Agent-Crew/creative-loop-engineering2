@@ -25,6 +25,7 @@ canvas{display:block;width:100%;height:480px;border-radius:10px;border:1px solid
 </header>
 <section class="card">
 <canvas id="cv"></canvas>
+<p class="note" id="st">로딩…</p>
 <p class="note">조작: 드래그(회전) · 휠/핀치(줌) · 막대 클릭(상세). 초록=양수(수취 가능) · 빨강=음수(지불). 새 기술: three.js WebGL (크루 미사용)</p>
 </section>
 <section class="card" id="fallback"><h2>3D 대신 2D 요약 히트맵</h2><div id="fsum"></div></section>
@@ -32,9 +33,14 @@ canvas{display:block;width:100%;height:480px;border-radius:10px;border:1px solid
 </div>
 <div id="tip"></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from './vendor/three.module.js';
+import { OrbitControls } from './vendor/addons/controls/OrbitControls.js';
+document.addEventListener('DOMContentLoaded', () => {});
+const st = document.getElementById('st');
+const setSt = t => { if (st) st.textContent = t; };
+setSt('라이브러리 로드됨');
 const D = await (await fetch('data.json')).json();
+setSt('데이터 로드됨');
 const dates = D.dates;
 // 심볼 선정: 등장 빈도 상위 30
 const freq = {};
@@ -84,6 +90,7 @@ try {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   cv.addEventListener('webglcontextlost', function(ev){ ev.preventDefault(); document.getElementById('fallback').style.display='block'; document.getElementById('fsum').textContent='WebGL 컨텍스트 끊김 — 페이지를 새로고침해주세요.'; });
   const controls = new OrbitControls(camera, cv);
+  setSt('WebGL 렌더러 준비 완료');
   controls.enableDamping = true; controls.dampingFactor = 0.08;
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
   const dl = new THREE.DirectionalLight(0xffffff, 1.1); dl.position.set(100, 200, 80); scene.add(dl);
@@ -137,6 +144,7 @@ try {
   }
   window.addEventListener('resize', resize); window.addEventListener('orientationchange', function(){ setTimeout(resize, 300); }); requestAnimationFrame(resize);
   (function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+  setSt('3D 렌더링 중 — 드래그로 회전, 막대 탭으로 상세');
   document.title = '펀딩 지형도 — 68일 3D ('+NX+'일 × '+NZ+'심볼)';
 } catch (err) {
   draw2D(err.message.slice(0, 80));
