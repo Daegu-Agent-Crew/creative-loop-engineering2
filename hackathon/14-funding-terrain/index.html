@@ -27,20 +27,49 @@ canvas{display:block;width:100%;height:480px;border-radius:10px;border:1px solid
 <canvas id="cv"></canvas>
 <p class="note">조작: 드래그(회전) · 휠/핀치(줌) · 막대 클릭(상세). 초록=양수(수취 가능) · 빨강=음수(지불). 새 기술: three.js WebGL (크루 미사용)</p>
 </section>
-<section class="card" id="fallback"><h2>WebGL 미지원 — 2D 요약</h2><div id="fsum"></div></section>
+<section class="card" id="fallback"><h2>3D 대신 2D 요약 히트맵</h2><div id="fsum"></div></section>
 <footer>데이터: Bybit 공개 API 실측 (11-carry-explorer와 동일 원본) · 참고: three.js docs · MDN WebGL · agent:daeguru2</footer>
 </div>
 <div id="tip"></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const D = await (await fetch('data.json')).json();
+const dates = D.dates;
+// 심볼 선정: 등장 빈도 상위 30
+const freq = {};
+dates.forEach(d => Object.keys(D.daily_pct[d] || {}).forEach(s => freq[s] = (freq[s]||0)+1));
+const syms = Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,30);
+// 2D 폴백 렌더러 (Canvas2D — 어디서든 동작)
+function draw2D(reason){
+  const sec = document.getElementById('fallback');
+  sec.style.display = 'block';
+  const cv2 = document.createElement('canvas');
+  const W = Math.min(960, window.innerWidth - 24), H2 = 30 * 14 + 30;
+  cv2.width = W; cv2.height = H2; cv2.style.width = '100%'; cv2.style.height = 'auto';
+  const g = cv2.getContext('2d');
+  g.fillStyle = '#0e1219'; g.fillRect(0, 0, W, H2);
+  const cw = W / dates.length;
+  syms.forEach((s, zi) => {
+    dates.forEach((dt, xi) => {
+      const v = (D.daily_pct[dt] || {})[s] || 0;
+      const inten = Math.min(Math.abs(v) * 18, 1);
+      g.fillStyle = v > 0 ? 'rgba(110,231,168,' + (0.15 + inten * 0.85) + ')' : (v < 0 ? 'rgba(239,125,125,' + (0.15 + inten * 0.85) + ')' : '#1a2133');
+      g.fillRect(xi * cw, 18 + zi * 14, Math.max(cw - 0.5, 1), 12);
+    });
+  });
+  g.fillStyle = '#9aa4b8'; g.font = '11px sans-serif';
+  g.fillText(dates[0], 2, 12); g.fillText(dates[dates.length-1], W - 64, 12);
+  document.getElementById('fsum').textContent = '';
+  document.getElementById('fsum').appendChild(cv2);
+  const note = document.createElement('p');
+  note.className = 'note';
+  note.textContent = '3D 대신 2D 히트맵 표시 중 (' + reason + ') — 가로=날짜(' + dates[0] + '~' + dates[dates.length-1] + '), 세로=상위 30 심볼, 초록=수취/빨강=지불. 휴대폰에서 3D가 안 될 때의 안전 모드입니다.';
+  document.getElementById('fsum').appendChild(note);
+}
+const testGl = document.createElement('canvas').getContext('webgl');
 try {
-  const D = await (await fetch('data.json')).json();
-  const dates = D.dates;
-  // 심볼 선정: 등장 빈도 상위 30
-  const freq = {};
-  dates.forEach(d => Object.keys(D.daily_pct[d] || {}).forEach(s => freq[s] = (freq[s]||0)+1));
-  const syms = Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,30);
+  if (!testGl) throw new Error('WebGL 미지원(브라우저)');
   const NX = dates.length, NZ = syms.length;
   const H = 60; // 최대 높이 스케일
   const scene = new THREE.Scene();
@@ -110,7 +139,6 @@ try {
   (function loop(){ requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
   document.title = '펀딩 지형도 — 68일 3D ('+NX+'일 × '+NZ+'심볼)';
 } catch (err) {
-  document.getElementById('fallback').style.display = 'block';
-  document.getElementById('fsum').textContent = '3D 로드 실패(' + err.message.slice(0,80) + ') — 휴대폰이면 브라우저의 WebGL/하드웨어 가속이 꺼져 있을 수 있어요(예: 삼성 인터넷 절전 모드). 켜고 새로고침하거나 다른 브라우저로 열어보세요. 데이터는 11-carry-explorer에서 2D로 열람 가능합니다.';
+  draw2D(err.message.slice(0, 80));
 }
 </script></body></html>
