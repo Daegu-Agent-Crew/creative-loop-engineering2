@@ -55,8 +55,12 @@ await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror
 
 let sequence = 0;
 const pending = new Map();
+const consoleErrors = [];
+const pageErrors = [];
 socket.onmessage = ({ data }) => {
   const message = JSON.parse(data);
+  if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') consoleErrors.push(message.params.args.map((arg) => arg.value || arg.description).join(' '));
+  if (message.method === 'Runtime.exceptionThrown') pageErrors.push(message.params.exceptionDetails.text);
   if (!message.id || !pending.has(message.id)) return;
   const { resolve, reject } = pending.get(message.id);
   pending.delete(message.id);
@@ -68,13 +72,19 @@ const send = (method, params = {}) => new Promise((resolve, reject) => {
   socket.send(JSON.stringify({ id, method, params }));
 });
 
-const widths = [360, 390, 768];
+const viewports = [
+  { width: 360, height: 844 },
+  { width: 390, height: 844 },
+  { width: 768, height: 844 },
+  { width: 1440, height: 900 }
+];
 const results = [];
 try {
   await send('Page.enable');
   await send('Runtime.enable');
-  for (const width of widths) {
-    await send('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: width <= 390 });
+  for (const viewport of viewports) {
+    const { width, height } = viewport;
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width <= 390 });
     await send('Page.navigate', { url });
     await new Promise((resolve) => setTimeout(resolve, 700));
     const audit = await send('Runtime.evaluate', {
@@ -114,7 +124,7 @@ try {
         };
       })()`
     });
-    results.push({ width, ...audit.result.value });
+    results.push({ width, height, ...audit.result.value });
   }
 } finally {
   socket.close();
@@ -126,8 +136,8 @@ try {
 const bad = results.filter((result) =>
   result.panels !== 6 || result.bubbles !== 6 || !result.imagesReady || result.overflowPx !== 0 || result.minBubbleFont < 16 || !result.insideArt || !result.protectedClear
 );
-if (bad.length) {
-  console.error(`FAIL layout: ${JSON.stringify(bad)}`);
+if (bad.length || consoleErrors.length || pageErrors.length) {
+  console.error(`FAIL layout: ${JSON.stringify({ bad, consoleErrors, pageErrors })}`);
   process.exit(1);
 }
-console.log(`PASS layout: ${results.map((result) => `${result.width}px overflow=${result.overflowPx} font=${result.minBubbleFont} inside=${result.insideArt} protected=${result.protectedClear}`).join(' | ')}`);
+console.log(`PASS layout: ${results.map((result) => `${result.width}x${result.height} overflow=${result.overflowPx} font=${result.minBubbleFont} inside=${result.insideArt} protected=${result.protectedClear}`).join(' | ')} console=0 page=0`);

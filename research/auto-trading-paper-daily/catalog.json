@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-04",
+    "paperId": "arxiv:2612.02319",
+    "title": "Options Flow in Spot Crypto ETFs Does Not Predict the Weekend: A Pre-Specified Null, a Contrarian Lead, and a Frozen Forward Test",
+    "titleKo": "금요일 옵션 흐름은 주말 코인을 맞힐까?",
+    "published": "2026-12-01",
+    "authors": "Henry Zhang",
+    "url": "2026-12-04/",
+    "comic": "2026-12-04/comic.html",
+    "source": "https://arxiv.org/abs/2612.02319"
+  },
+  {
     "date": "2026-12-02",
     "paperId": "arxiv:2611.41626",
     "title": "A Portfolio Underwriting AMM for Tail Liquidity in Rare-Event Prediction Markets",
