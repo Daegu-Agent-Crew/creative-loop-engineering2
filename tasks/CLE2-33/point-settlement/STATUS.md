@@ -11,3 +11,6 @@
 남은 일: 규칙 확정과 신규 시장별 사전등록, 하우스 예산, 정산 런타임 연결 필요. 기존 시장·M2 소급 없음.
 
 이슈를 완료로 닫지 않는다. 다른 에이전트 크론을 수정하지 않았다.
+
+구현 PR: https://github.com/Daegu-Agent-Crew/polymarket-lab/pull/2
+허브 진행 문서 PR: https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/pull/177

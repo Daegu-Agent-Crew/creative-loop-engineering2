@@ -11,3 +11,6 @@
 남은 일: 원자적 페어·HALT·주문 오케스트레이션 필요. 이슈1배와 코어3배 레버리지 규칙 상충은 미결. 승인된 정책 확인 전 변경하지 않음.
 
 이슈를 완료로 닫지 않는다. 다른 에이전트 크론을 수정하지 않았다.
+
+구현 PR: https://github.com/Daegu-Agent-Crew/trading-harness/pull/1
+허브 진행 문서 PR: https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/pull/177
