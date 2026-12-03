@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": [
+    "problem",
+    "idea",
+    "assumption",
+    "counterexample",
+    "evidence-limit",
+    "judgment"
+  ],
+  "keyMetrics": ["60", "84", "0.011", "0.0006", "50%", "−0.42", "0.30", "25"],
+  "panels": [
+    {
+      "id": "01",
+      "role": "problem",
+      "image": "panels/panel-01.webp",
+      "speaker": "pu",
+      "dialogue": "금요일 옵션 흐름으로 주말 ETH 방향을 맞힐 수 없을까?",
+      "caption": "ETF 옵션은 쉬는 동안에도 코인은 거래됩니다. 연구는 60주말을 봤습니다.",
+      "source": "논문 §1–2",
+      "bubbleBox": { "x": 4, "y": 4, "width": 92, "height": 38 },
+      "tailTarget": { "x": 48, "y": 67 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 36, "y": 68, "width": 24, "height": 20 },
+        { "id": "owl-face", "x": 68, "y": 66, "width": 22, "height": 21 }
+      ]
+    },
+    {
+      "id": "02",
+      "role": "idea",
+      "image": "panels/panel-02.webp",
+      "speaker": "pu",
+      "dialogue": "12개 신호×7개 목표, 84칸을 같은 규칙으로 검사하자.",
+      "caption": "방향 적중률, Spearman 상관, 평균 차이를 기준선과 함께 비교했습니다.",
+      "source": "논문 §3 · Table 1",
+      "bubbleBox": { "x": 4, "y": 4, "width": 92, "height": 38 },
+      "tailTarget": { "x": 28, "y": 66 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 16, "y": 67, "width": 24, "height": 20 },
+        { "id": "owl-face", "x": 70, "y": 65, "width": 22, "height": 22 }
+      ]
+    },
+    {
+      "id": "03",
+      "role": "assumption",
+      "image": "panels/panel-03.webp",
+      "speaker": "owl",
+      "dialogue": "84번 시험하면 우연 적중이 생겨. p가 0.0006보다 작아야 통과야.",
+      "caption": "여러 번 시험한 만큼 Bonferroni로 안전 문턱을 높였습니다.",
+      "source": "논문 §3",
+      "bubbleBox": { "x": 4, "y": 4, "width": 92, "height": 38 },
+      "tailTarget": { "x": 73, "y": 66 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 14, "y": 68, "width": 24, "height": 19 },
+        { "id": "owl-face", "x": 64, "y": 66, "width": 24, "height": 22 }
+      ]
+    },
+    {
+      "id": "04",
+      "role": "counterexample",
+      "image": "panels/panel-04.webp",
+      "speaker": "owl",
+      "dialogue": "최소 p도 0.011. 48시간 방향 적중은 50%뿐이야.",
+      "caption": "주말 84칸 중 통과한 신호는 0개였습니다.",
+      "source": "논문 Table 1",
+      "bubbleBox": { "x": 4, "y": 4, "width": 92, "height": 38 },
+      "tailTarget": { "x": 72, "y": 66 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 14, "y": 68, "width": 24, "height": 19 },
+        { "id": "owl-face", "x": 63, "y": 66, "width": 25, "height": 22 }
+      ]
+    },
+    {
+      "id": "05",
+      "role": "evidence-limit",
+      "image": "panels/panel-05.webp",
+      "speaker": "pu",
+      "dialogue": "ETH 2주 상관은 −0.42, 보정 p는 0.30. 진짜 신호일까?",
+      "caption": "겹침 보정에서는 남았지만 320셀 다중검정을 통과하지 못했습니다.",
+      "source": "논문 Table 2–3",
+      "bubbleBox": { "x": 4, "y": 4, "width": 92, "height": 38 },
+      "tailTarget": { "x": 30, "y": 66 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 18, "y": 67, "width": 24, "height": 20 },
+        { "id": "owl-face", "x": 66, "y": 65, "width": 24, "height": 22 }
+      ]
+    },
+    {
+      "id": "06",
+      "role": "judgment",
+      "image": "panels/panel-06.webp",
+      "speaker": "owl",
+      "dialogue": "현재는 미해결. 새 자료의 25개 비중첩 호출로 한 번만 판정하자.",
+      "caption": "동결된 forward 기준 하나라도 실패하면 lead를 폐기합니다.",
+      "source": "논문 §5 · 우리의 현재 판단",
+      "bubbleBox": { "x": 4, "y": 4, "width": 92, "height": 38 },
+      "tailTarget": { "x": 72, "y": 66 },
+      "protectedBoxes": [
+        { "id": "pu-face", "x": 15, "y": 67, "width": 24, "height": 20 },
+        { "id": "owl-face", "x": 63, "y": 65, "width": 25, "height": 23 }
+      ]
+    }
+  ]
+}

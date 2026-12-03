@@ -18,8 +18,6 @@ const basicChecks = [
   ['question', /없을까\?/],
   ['current judgment', /현재 판단/],
   ['not advice', /투자 조언/],
-  ['key capacity', /55\.34/],
-  ['correlation stress', /0\.41%에서 3\.38%/],
   ['minimum bubble font', /\.speech\{[^}]*font-size:clamp\(16px/],
   ['HTML bubble tail', /<svg class="tail"/]
 ];
@@ -30,6 +28,13 @@ if (/\.art\{[^}]*background-image/.test(html)) failures.push('sprite background 
 const panelDataPath = path.resolve(comicDir, meta('panel-data') || 'panels.json');
 if (!fs.existsSync(panelDataPath)) failures.push('panels.json');
 const panelData = fs.existsSync(panelDataPath) ? JSON.parse(fs.readFileSync(panelDataPath, 'utf8')) : { panels: [] };
+if (!Array.isArray(panelData.keyMetrics) || panelData.keyMetrics.length < 2) {
+  failures.push('key metrics');
+} else {
+  for (const metric of panelData.keyMetrics) {
+    if (!html.includes(String(metric))) failures.push(`key metric missing: ${metric}`);
+  }
+}
 const expectedArc = ['problem', 'idea', 'assumption', 'counterexample', 'evidence-limit', 'judgment'];
 if (JSON.stringify(panelData.storyArc) !== JSON.stringify(expectedArc)) failures.push('story arc');
 if (panelData.panels.length !== 6) failures.push(`panel data count ${panelData.panels.length} (expected 6)`);
