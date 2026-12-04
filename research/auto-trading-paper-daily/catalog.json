@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-05",
+    "paperId": "arxiv:2612.05866",
+    "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
+    "titleKo": "같은 AI가 시장을 더 빠르고 더 위험하게 만들까?",
+    "published": "2026-12-03",
+    "authors": "Yiyao Yang",
+    "url": "2026-12-05/",
+    "comic": "2026-12-05/comic.html",
+    "source": "https://arxiv.org/abs/2612.05866"
+  },
+  {
     "date": "2026-12-04",
     "paperId": "arxiv:2612.02319",
     "title": "Options Flow in Spot Crypto ETFs Does Not Predict the Weekend: A Pre-Specified Null, a Contrarian Lead, and a Frozen Forward Test",
