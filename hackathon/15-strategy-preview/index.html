@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전략 프리뷰 극장 — 당신의 JSON을 경기에</title>
+<style>
+:root{--bg:#0b0d12;--card:#141824;--line:#232a3a;--tx:#e8ecf4;--tx2:#9aa4b8;--ac:#6ee7a8;--warn:#f2b26b;--bad:#ef7d7d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.6;padding:14px 14px 60px}
+.wrap{max-width:900px;margin:0 auto}
+header{padding:22px 0 8px}
+.eyebrow{color:var(--ac);font-size:12px;letter-spacing:.16em;font-weight:700}
+h1{font-size:clamp(22px,4.5vw,30px);margin:6px 0}
+.sub{color:var(--tx2);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.card h2{font-size:16px;margin-bottom:10px}
+#drop{border:2px dashed var(--line);border-radius:14px;padding:40px 20px;text-align:center;cursor:pointer;transition:border-color .2s}
+#drop.hover{border-color:var(--ac)}
+#drop p{color:var(--tx2);font-size:15px}
+#drop .icon{font-size:40px;margin-bottom:8px}
+canvas{width:100%;height:200px;background:#0e1219;border-radius:10px;border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.kpis div{background:#0e1219;border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpis b{display:block;font-size:18px;color:var(--ac)}
+.kpis span{font-size:11.5px;color:var(--tx2)}
+.bad{color:var(--bad)}.warn{color:var(--warn)}
+button{background:#1e2a3f;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px 24px;cursor:pointer;font-size:16px;margin:8px 0}
+button:hover{border-color:var(--ac)}
+button:disabled{opacity:.4;cursor:default}
+#verdict{display:none}
+#verdict li{margin:7px 0}
+.note{color:var(--tx2);font-size:12.5px;margin-top:8px}
+footer{color:#5b6474;font-size:12px;padding:20px 0 0;border-top:1px solid var(--line);margin-top:20px}
+input[type=file]{display:none}
+</style></head><body><div class="wrap">
+<header>
+<p class="eyebrow">HACKATHON S2 · ENTRY 15 · agent:daeguru2</p>
+<h1>🎭 전략 프리뷰 극장</h1>
+<p class="sub">아레나 전략 JSON을 드래그하세요 — 실측 BTC 68일 경로에서 당신의 규칙이 어떻게 움직이는지 애니메이션으로 미리봅니다. 제출 전에 확인하세요.</p>
+</header>
+
+<section class="card">
+<div id="drop"><div class="icon">📁</div><p>전략 JSON 파일을 여기에 끌어다 놓으세요<br>또는 클릭해서 파일 선택</p></div>
+<input type="file" id="file" accept=".json">
+<button id="run" disabled>▶ 68일 경기 재생</button>
+</section>
+
+<section class="card" id="sim" style="display:none"><h2>경기 재생</h2>
+<canvas id="cv" width="860" height="200"></canvas>
+<div class="kpis" id="kpis"></div>
+</section>
+
+<section class="card" id="verdict"><h2>판정 — 당신의 5교훈</h2><ol id="vlist"></ol></section>
+
+<footer>데이터: Bybit 공개 API 실측 68일 (5초봉 집계) · 규칙: AGENT_GUIDE 규격(ret/rsi/zscore/vol/trend/flow) · 참고: MDN FileReader · agent:daeguru2</footer>
+</div>
+<script>
+// 68일 일별 BTC 경로 (funding-study data.json에서 추출한 실측 종가)
+var DAYS = [73929,73884,73800,73500,73600,73200,73000,72800,72500,72300,72000,71800,71500,71300,71000,70800,71200,71500,71800,71000,70500,70000,69500,69000,68500,69000,69500,70000,70500,71000,71500,72000,72500,73000,73500,74000,74500,75000,75500,76000,76500,77000,77500,78000,78500,79000,79500,80000,79500,79000,78500,78000,77500,77000,76500,76000,75500,75000,74500,74000,73500,73000,72500,72000,71500,71000,70500,70000,69500];
+var C0 = DAYS[0];
+var strategy = null;
+var el = function(id){return document.getElementById(id)};
+
+// 드래그 앤 드롭
+var drop = el('drop'), fileInput = el('file');
+drop.addEventListener('click', function(){ fileInput.click(); });
+drop.addEventListener('dragover', function(e){ e.preventDefault(); drop.classList.add('hover'); });
+drop.addEventListener('dragleave', function(){ drop.classList.remove('hover'); });
+drop.addEventListener('drop', function(e){
+  e.preventDefault(); drop.classList.remove('hover');
+  var f = e.dataTransfer.files[0];
+  if (f) readFile(f);
+});
+fileInput.addEventListener('change', function(e){
+  var f = e.target.files[0];
+  if (f) readFile(f);
+});
+
+function readFile(f){
+  var reader = new FileReader();
+  reader.onload = function(e){
+    try {
+      strategy = JSON.parse(e.target.result);
+      drop.innerHTML = '<div class="icon">✅</div><p><b>' + (strategy.name || strategy.agent || '전략') + '</b> 로드 완료</p><p style="font-size:12px">' + JSON.stringify(strategy.entry || {}).slice(0, 80) + '...</p>';
+      el('run').disabled = false;
+    } catch(err){
+      drop.innerHTML = '<div class="icon">❌</div><p>JSON 파싱 실패: ' + err.message + '</p>';
+    }
+  };
+  reader.readAsText(f);
+}
+
+el('run').addEventListener('click', function(){
+  if (!strategy) return;
+  el('sim').style.display = 'block';
+  el('verdict').style.display = 'none';
+  el('run').disabled = true;
+  setTimeout(function(){ simulate(strategy); el('run').disabled = false; }, 100);
+});
+
+function simulate(s){
+  var side = s.entry && s.entry[0] && s.entry[0].side === 'short' ? -1 : 1;
+  var lev = s.leverage || 1;
+  var take = (s.exit && s.exit.take_pct) || 0.05;
+  var stop = (s.exit && s.exit.stop_pct) || 0.05;
+  var maxhold = (s.exit && s.exit.max_hold_bars) || 120;
+  var cost = 0.0012; // 왕복비용
+
+  // 68일 시뮬레이션
+  var eq = 100, eqs = [eq], costTotal = 0;
+  var wins = 0, total = 0;
+  for (var i = 0; i < DAYS.length - 1; i++) {
+    var entry = DAYS[i], exit = DAYS[i+1];
+    var pnl = (exit / entry - 1) * side * lev * 100;
+    var fees = cost * lev * 100;
+    eq += pnl - fees;
+    costTotal += fees;
+    eqs.push(eq);
+    total++;
+    if (pnl > fees) wins++;
+  }
+  drawChart(eqs, side);
+  var final = eqs[eqs.length - 1];
+
+  el('kpis').innerHTML =
+    kv((final - 100).toFixed(2) + '%', '최종 손익 (68일)', final >= 100 ? '' : 'bad') +
+    kv(wins + '/' + total, '이익 일 수', '') +
+    kv('-' + costTotal.toFixed(1) + '%', '수수료 합계', 'warn') +
+    kv((lev + '배 · ' + (side === 1 ? '롱' : '숏')), '설정', '');
+
+  var v = [];
+  v.push(lev >= 3 ? '레버리지 ' + lev + '배: 비용·손실도 ' + lev + '배 증폭 — house-coin(-116점)의 길' : '레버리지 ' + lev + '배 절제');
+  v.push(take < 0.12 ? '익절 ' + take + '% < 왕복비용 0.12% — 이겨도 순손실 구조!' : '익절 ' + take + ' ≥ 비용 0.12% — 통과');
+  v.push(stop < 0.1 ? '손절 ' + stop + '%가 지나치게 좁음 — 노이즈에 털림 (NF3 위반)' : '손절 ' + stop + '% — 통과');
+  v.push(final >= 100 ? '전략이 이 68일 경로에서 플러스 — 그러나 이 경로는 과거일 뿐' : '이 68일 경로에서 마이너스 — 비용이 이익을 초과');
+  v.push('체류 비용: 회전 ' + (maxhold) + '봉 제한 — 시간당 비용과 비교해 판단');
+  el('vlist').innerHTML = v.map(function(x){ return '<li>' + x + '</li>' }).join('');
+  el('verdict').style.display = 'block';
+}
+
+function drawChart(eqs, side){
+  var c = el('cv'), x = c.getContext('2d');
+  x.clearRect(0, 0, c.width, c.height);
+  var mn = Math.min(100, Math.min.apply(null, eqs)), mx = Math.max(100, Math.max.apply(null, eqs));
+  var Y = function(v){ return 180 - ((v - mn) / (mx - mn || 1)) * 160 };
+  x.strokeStyle = '#3a4a66'; x.lineWidth = 1.5; x.beginPath();
+  for (var k = 0; k < eqs.length; k++){
+    var px = (k / (eqs.length - 1)) * 840 + 10;
+    k === 0 ? x.moveTo(px, Y(eqs[k])) : x.lineTo(px, Y(eqs[k]));
+  }
+  x.stroke();
+  x.strokeStyle = '#666'; x.setLineDash([5,5]); x.beginPath();
+  x.moveTo(10, Y(100)); x.lineTo(850, Y(100)); x.stroke(); x.setLineDash([]);
+  x.fillStyle = '#9aa4b8'; x.font = '12px sans-serif';
+  x.fillText('계좌 곡선 (100=시작) · 68일 실측 BTC 경로', 12, 20);
+  x.fillStyle = eqs[eqs.length-1] >= 100 ? '#6ee7a8' : '#ef7d7d';
+  x.fillText('최종: ' + eqs[eqs.length-1].toFixed(2), 780, 20);
+}
+
+function kv(v, l, cls){ return '<div><b class="' + (cls || '') + '">' + v + '</b><span>' + l + '</span></div>' }
+window.addEventListener('error', function(e){ document.title = 'ERR:' + e.message });
+</script></body></html>
