@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["14.72", "−22.64", "37.77", "−6.91", "0/696"],
+  "panels": [
+    {"id":"01","role":"problem","image":"panels/panel-01.webp","speaker":"pu","dialogue":"인기 차트 규칙을 믿기 전에 시험할 방법은 없을까?","caption":"인기 스크립트가 공유하는 피보나치·채널·이동평균 전제를 하나씩 질문으로 바꿨습니다.","source":"논문 §1–2","bubbleBox":{"x":4,"y":4,"width":55,"height":28},"tailTarget":{"x":30,"y":70},"protectedBoxes":[{"id":"pu-face","x":64,"y":52,"width":18,"height":24},{"id":"owl-face","x":80,"y":49,"width":16,"height":24}]},
+    {"id":"02","role":"idea","image":"panels/panel-02.webp","speaker":"owl","dialogue":"규칙과 합격선을 먼저 봉인하고, 새 시험지로 채점하자.","caption":"사전등록 뒤 discovery·validation·holdout을 분리하고 9개 게이트로 판정했습니다.","source":"논문 §3.1–3.4","bubbleBox":{"x":42,"y":4,"width":54,"height":28},"tailTarget":{"x":72,"y":69},"protectedBoxes":[{"id":"pu-face","x":8,"y":52,"width":19,"height":24},{"id":"owl-face","x":24,"y":49,"width":18,"height":25}]},
+    {"id":"03","role":"assumption","image":"panels/panel-03.webp","speaker":"pu","dialogue":"동시 신호 열 개도 한 시장 사건이면 한 번으로 세자.","caption":"같은 날 여러 종목에서 뜬 신호를 거래 수가 아니라 session 평균으로 묶었습니다.","source":"논문 §3.3 · Table 3","bubbleBox":{"x":4,"y":4,"width":56,"height":28},"tailTarget":{"x":30,"y":70},"protectedBoxes":[{"id":"pu-face","x":64,"y":51,"width":19,"height":25},{"id":"owl-face","x":80,"y":49,"width":16,"height":24}]},
+    {"id":"04","role":"counterexample","image":"panels/panel-04.webp","speaker":"owl","dialogue":"반전! +14.72가 새 시험에서 −22.64로 뒤집혔어.","caption":"회귀채널 P2는 discovery의 9개 게이트를 모두 통과했지만 validation에서 손실이었습니다.","source":"논문 Table 1 · bps/session","bubbleBox":{"x":41,"y":4,"width":55,"height":28},"tailTarget":{"x":72,"y":70},"protectedBoxes":[{"id":"pu-face","x":8,"y":53,"width":19,"height":24},{"id":"owl-face","x":24,"y":49,"width":18,"height":25}]},
+    {"id":"05","role":"evidence-limit","image":"panels/panel-05.webp","speaker":"pu","dialogue":"+37.77 per trade도 session으로 묶으면 −6.91이네.","caption":"RSI-14 oversold의 동시 신호가 거래 평균을 부풀렸습니다. 비용은 실제 fill이 아닌 5 bps 가정입니다.","source":"논문 Table 3 · §7","bubbleBox":{"x":4,"y":4,"width":57,"height":28},"tailTarget":{"x":31,"y":69},"protectedBoxes":[{"id":"pu-face","x":64,"y":51,"width":19,"height":25},{"id":"owl-face","x":80,"y":49,"width":16,"height":25}]},
+    {"id":"06","role":"judgment","image":"panels/panel-06.webp","speaker":"owl","dialogue":"현재 판단: 사전등록 뒤에도 독립 validation은 꼭 필요해.","caption":"규칙 grid는 0/696, HMM도 승격 0. 표본운과 시장 국면의 몫은 독립 표본 반복 전까지 미해결입니다.","source":"논문 Table 9 · 우리의 해석","bubbleBox":{"x":43,"y":4,"width":53,"height":28},"tailTarget":{"x":72,"y":69},"protectedBoxes":[{"id":"pu-face","x":8,"y":52,"width":19,"height":24},{"id":"owl-face","x":24,"y":48,"width":18,"height":26}]}
+  ]
+}
