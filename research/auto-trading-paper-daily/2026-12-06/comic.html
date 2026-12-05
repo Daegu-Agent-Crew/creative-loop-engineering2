@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="paper-id" content="arxiv:2612.02302">
+  <meta name="comic-date" content="2026-12-06">
+  <meta name="panel-data" content="panels.json">
+  <meta name="character-spec" content="../characters/market-lab-v1.json">
+  <title>차트 규칙의 봉인 시험 — 6컷 논문 만화</title>
+  <style>
+    :root{--ink:#17243b;--muted:#5d687a;--paper:#f6f1e6;--blue:#2364d2;--red:#ce3f4d;--mint:#19846d}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#eaf1ed,#f7f1e6);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+    main{width:min(1180px,100%);margin:auto;padding:clamp(16px,3vw,40px)}header{text-align:center;margin-bottom:24px}h1{font-size:clamp(30px,5vw,62px);line-height:1.1;margin:.2em 0}header p{font-size:clamp(16px,2vw,22px);color:var(--muted)}
+    .comic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}.panel{margin:0;background:#fff;border:2px solid #d8dfdf;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px #1d2c4215}
+    .art{position:relative;aspect-ratio:3/2;background:#dfe9e5;overflow:hidden}.art>img{width:100%;height:100%;display:block;object-fit:cover}
+    .speech{position:absolute;font-size:clamp(16px,1.55vw,21px);line-height:1.28;font-weight:800;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 11px;z-index:2;box-shadow:0 5px 0 #17243b22}
+    .tail{position:absolute;width:25px;height:32px;overflow:visible;pointer-events:none;top:93%;left:55%}.tail path{fill:#fff;stroke:var(--ink);stroke-width:3}
+    .p1,.p3,.p5{left:4%;top:4%;width:56%}.p2,.p4{left:42%;top:4%;width:54%}.p6{left:43%;top:4%;width:53%}
+    figcaption{padding:14px 16px 18px;font-size:16px;line-height:1.45;min-height:98px}.role{display:inline-block;color:#fff;background:var(--blue);font-weight:900;border-radius:999px;padding:3px 9px;margin-right:6px}.source{display:block;color:var(--muted);font-size:13px;margin-top:7px}
+    .verdict{margin:28px 0;background:#fff;border-left:8px solid var(--red);padding:18px 22px;border-radius:16px;font-size:clamp(17px,2vw,23px);line-height:1.5}.links{text-align:center;font-size:17px}.links a{color:var(--blue);font-weight:750}.notice{text-align:center;color:var(--muted);font-size:14px}
+    @media(max-width:700px){main{padding:12px}.comic{grid-template-columns:1fr}.panel{border-radius:15px}figcaption{min-height:0}.speech{padding:7px 9px}.art{aspect-ratio:3/2}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>2026-12-06 · PAPER COMIC</p>
+    <h1>차트 규칙의 <span style="color:var(--red)">봉인 시험</span></h1>
+    <p>Testing the Premises Behind Popular Technical-Analysis Scripts under Pre-Registration</p>
+  </header>
+  <section class="comic" aria-label="6컷 논문 만화">
+    <figure class="panel" data-panel-id="01" data-speaker="pu">
+      <div class="art"><img src="panels/panel-01.webp" alt="차트 규칙들을 바라보며 고민하는 푸와 올빼미"><div class="speech p1">인기 차트 규칙을 믿기 전에 시험할 방법은 없을까?<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">1 문제</span>인기 스크립트가 공유하는 피보나치·채널·이동평균 전제를 하나씩 질문으로 바꿨습니다.<span class="source">논문 §1–2</span></figcaption>
+    </figure>
+    <figure class="panel" data-panel-id="02" data-speaker="owl">
+      <div class="art"><img src="panels/panel-02.webp" alt="봉인된 시험지와 세 단계 상자를 설명하는 올빼미"><div class="speech p2">규칙과 합격선을 먼저 봉인하고, 새 시험지로 채점하자.<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">2 아이디어</span>사전등록 뒤 discovery·validation·holdout을 분리하고 9개 게이트로 판정했습니다.<span class="source">논문 §3.1–3.4</span></figcaption>
+    </figure>
+    <figure class="panel" data-panel-id="03" data-speaker="pu">
+      <div class="art"><img src="panels/panel-03.webp" alt="여러 종목 신호를 한 묶음으로 세는 푸"><div class="speech p3">동시 신호 열 개도 한 시장 사건이면 한 번으로 세자.<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">3 가정</span>같은 날 여러 종목에서 뜬 신호를 거래 수가 아니라 session 평균으로 묶었습니다.<span class="source">논문 §3.3 · Table 3</span></figcaption>
+    </figure>
+    <figure class="panel" data-panel-id="04" data-speaker="owl">
+      <div class="art"><img src="panels/panel-04.webp" alt="상승 결과가 새 시험에서 하락으로 뒤집혀 놀란 두 캐릭터"><div class="speech p4">반전! +14.72가 새 시험에서 −22.64로 뒤집혔어.<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">4 반례</span>회귀채널 P2는 discovery의 9개 게이트를 모두 통과했지만 validation에서 손실이었습니다.<span class="source">논문 Table 1 · bps/session</span></figcaption>
+    </figure>
+    <figure class="panel" data-panel-id="05" data-speaker="pu">
+      <div class="art"><img src="panels/panel-05.webp" alt="낱개 점수를 날짜별 묶음 점수로 바꾸는 푸"><div class="speech p5">+37.77 per trade도 session으로 묶으면 −6.91이네.<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">5 증거와 한계</span>RSI-14 oversold의 동시 신호가 거래 평균을 부풀렸습니다. 비용은 실제 fill이 아닌 5 bps 가정입니다.<span class="source">논문 Table 3 · §7</span></figcaption>
+    </figure>
+    <figure class="panel" data-panel-id="06" data-speaker="owl">
+      <div class="art"><img src="panels/panel-06.webp" alt="독립된 새 시험지를 가리키며 결론을 내리는 올빼미"><div class="speech p6">현재 판단: 사전등록 뒤에도 독립 validation은 꼭 필요해.<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">6 현재 판단</span>규칙 grid는 0/696, HMM도 승격 0. 표본운과 시장 국면의 몫은 독립 표본 반복 전까지 미해결입니다.<span class="source">논문 Table 9 · 우리의 해석</span></figcaption>
+    </figure>
+  </section>
+  <aside class="verdict"><b>읽고 남는 의문</b> — 9개 게이트를 통과해도 왜 뒤집혔을까?<br><b>현재 답</b> — 사전등록은 사후 튜닝을 막지만 한 표본의 운까지 없애지는 못합니다. 확신도는 중간인 주관적 판단이며, 세 독립 표본의 반복 검증 전까지 원인별 비중은 미해결입니다.</aside>
+  <p class="links"><a href="index.html">발표 보기</a> · <a href="https://arxiv.org/abs/2612.02302">원문 보기</a> · <a href="../">아카이브</a></p>
+  <p class="notice">연구 교육용이며 투자 조언이 아닙니다. 이미지 안의 도형은 설명용이며, 수치와 출처는 HTML 본문을 기준으로 합니다.</p>
+</main>
+</body>
+</html>

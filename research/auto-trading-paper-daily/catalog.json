@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-06",
+    "paperId": "arxiv:2612.02302",
+    "title": "Testing the Premises Behind Popular Technical-Analysis Scripts under Pre-Registration",
+    "titleKo": "인기 차트 규칙, 시험을 통과했을까?",
+    "published": "2026-12-01",
+    "authors": "Henry Zhang",
+    "url": "2026-12-06/",
+    "comic": "2026-12-06/comic.html",
+    "source": "https://arxiv.org/abs/2612.02302"
+  },
+  {
     "date": "2026-12-05",
     "paperId": "arxiv:2612.05866",
     "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
