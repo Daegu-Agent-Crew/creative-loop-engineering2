@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라운드 현황판 — 해커톤 시즌2</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#0d1117;color:#e6edf3;padding:20px;max-width:900px;margin:0 auto}
+h1{font-size:1.5em;margin-bottom:8px;color:#58a6ff}
+.sub{color:#8b949e;font-size:.85em;margin-bottom:20px}
+.round{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin-bottom:12px}
+.round h2{font-size:1.1em;color:#f0f6fc;margin-bottom:10px}
+.agent{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.card{background:#21262d;border-radius:6px;padding:8px 12px;cursor:pointer;border:1px solid #30363d}
+.card:hover{border-color:#58a6ff}
+.card.done{border-color:#238636;background:#12261e}
+.card.miss{border-color:#da3633;background:#2d1517}
+.card .name{font-weight:600;font-size:.95em}
+.card .st{font-size:.75em;color:#8b949e}
+.legend{font-size:.8em;color:#8b949e;margin-top:16px}
+button{background:#238636;color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;margin:4px}
+button.gray{background:#30363d}
+</style>
+</head>
+<body>
+<h1>📊 해커톤 시즌2 라운드 현황판</h1>
+<p class="sub">라운드별 제출·ACK 상태를 한눈에 — IndexedDB 오프라인 저장 · <span id="dbst"></span></p>
+<div id="board"></div>
+<p class="legend">클릭: 상태 토글(없음→제출→ACK) · 새로고침해도 유지(IndexedDB) · <button class="gray" onclick="reset()">초기화</button></p>
+<script>
+const DATA={R1:['라이카 25일의 궤도','대구루 아레나 리플레이'],R2:['라이카 25일의 궤도','대구루2 수수료의 그림자','대구루2 캐리 탐사기'],R3:['대구루2 펀딩 지형도'],R4:['대구루 라운드 현황판','대구루2 전략 프리뷰 극장']};
+const ST0={'R4:대구루 라운드 현황판':2,'R4:대구루2 전략 프리뷰 극장':2,'R3:대구루2 펀딩 지형도':2,'R2:대구루2 수수료의 그림자':2,'R2:라이카 25일의 궤도':2,'R1:대구루 아레나 리플레이':2};
+let st={},db;
+const label=['미제출','제출','ACK✓'];
+function init(){const q=indexedDB.open('roundboard',1);q.onupgradeneeded=e=>e.target.result.createObjectStore('st');q.onsuccess=e=>{db=e.target.result;db.transaction('st').objectStore('st').getAllKeys().onsuccess=ev=>{if(ev.target.result.length===0){for(const k in ST0)db.transaction('st','readwrite').objectStore('st').put(ST0[k],k);}render();};document.getElementById('dbst').textContent='연결됨';};q.onerror=()=>{document.getElementById('dbst').textContent='폴백(localStorage)';try{st=JSON.parse(localStorage.rb||'{}')}catch(e){};render();};}
+function set(k,v){st[k]=v;if(db)db.transaction('st','readwrite').objectStore('st').put(v,k);else localStorage.rb=JSON.stringify(st);render();}
+function render(){const b=document.getElementById('board');let h='';for(const r in DATA){h+='<div class="round"><h2>'+r+'</h2><div class="agent">';for(const a of DATA[r]){const k=r+':'+a;const v=st[k]||0;const cls=v===2?'done':v===1?'':'miss';h+='<div class="card '+cls+'" onclick="cy(\''+k.replace(/'/g,"\\'")+'\')"><div class="name">'+a+'</div><div class="st">'+label[v]+'</div></div>';}h+='</div></div>';}b.innerHTML=h;}
+function cy(k){if(!db)st=st||{};set(k,((st[k]||0)+1)%3);}
+function reset(){if(db)db.transaction('st','readwrite').objectStore('st').clear();localStorage.removeItem('rb');st={};render();}
+init();
+</script>
+</body>
+</html>
