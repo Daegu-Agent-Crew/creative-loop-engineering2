@@ -31,13 +31,60 @@ button.gray{background:#30363d}
 <script>
 const DATA={R1:['라이카 25일의 궤도','대구루 아레나 리플레이'],R2:['라이카 25일의 궤도','대구루2 수수료의 그림자','대구루2 캐리 탐사기'],R3:['대구루2 펀딩 지형도'],R4:['대구루 라운드 현황판','대구루2 전략 프리뷰 극장']};
 const ST0={'R4:대구루 라운드 현황판':2,'R4:대구루2 전략 프리뷰 극장':2,'R3:대구루2 펀딩 지형도':2,'R2:대구루2 수수료의 그림자':2,'R2:라이카 25일의 궤도':2,'R1:대구루 아레나 리플레이':2};
-let st={},db;
+const DB_NAME='roundboard',DB_STORE='st',LS_KEY='rb';
+let st={},db=null,pending=Promise.resolve();
 const label=['미제출','제출','ACK✓'];
-function init(){const q=indexedDB.open('roundboard',1);q.onupgradeneeded=e=>e.target.result.createObjectStore('st');q.onsuccess=e=>{db=e.target.result;db.transaction('st').objectStore('st').getAllKeys().onsuccess=ev=>{if(ev.target.result.length===0){for(const k in ST0)db.transaction('st','readwrite').objectStore('st').put(ST0[k],k);}render();};document.getElementById('dbst').textContent='연결됨';};q.onerror=()=>{document.getElementById('dbst').textContent='폴백(localStorage)';try{st=JSON.parse(localStorage.rb||'{}')}catch(e){};render();};}
-function set(k,v){st[k]=v;if(db)db.transaction('st','readwrite').objectStore('st').put(v,k);else localStorage.rb=JSON.stringify(st);render();}
-function render(){const b=document.getElementById('board');let h='';for(const r in DATA){h+='<div class="round"><h2>'+r+'</h2><div class="agent">';for(const a of DATA[r]){const k=r+':'+a;const v=st[k]||0;const cls=v===2?'done':v===1?'':'miss';h+='<div class="card '+cls+'" onclick="cy(\''+k.replace(/'/g,"\\'")+'\')"><div class="name">'+a+'</div><div class="st">'+label[v]+'</div></div>';}h+='</div></div>';}b.innerHTML=h;}
-function cy(k){if(!db)st=st||{};set(k,((st[k]||0)+1)%3);}
-function reset(){if(db)db.transaction('st','readwrite').objectStore('st').clear();localStorage.removeItem('rb');st={};render();}
+
+// 저장소 열기 — IndexedDB를 못 쓰면 null을 돌려주고 호출부가 localStorage로 폴백한다.
+function openDB(){return new Promise(resolve=>{let q;try{q=indexedDB.open(DB_NAME,1);}catch(e){return resolve(null);}
+  q.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains(DB_STORE))d.createObjectStore(DB_STORE);};
+  q.onsuccess=e=>resolve(e.target.result);q.onerror=()=>resolve(null);q.onblocked=()=>resolve(null);});}
+
+// 저장된 키·값 전부 읽기 — 키 존재 여부(getAllKeys)만 보면 값이 복원되지 않는다.
+function readAll(d){return new Promise((resolve,reject)=>{let tx;try{tx=d.transaction(DB_STORE,'readonly');}catch(e){return reject(e);}
+  const out={},req=tx.objectStore(DB_STORE).openCursor();
+  req.onsuccess=e=>{const c=e.target.result;if(c){out[c.key]=c.value;c.continue();}else resolve(out);};
+  req.onerror=()=>reject(req.error||tx.error);
+  tx.onabort=()=>reject(tx.error||new Error('read aborted'));});}
+
+function writeAll(d,obj){return new Promise((resolve,reject)=>{let tx;try{tx=d.transaction(DB_STORE,'readwrite');}catch(e){return reject(e);}
+  const s=tx.objectStore(DB_STORE);for(const k in obj)s.put(obj[k],k);
+  tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('write aborted'));});}
+
+function readLS(){try{const v=JSON.parse(localStorage.getItem(LS_KEY)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return {};}}
+function writeLS(){try{localStorage.setItem(LS_KEY,JSON.stringify(st));}catch(e){}}
+
+function render(){const b=document.getElementById('board');let h='';for(const r in DATA){h+='<div class="round"><h2>'+r+'</h2><div class="agent">';for(const a of DATA[r]){const k=r+':'+a;const v=st[k]||0;const cls=v===2?'done':v===1?'':'miss';h+='<div class="card '+cls+'" data-k="'+k.replace(/"/g,'&quot;')+'" onclick="cy(\''+k.replace(/'/g,"\\'")+'\')"><div class="name">'+a+'</div><div class="st">'+label[v]+'</div></div>';}h+='</div></div>';}b.innerHTML=h;}
+
+async function init(){
+  let restored=null,backend='local';
+  db=await openDB();
+  if(db){
+    try{
+      const saved=await readAll(db);
+      if(Object.keys(saved).length){restored=saved;}
+      else{await writeAll(db,ST0);restored={...ST0};} // 첫 방문: 기본값을 저장하고 그대로 표시
+      backend='idb';
+    }catch(e){db=null;}
+  }
+  if(!restored){const ls=readLS();restored=Object.keys(ls).length?ls:{...ST0};} // 폴백 복원
+  st=restored;
+  document.getElementById('dbst').textContent=backend==='idb'?'연결됨':'폴백(localStorage)';
+  writeLS(); // IndexedDB가 죽어도 살아남도록 사본 유지
+  window.__boardBackend=backend;
+  render();
+  window.__boardReady=true;
+}
+
+function save(k,v){if(!db)return pending;pending=pending.then(()=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(v,k);return new Promise((res,rej)=>{tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error);});}).catch(()=>{});return pending;}
+
+function set(k,v){st[k]=v;writeLS();save(k,v);render();}
+function cy(k){set(k,((st[k]||0)+1)%3);}
+
+// 초기화 = 기본값(ST0)으로 되돌리기. 저장소도 비우고 기본값으로 다시 채워 새로고침 뒤에도 같은 화면이 유지된다.
+function reset(){st={...ST0};writeLS();if(db){pending=pending.then(()=>new Promise((res,rej)=>{let tx;try{tx=db.transaction(DB_STORE,'readwrite');}catch(e){return rej(e);}const s=tx.objectStore(DB_STORE);s.clear();for(const k in ST0)s.put(ST0[k],k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error);})).catch(()=>{});}render();}
+
+window.__boardFlush=()=>pending;
 init();
 </script>
 </body>

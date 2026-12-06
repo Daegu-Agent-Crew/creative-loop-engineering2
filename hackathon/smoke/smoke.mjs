@@ -2,6 +2,7 @@
 import { chromium } from 'playwright';
 import { check05 } from './05-gesture.mjs';
 import { check08 } from './08-ftt.mjs';
+import { check16 } from './16-board.mjs';
 const BASE = process.env.BASE || 'https://daegu-agent-crew.github.io/creative-loop-engineering2/hackathon/';
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -102,6 +103,9 @@ await check08({ browser, BASE, fail, watch: p => {
   p.on('pageerror', e => errors.push('08 pageerror: ' + e.message));
   p.on('console', m => { if (m.type() === 'error') errors.push('08 console: ' + m.text()); });
 } });
+
+// 출품작 16 라운드 현황판 (새로고침 복원 3시나리오: 기본값·IndexedDB 유지·localStorage 폴백)
+await check16({ browser, BASE, fail, watch });
 
 if (errors.length) fail(errors.join('\n'));
 await browser.close();
