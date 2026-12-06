@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-07",
+    "paperId": "arxiv:2612.04137",
+    "title": "Reinforcement Learning of Active Weights for Portfolio Optimization",
+    "titleKo": "AI에게 포트폴리오 전체를 맡기지 않는 법",
+    "published": "2026-12-02",
+    "authors": "Joshua Rosaler, Keiko Kimura, Hanyi Chen, Guanchao Feng, Dan Mbanga",
+    "url": "2026-12-07/",
+    "comic": "2026-12-07/comic.html",
+    "source": "https://arxiv.org/abs/2612.04137"
+  },
+  {
     "date": "2026-12-06",
     "paperId": "arxiv:2612.02302",
     "title": "Testing the Premises Behind Popular Technical-Analysis Scripts under Pre-Registration",
