@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["$5", "+$0.13", "−$0.35", "RS 1.72", "2.35→0.79"],
+  "panels": [
+    {"id":"01","role":"problem","image":"panels/panel-01.webp","speaker":"pu","dialogue":"두 AI가 말없이 담합하는 걸 막을 방법은 없을까?","caption":"서로의 지난 ask를 보는 자율 시장조성자들이 높은 가격과 처벌 규칙을 배울 수 있는지 묻습니다.","source":"논문 초록·§1·§5.2","bubbleBox":{"x":43,"y":4,"width":53,"height":27},"tailTarget":{"x":73,"y":68},"protectedBoxes":[{"id":"pu-face","x":8,"y":50,"width":19,"height":25},{"id":"owl-face","x":27,"y":49,"width":17,"height":24}]},
+    {"id":"02","role":"idea","image":"panels/panel-02.webp","speaker":"owl","dialogue":"상대 행동을 믿음표에 넣고, 결과는 더 빨리 배우자.","caption":"BATTLE은 rival-action belief와 느린 policy, 빠른 Q-value update를 결합합니다.","source":"논문 §3·Algorithm 1","bubbleBox":{"x":4,"y":4,"width":55,"height":27},"tailTarget":{"x":31,"y":68},"protectedBoxes":[{"id":"pu-face","x":64,"y":50,"width":19,"height":25},{"id":"owl-face","x":81,"y":49,"width":16,"height":24}]},
+    {"id":"03","role":"assumption","image":"panels/panel-03.webp","speaker":"pu","dialogue":"AMM 둘, ask 한쪽, 한 번에 1주만 시험해.","caption":"두 AMM이 이산 ask를 내고 한 투자자가 1주를 사는 simulation이며, 상태는 직전 두 ask입니다.","source":"논문 §5.2·Figure 8","bubbleBox":{"x":43,"y":4,"width":53,"height":27},"tailTarget":{"x":73,"y":68},"protectedBoxes":[{"id":"pu-face","x":8,"y":50,"width":19,"height":25},{"id":"owl-face","x":27,"y":49,"width":17,"height":24}]},
+    {"id":"04","role":"counterexample","image":"panels/panel-04.webp","speaker":"owl","dialogue":"$4로 내리면 지금 +$0.13, 이후 −$0.35야.","caption":"collusive $5에서 한 tick undercut은 당장 이익이지만 rival punishment까지 합친 1기간 continuation gap은 음수입니다.","source":"논문 Table 3","bubbleBox":{"x":4,"y":4,"width":55,"height":28},"tailTarget":{"x":31,"y":69},"protectedBoxes":[{"id":"pu-face","x":64,"y":50,"width":19,"height":25},{"id":"owl-face","x":81,"y":49,"width":16,"height":24}]},
+    {"id":"05","role":"evidence-limit","image":"panels/panel-05.webp","speaker":"pu","dialogue":"RS 1.72! 하지만 재고·bid·실데이터는 없어.","caption":"기준 설정의 learned policy는 양의 realized spread를 남겼지만 ask 한쪽 모형이며 실제 체결 검증은 아닙니다.","source":"논문 Figure 8·§5.2.1·§6","bubbleBox":{"x":43,"y":4,"width":53,"height":28},"tailTarget":{"x":73,"y":69},"protectedBoxes":[{"id":"pu-face","x":8,"y":50,"width":19,"height":25},{"id":"owl-face","x":27,"y":49,"width":17,"height":24}]},
+    {"id":"06","role":"judgment","image":"panels/panel-06.webp","speaker":"owl","dialogue":"현재 판단: Δv가 커지면 2.35→0.79, 현실은 미해결.","caption":"모형에서는 informed flow가 담합 rent를 낮췄지만 양방향 LOB·inventory로의 이전은 아직 알 수 없습니다.","source":"논문 Table 5·우리의 해석","bubbleBox":{"x":4,"y":4,"width":55,"height":28},"tailTarget":{"x":31,"y":69},"protectedBoxes":[{"id":"pu-face","x":64,"y":50,"width":19,"height":25},{"id":"owl-face","x":81,"y":49,"width":16,"height":24}]}
+  ]
+}

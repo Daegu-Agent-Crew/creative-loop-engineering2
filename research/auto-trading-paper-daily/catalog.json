@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-08",
+    "paperId": "arxiv:2612.07868",
+    "title": "BATTLE: Belief-Augmented Two-Timescale Learning Algorithm for General-Sum Stochastic Games and its Application in Algorithmic Collusion",
+    "titleKo": "AI 시장조성자는 언제 몰래 비싸질까?",
+    "published": "2026-12-04",
+    "authors": "Nan Chen, Yumin Xu, Ruixun Zhang, Mingyue Zhong",
+    "url": "2026-12-08/",
+    "comic": "2026-12-08/comic.html",
+    "source": "https://arxiv.org/abs/2612.07868"
+  },
+  {
     "date": "2026-12-07",
     "paperId": "arxiv:2612.04137",
     "title": "Reinforcement Learning of Active Weights for Portfolio Optimization",
