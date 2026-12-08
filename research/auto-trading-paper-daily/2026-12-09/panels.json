@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["ρc≈0.586", "311,621σ", "78.6%", "1.543>1.113", "11.752→8.070"],
+  "panels": [
+    {
+      "id": "01",
+      "role": "problem",
+      "image": "panels/panel-01.webp",
+      "speaker": "pu",
+      "dialogue": "지수 변경을 먼저 맞혀도, 경쟁자가 내 주문을 읽으면 어쩌지?",
+      "caption": "지수 편입 예측을 고칠 때 경쟁자가 주문에서 비공개 재고를 추론하면, 주문 수정의 가치가 어떻게 달라지는지 묻습니다.",
+      "source": "논문 초록·§1",
+      "bubbleBox": {"x": 43, "y": 4, "width": 53, "height": 28},
+      "tailTarget": {"x": 73, "y": 68},
+      "protectedBoxes": [{"id":"pu-face","x":8,"y":50,"width":19,"height":25},{"id":"owl-face","x":27,"y":49,"width":17,"height":24}]
+    },
+    {
+      "id": "02",
+      "role": "idea",
+      "image": "panels/panel-02.webp",
+      "speaker": "owl",
+      "dialogue": "두 번 거래하며, 보이는 주문으로 숨은 재고를 추리하자.",
+      "caption": "두 거래자는 처음 두 번 주문하고 마지막에 모두 청산합니다. 첫 주문을 본 뒤 상대의 숨은 재고를 추론하는 Bayesian game입니다.",
+      "source": "논문 §3·§4",
+      "bubbleBox": {"x": 4, "y": 4, "width": 55, "height": 28},
+      "tailTarget": {"x": 31, "y": 68},
+      "protectedBoxes": [{"id":"pu-face","x":64,"y":50,"width":19,"height":25},{"id":"owl-face","x":81,"y":49,"width":16,"height":24}]
+    },
+    {
+      "id": "03",
+      "role": "assumption",
+      "image": "panels/panel-03.webp",
+      "speaker": "pu",
+      "dialogue": "내 가방 사건이 상대 가방 확률을 바꾸지 않는다고 가정해.",
+      "caption": "초기 재고의 독립은 한 사건의 발생이 다른 사건의 발생확률을 바꾸지 않는 가정입니다. 동시에 일어날 수 없다는 뜻이 아닙니다.",
+      "source": "논문 §3.2·§4.2",
+      "bubbleBox": {"x": 43, "y": 4, "width": 53, "height": 30},
+      "tailTarget": {"x": 73, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":8,"y":50,"width":19,"height":25},{"id":"owl-face","x":27,"y":49,"width":17,"height":24}]
+    },
+    {
+      "id": "04",
+      "role": "counterexample",
+      "image": "panels/panel-04.webp",
+      "speaker": "owl",
+      "dialogue": "0.01 오차가 311,621σ 주문? 경계에선 확대경이 폭주해!",
+      "caption": "구성된 shallow 균형에서 ρ−ρc=10⁻⁸이면 작은 현재 예측 오차가 비현실적으로 큰 제한 없는 주문 수정을 요구합니다.",
+      "source": "논문 Theorem 4.4·§6.3",
+      "bubbleBox": {"x": 4, "y": 4, "width": 55, "height": 30},
+      "tailTarget": {"x": 31, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":64,"y":50,"width":19,"height":25},{"id":"owl-face","x":81,"y":49,"width":16,"height":24}]
+    },
+    {
+      "id": "05",
+      "role": "evidence-limit",
+      "image": "panels/panel-05.webp",
+      "speaker": "pu",
+      "dialogue": "누적 오차 −78.6%! 그런데 하루는 1.543>1.113이야.",
+      "caption": "15개 MSCI review에서 순차 누적 경로는 가까웠지만 daily RMSE는 zero-return 기준보다 나빴고, 실제 수익이나 균형 갈래는 검증하지 못했습니다.",
+      "source": "논문 §7.1·Figure 5",
+      "bubbleBox": {"x": 43, "y": 4, "width": 53, "height": 30},
+      "tailTarget": {"x": 73, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":8,"y":50,"width":19,"height":25},{"id":"owl-face","x":27,"y":49,"width":17,"height":24}]
+    },
+    {
+      "id": "06",
+      "role": "judgment",
+      "image": "panels/panel-06.webp",
+      "speaker": "owl",
+      "dialogue": "현재 판단: 어제를 따라가면 누적선은 맞아 보여도 내일은 못 맞혀.",
+      "caption": "null 실험에서도 daily MSE는 1.038→1.082로 악화됐지만 path MSE는 11.752→8.070으로 좋아졌습니다. frozen-origin 재검증은 미실행입니다.",
+      "source": "논문 Appendix J.5·우리의 해석",
+      "bubbleBox": {"x": 4, "y": 4, "width": 55, "height": 30},
+      "tailTarget": {"x": 31, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":64,"y":50,"width":19,"height":25},{"id":"owl-face","x":81,"y":49,"width":16,"height":24}]
+    }
+  ]
+}

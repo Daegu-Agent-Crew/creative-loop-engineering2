@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-09",
+    "paperId": "arxiv:2612.11507",
+    "title": "Forecasting Index Rebalancing with Private Inventories",
+    "titleKo": "작은 지수 예측 오차가 주문을 폭주시킬까?",
+    "published": "2026-12-07",
+    "authors": "Khizar Qureshi, Jose Blanchet",
+    "url": "2026-12-09/",
+    "comic": "2026-12-09/comic.html",
+    "source": "https://arxiv.org/abs/2612.11507"
+  },
+  {
     "date": "2026-12-08",
     "paperId": "arxiv:2612.07868",
     "title": "BATTLE: Belief-Augmented Two-Timescale Learning Algorithm for General-Sum Stochastic Games and its Application in Algorithmic Collusion",
