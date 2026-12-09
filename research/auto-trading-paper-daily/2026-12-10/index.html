@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="paper-id" content="arxiv:2607.06166">
+<meta name="paper-date" content="2026-07-07">
+<meta name="deck-date" content="2026-12-10">
+<meta name="paper-authors" content="Anri Gu, Nicole Kagan, Alec Sun, Jibang Wu, Haifeng Xu">
+<title>조건이 맞으면 기대수익은 정말 양수일까?</title>
+<style>
+:root{--ink:#17243a;--muted:#5c6878;--paper:#f8f2e7;--blue:#245fd0;--mint:#11816b;--red:#c84151;--gold:#9c6900}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#122035;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}.deck{width:100vw;height:100dvh}.slide{display:none;width:100%;height:100%;padding:clamp(20px,4vw,58px);background:linear-gradient(145deg,var(--paper),#e6f0ed);overflow:auto}.slide.active{display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--blue);font-size:clamp(13px,1.35vw,18px);font-weight:900;letter-spacing:.07em}h1{font-size:clamp(35px,6vw,76px);line-height:1.05;margin:.18em 0}h2{font-size:clamp(27px,4vw,50px);line-height:1.13;margin:.15em 0 .45em}p,li{font-size:clamp(17px,1.75vw,25px);line-height:1.43}.lead{font-size:clamp(21px,2.45vw,33px);max-width:37ch}.tiny{font-size:clamp(13px,1.12vw,17px)}.muted{color:var(--muted)}.blue{color:var(--blue)}.mint{color:var(--mint)}.red{color:var(--red)}.gold{color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(11px,1.7vw,23px)}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}.card{background:#ffffffdf;border:1px solid #d4dedf;border-radius:20px;padding:clamp(13px,1.7vw,23px);box-shadow:0 10px 26px #21334b12}.number{font-size:clamp(34px,5vw,65px);font-weight:950;line-height:1}.flow{display:flex;align-items:center;gap:clamp(7px,1vw,14px);flex-wrap:wrap}.step{flex:1 1 150px;text-align:center;background:#fff;border:2px solid #c8d7dd;border-radius:17px;padding:15px}.arrow{font-size:28px;color:var(--blue)}.warning{border-left:8px solid #e2a426}.danger{border-left:8px solid var(--red)}.quote{font-size:clamp(24px,3.2vw,42px);line-height:1.26;font-weight:900;max-width:35ch}.stamp{display:inline-block;background:#dcefe8;color:#106b56;padding:8px 14px;border-radius:999px;font-weight:850}.formula{font:900 clamp(20px,2.7vw,38px)/1.35 ui-monospace,monospace;text-align:center;background:#fff;padding:20px;border-radius:18px}.footer{margin-top:auto;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px}.footer a,a{color:var(--blue)}.progress{position:fixed;left:0;bottom:0;height:5px;background:var(--blue);z-index:4}.count{position:fixed;left:15px;bottom:18px;z-index:5;color:#fff;background:#17243ad9;border-radius:999px;padding:7px 11px;font:800 13px ui-monospace,monospace}nav{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;z-index:5}button{width:44px;height:44px;border:0;border-radius:50%;background:#17243a;color:#fff;font-size:20px}@media(max-width:700px){.slide{padding:24px 17px 64px}.slide.active{justify-content:flex-start}.grid,.grid3{grid-template-columns:1fr}.card{border-radius:15px;padding:12px}p,li{font-size:16px}.flow{display:grid;grid-template-columns:1fr}.arrow{display:none}h2{font-size:27px}.number{font-size:39px}.tiny{font-size:12.5px}.footer{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="deck" aria-live="polite">
+<section class="slide active">
+<div class="eyebrow">2026-12-10 · AUTO-TRADING PAPER DAILY</div>
+<h1>조건이 맞으면<br><span class="mint">기대수익은 양수</span>일까?</h1>
+<p class="lead">예측시장보다 더 정확한 확률을 알 때, 그 정확도를 주문 크기로 바꾸는 단 하나의 튼튼한 방법</p>
+<div class="stamp">중학생용 12장 요약 · 투자 조언 아님</div>
+<div class="footer"><span>Gu·Kagan·Sun·Wu·Xu · 최초 게시 2026-07-07 · v3 2026-09-23</span><a href="comic.html">6컷 만화 →</a></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">1 · 문제</div>
+<h2>시험을 더 잘 봐도, 내기에서는 질 수 있다</h2>
+<div class="grid"><div class="card"><div class="number blue">정확도</div><p>내 확률예측이 시장가격보다 실제 결과에 가까움</p></div><div class="card"><div class="number red">수익</div><p>어느 쪽을 얼마나 사고, 어떤 가격에 체결했는지의 결과</p></div></div>
+<p>논문의 Examples 1–2에서는 시장보다 정확한 예측도 Kelly나 “차이가 가장 큰 곳” 주문을 쓰면 기대손실이 납니다.</p>
+<div class="footer"><span>논문 §1·Examples 1–2</span><span>2 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">2 · 방법</div>
+<h2>예측과 시장가격의 차이를 <span class="blue">proper betting</span>으로 번역한다</h2>
+<div class="flow"><div class="step"><b>내 예측 p</b><br><span class="muted">사건 확률표</span></div><div class="arrow">→</div><div class="step"><b>시장가격 q</b><br><span class="muted">시장 확률표</span></div><div class="arrow">→</div><div class="step"><b>기울기 차이</b><br><span class="muted">살 방향·크기</span></div></div>
+<p class="formula">s<sub>G</sub>(p,q) = ∇G(p) − ∇G(q)</p>
+<p class="tiny muted">Brier·Log·Spherical처럼 솔직한 확률을 장려하는 strictly proper scoring rule마다 하나씩 생깁니다.</p>
+<div class="footer"><span>논문 Definition 2 · Table 1</span><span>3 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">3 · 핵심 정리</div>
+<h2>기대수익을 세 상자로 나누면 조건이 보인다</h2>
+<div class="grid3"><div class="card"><b>① score gap</b><div class="number mint">+</div><p>내 예측이 시장보다 정확한 만큼</p></div><div class="card"><b>② divergence</b><div class="number blue">+</div><p>내 예측이 시장과 다른 만큼의 보너스</p></div><div class="card"><b>③ liquidity loss</b><div class="number red">−</div><p>주문이 가격을 밀어 올린 비용</p></div></div>
+<p class="formula">기대수익 = score gap + Bregman divergence − liquidity loss</p>
+<div class="footer"><span>논문 Theorem 1 · 식 (1)</span><span>4 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">4 · ‘보장’의 정확한 뜻</div>
+<h2><span class="mint">기대수익 보장</span>이지, 매번 이긴다는 뜻이 아니다</h2>
+<div class="grid"><div class="card"><b class="mint">정리가 말하는 것</b><p>score 우위가 있고 divergence가 liquidity loss 이상이면 평균적인 기대수익은 양수입니다.</p></div><div class="card danger"><b class="red">정리가 말하지 않는 것</b><p>경로별 양수익, 원금 보전, 작은 낙폭, 높은 Sharpe, 미래 기간의 우위는 보장하지 않습니다.</p></div></div>
+<p class="quote">조건 실패 시 <span class="red">무보장</span></p>
+<div class="footer"><span>논문 Theorem 1·Conclusion</span><span>5 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">5 · 오프라인 실험</div>
+<h2>94,453개 AI 예측에서 주문법을 겨뤘다</h2>
+<div class="grid"><div class="card"><div class="number blue">18</div><p>frontier models</p></div><div class="card"><div class="number mint">94,453</div><p>forecasts</p></div><div class="card"><b>proper</b><p>Brier·Log·Spherical</p></div><div class="card"><b>기준선</b><p>Max-Margin·Inverse-Margin·Kelly-Alike·Kelly</p></div></div>
+<p>강한 모델들에서는 Brier proper betting만 일관되게 양의 ROI를 냈고, 휴리스틱은 안정적이지 않았습니다.</p>
+<div class="footer"><span>논문 §4.1 · Table 2</span><span>6 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">6 · 라이브 파일럿</div>
+<h2>한 달 동안 실제 Kalshi에서 시험했다</h2>
+<div class="grid"><div class="card"><b>시작→종료</b><div class="number mint">$200→$360.67</div></div><div class="card"><b>거래기간</b><div class="number blue">26일</div></div><div class="card"><b>예측→신호→체결</b><div class="number">1,605→396→236</div></div><div class="card"><b>시장·수수료</b><div class="number">129 · $26.31</div></div></div>
+<p class="tiny muted">Gemini 3 + Brier 전략. 주문은 당시 ask의 limit order였고 미체결 주문은 다음 주기에 취소했습니다.</p>
+<div class="footer"><span>논문 Figure 3 · §4.3 · Appendix D.7</span><span>7 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">7 · 결과를 한 번 더 계산</div>
+<h2>큰 수익 뒤에는 <span class="gold">체결·비용·꼬리</span>가 숨어 있다</h2>
+<div class="grid"><div class="card"><b>신호 체결률</b><div class="number blue">59.6%</div><p>236 ÷ 396</p></div><div class="card"><b>예측 중 신호 비율</b><div class="number">24.7%</div><p>396 ÷ 1,605</p></div><div class="card"><b>수수료/초기자본</b><div class="number red">13.2%</div><p>$26.31 ÷ $200</p></div><div class="card"><b>순자본 증가</b><div class="number mint">$160.67</div><p>$360.67 − $200</p></div></div>
+<p class="tiny muted">논문 Figure 3 수치의 단순 재계산입니다. 수익의 인과효과 추정은 아닙니다.</p>
+<div class="footer"><span>Figure 3 · 우리의 재계산</span><span>8 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">8 · 하지만 바로 돈을 벌 수 있나?</div>
+<h2>아직은 <span class="red">정리 + 한 달 feasibility test</span></h2>
+<div class="card warning"><ul><li>단일 사건의 진짜 확률 p*는 거래 전에 관측할 수 없음</li><li>+80.33%가 best/worst 3개를 빼면 +24.2%로 낮아짐</li><li>Sharpe 3.35의 90% CI는 [0.90, 6.12]로 넓음</li><li>최대낙폭 $31.47(초기자본의 15.7%), 스프레드·미체결·슬리피지 존재</li><li>drawdown control·variance·leverage·capital allocation은 논문 범위 밖</li><li>26일·129시장 결과를 장기 실거래에 외삽할 수 없음</li></ul></div>
+<div class="footer"><span>논문 Disclaimer·§4.3·Conclusion</span><span>9 / 12</span></div>
+</section>
+
+<section class="slide" data-inquiry="question">
+<div class="eyebrow">9 · 읽고 남는 의문</div>
+<h2>거래 전에 ‘내 예측이 더 정확하다’를 어떻게 검증할 수 있을까?</h2>
+<div class="grid"><div class="card"><b>충돌 관찰 A</b><p>Theorem 1의 기대수익 보장은 시장보다 높은 proper score를 조건으로 둡니다.</p></div><div class="card"><b>충돌 관찰 B</b><p>§3.3.3은 단일 사건의 ground-truth probability p*를 관측할 수 없어 그 조건을 직접 확인할 수 없다고 말합니다.</p></div></div>
+<p class="muted">게다가 spread·fee·slippage·model error 뒤에도 남는 우위여야 합니다.</p>
+<div class="footer"><span>논문 Theorem 1 · §3.3.3–3.3.4</span><span>10 / 12</span></div>
+</section>
+
+<section class="slide" data-inquiry="attempt">
+<div class="eyebrow">10 · 답을 찾는 시도</div>
+<h2>현재 답: <span class="mint">한 거래 전 인증은 불가능, 보유외 비용후 검증은 가능</span></h2>
+<div class="grid"><div class="card"><b>논문 속 근거</b><p>여러 종료 사건의 empirical score gap + 평균 divergence가 평균 liquidity loss를 넘는지는 Corollary 2로 사후 확인할 수 있습니다.</p></div><div class="card"><b>가능한 설명 2개</b><p>① 우위가 시간순 새 표본에서도 반복됨 ② 한 달 성과가 소수 큰 거래·시장 변화·모델 오차에 의존함</p></div><div class="card"><b>확신도</b><p>주관적 판단으로 중간. 외부 기간 검증은 미해결입니다.</p></div><div class="card"><b>다음 검증</b><p>규칙과 비용식을 고정하고 새 6개월에서 비용후 수익 하한이 0을 넘는지 block bootstrap으로 검사합니다.</p></div></div>
+<p class="tiny muted">이 비교실험은 실행하지 않았습니다. 하한이 0 이하이거나 trimmed 결과와 반복해 갈리면 현재 답을 기각합니다.</p>
+<div class="footer"><span>논문 Corollary 2·§3.3.4 · 우리의 해석</span><span>11 / 12</span></div>
+</section>
+
+<section class="slide">
+<div class="eyebrow">11 · 가져갈 한 문장</div>
+<p class="quote">정확한 예측을 proper betting으로 바꾸고 유동성 비용보다 우위가 크면 <span class="mint">기대수익은 양수</span>지만, 그 조건을 미래 거래 전에 아는 일은 별도의 검증 문제다.</p>
+<div class="grid"><div class="card"><b>논문 결과</b><p>proper betting은 score 우위를 수익으로 바꾸는 essentially unique한 견고한 규칙입니다.</p></div><div class="card"><b>우리의 해석</b><p>“보장”을 실현수익·원금·Sharpe 보장으로 확대하면 안 됩니다.</p></div></div>
+<p class="tiny"><a href="https://arxiv.org/abs/2607.06166">원문 arXiv</a> · <a href="comic.html">6컷 만화</a> · 교육 목적이며 투자 조언이 아닙니다.</p>
+<div class="footer"><span>When do prophets profit in prediction markets?</span><span>12 / 12</span></div>
+</section>
+</main>
+<div class="count" id="count" aria-live="polite">01 / 12</div><div class="progress"></div><nav aria-label="슬라이드 이동"><button id="prev" aria-label="이전">←</button><button id="next" aria-label="다음">→</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')],count=document.querySelector('.count'),progress=document.querySelector('.progress');let current=0;
+function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));count.textContent=`${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;progress.style.width=`${(current+1)/slides.length*100}%`;}
+document.querySelector('#prev').onclick=()=>show(current-1);document.querySelector('#next').onclick=()=>show(current+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(current+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(current-1)}});
+let sx=0;addEventListener('touchstart',e=>sx=e.changedTouches[0].clientX,{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>55)show(current+(dx<0?1:-1))},{passive:true});show(0);
+</script>
+</body>
+</html>

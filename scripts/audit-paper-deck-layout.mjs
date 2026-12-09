@@ -83,7 +83,7 @@ try {
   socket.close();
   browser.kill('SIGTERM');
   server.close();
-  fs.rmSync(profileDir, { recursive: true, force: true });
+  fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }
 const bad = results.filter((result) => result.slides < 9 || result.slides > 12 || result.active !== 1 || result.documentOverflow !== 0 || result.slideOverflow !== 0 || !/^01 \/ \d{2}$/.test(result.count));
 if (bad.length || consoleErrors.length || pageErrors.length) {

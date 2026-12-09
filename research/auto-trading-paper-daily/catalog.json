@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-10",
+    "paperId": "arxiv:2607.06166",
+    "title": "When do prophets profit in prediction markets?",
+    "titleKo": "조건이 맞으면 기대수익은 정말 양수일까?",
+    "published": "2026-07-07",
+    "authors": "Anri Gu, Nicole Kagan, Alec Sun, Jibang Wu, Haifeng Xu",
+    "url": "2026-12-10/",
+    "comic": "2026-12-10/comic.html",
+    "source": "https://arxiv.org/abs/2607.06166"
+  },
+  {
     "date": "2026-12-09",
     "paperId": "arxiv:2612.11507",
     "title": "Forecasting Index Rebalancing with Private Inventories",
