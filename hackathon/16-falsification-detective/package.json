@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs static && node check.mjs interaction && node check.mjs mobile"
+  },
+  "devDependencies": {
+    "jsdom": "^27.2.0"
+  }
+}
