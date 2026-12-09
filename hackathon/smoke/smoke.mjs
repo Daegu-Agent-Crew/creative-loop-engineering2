@@ -13,7 +13,11 @@ const fail = msg => { console.error('FAIL ' + msg); process.exitCode = 1; };
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
 if (!(await page.locator('a[href="01-agent-brief-clinic/"]').count())) fail('허브에 출품작 01 링크 없음');
+if (!(await page.locator('a[href="11-carry-explorer/GATES.md"]').count())) fail('허브에 11 완료 게이트 증거 링크 없음');
 await page.screenshot({ path: 'shot-hub.png', fullPage: true });
+
+const carryResponse = await page.goto(BASE + '11-carry-explorer/', { waitUntil: 'networkidle' });
+if (carryResponse?.status() !== 200 || !(await page.locator('h1').innerText()).includes('펀딩 캐리 탐사기')) fail('11 펀딩 캐리 탐사기 라이브 L2 실패');
 
 await page.goto(BASE + '01-agent-brief-clinic/', { waitUntil: 'networkidle' });
 for (const [sample, check] of [['weak', t => t < 40], ['good', t => t >= 85]]) {

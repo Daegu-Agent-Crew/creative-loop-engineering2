@@ -12,6 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: node scripts/check-hackathon-gates.mjs
+      - run: node scripts/check-selected-requirements.mjs research
+      - run: node scripts/check-selected-requirements.mjs roadmap
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node hackathon/smoke/smoke.mjs
       - run: node hackathon/smoke/pocket.mjs
