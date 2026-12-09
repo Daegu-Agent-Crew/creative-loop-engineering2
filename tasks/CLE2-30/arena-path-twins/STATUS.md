@@ -10,7 +10,7 @@
 ## 완료된 작업
 - [x] 판정 원인을 이벤트 설명(`why`) 비교로 확인 (2026-12-09)
 - [x] 실행·설정 비교를 분리하고 11/20 경기·집계 정정 (2026-12-09)
-- [x] [PR #194 CI](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48253603529)에서 회귀·원장 검증 통과 (2026-12-09)
+- [x] [PR #194 최신 CI](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/pull/194/checks)에서 회귀·원장 검증 통과 (2026-12-09)
 
 ## 진행 중인 작업
 - (없음)
@@ -31,7 +31,7 @@
 ## 평가 루프
 | 시도 | 변경 | 독립 검증 근거 | 실패 원인 | 다음 수정 |
 |------|------|----------------|-----------|-----------|
-| 1 | 설명이 아닌 실행 이벤트·자산 곡선 비교로 교체 | [PR #194 CI](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48253603529) | 기존에는 `why` 문구 차이로 같은 경로를 분리 | 목표 달성으로 중단 |
+| 1 | 설명이 아닌 실행 이벤트·자산 곡선 비교로 교체 | [PR #194 최신 CI](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/pull/194/checks) | 기존에는 `why` 문구 차이로 같은 경로를 분리 | 목표 달성으로 중단 |
 
 반복 중단: 목표 달성, 개선 정체, 반복 실패, 시간·비용 한도 도달 또는 권한 경계에서 중단하고 사유를 기록한다.
 

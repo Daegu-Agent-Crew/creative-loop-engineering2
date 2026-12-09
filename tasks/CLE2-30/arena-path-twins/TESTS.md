@@ -13,7 +13,7 @@
 - **검증 일자**: 2026-12-09
 - **검증자**: 대구루
 - **결과**: 통과
-- **근거 링크**: https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48253603529
+- **근거 링크**: https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/pull/194/checks
 
 ## 비고
 기존 `why` 차이로 5/5라고 기록된 값을 4/5로 정정한다. 과거 경기 전체 재판정은 이번 범위에 포함하지 않는다.
