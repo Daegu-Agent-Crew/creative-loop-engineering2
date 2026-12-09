@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>반증 탐정 — Case 1: 사라진 연구원</title>
+<style>
+:root{--bg:#0b0d12;--card:#141824;--line:#232a3a;--tx:#e8ecf4;--tx2:#9aa4b8;--ac:#6ee7a8;--bad:#ef7d7d;--warn:#f2b26b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.65;padding:12px 14px 60px}
+.wrap{max-width:800px;margin:0 auto}
+header{padding:20px 0 8px;text-align:center}
+.eyebrow{color:var(--ac);font-size:12px;letter-spacing:.18em;font-weight:700}
+h1{font-size:clamp(22px,5vw,32px);margin:6px 0 4px}
+.sub{color:var(--tx2);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
+.phase{display:flex;gap:8px;justify-content:center;margin:8px 0;font-size:12px}
+.phase span{padding:4px 12px;border-radius:99px;background:#1e2a3f;border:1px solid var(--line)}
+.phase span.on{background:var(--ac);color:#0b0d12;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.clue{background:#0e1219;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;transition:all .2s;position:relative}
+.clue:hover{border-color:var(--ac);transform:translateY(-2px)}
+.clue .icon{font-size:28px;margin-bottom:4px}
+.clue .title{font-size:13px;font-weight:600;color:var(--tx)}
+.clue .detail{font-size:11.5px;color:var(--tx2);margin-top:4px}
+.clue.used{opacity:.4;pointer-events:none}
+.clue.contradicts{border-color:var(--bad);background:#1a0e0e}
+.hypothesis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.hyp{background:#0e1219;border:2px solid var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s}
+.hyp:hover{border-color:var(--ac)}
+.hyp.selected{border-color:var(--ac);background:#0e1a14}
+.hyp.destroyed{border-color:var(--bad);background:#1a0e0e;opacity:.3;pointer-events:none;position:relative}
+.hyp.destroyed::after{content:'💀 반증됨';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--bad);font-size:14px;font-weight:700}
+.hyp .hyp-title{font-size:15px;font-weight:700}
+.hyp .hyp-desc{font-size:11.5px;color:var(--tx2);margin-top:4px}
+#reveal{display:none;text-align:center;padding:20px}
+#reveal h2{color:var(--ac);font-size:24px;margin-bottom:8px}
+#reveal p{color:var(--tx2);font-size:14px;max-width:500px;margin:0 auto}
+.action-btn{display:block;width:100%;padding:12px;border:none;border-radius:10px;background:#1e2a3f;color:var(--tx);font-size:15px;cursor:pointer;margin:10px 0}
+.action-btn:hover{border-color:var(--ac);background:#253352}
+.action-btn.primary{background:var(--ac);color:#0b0d12;font-weight:700}
+#log{background:#0e1219;border-radius:10px;padding:10px;margin:10px 0;font-size:12px;color:var(--tx2);max-height:120px;overflow-y:auto}
+#log div{padding:2px 0;border-bottom:1px solid #1a2133}
+footer{color:#5b6474;font-size:12px;padding:18px 0 0;border-top:1px solid var(--line);margin-top:18px;text-align:center}
+</style></head><body><div class="wrap">
+<header>
+<p class="eyebrow">FALSIFICATION DETECTIVE</p>
+<h1>🔍 사라진 연구원</h1>
+<p class="sub">단서는 8장. 가설은 3개. 단 하나만 살아남는다.</p>
+</header>
+
+<div class="phase" id="phaseBar">
+<span class="on" id="ph1">① 단서 수집</span>
+<span id="ph2">② 가설 선택</span>
+<span id="ph3">③ 반증</span>
+<span id="ph4">④ 진실</span>
+</div>
+
+<section class="card" id="sec-clues">
+<h2 style="font-size:15px;margin-bottom:8px">📋 단서 — 클릭해서 조사</h2>
+<div class="grid" id="clueGrid"></div>
+</section>
+
+<section class="card" id="sec-hypothesis" style="display:none">
+<h2 style="font-size:15px;margin-bottom:8px">🧠 가설 — 어느 것이 진실인가?</h2>
+<div class="hypothesis" id="hypGrid"></div>
+<div id="log"></div>
+</section>
+
+<section class="card" id="sec-contradict" style="display:none">
+<h2 style="font-size:15px;margin-bottom:8px">⚡ 반증 — 이 가설과 모순되는 단서를 찾아라</h2>
+<p style="font-size:12px;color:var(--tx2);margin-bottom:8px">선택한 가설과 모순되는 단서를 클릭. 틀려도 힌트가 됩니다.</p>
+<div class="grid" id="contraGrid"></div>
+</section>
+
+<section class="card" id="reveal">
+<h2 id="revealTitle"></h2>
+<p id="revealText"></p>
+<button class="action-btn primary" onclick="location.reload()">🔄 다시 도전</button>
+</section>
+
+<footer>CLE2-34 Phase 1 프로토타입 · agent:daeguru2 · 반증 탐정 — 가설을 세우고 스스로 부숴라</footer>
+</div>
+<script>
+const CLUES = [
+ {id:1, icon:'📍', title:'마지막 위치', detail:'연구소 3층 AI실. 12/8 21:30 퇴근 기록.'},
+ {id:2, icon:'📱', title:'통화 기록', detail:'21:45, 2분 통화. 상대: "모르는 번호". 내용: "준비됐습니다"'},
+ {id:3, icon:'📓', title:'연구 노트', detail:'"진짜 문제는 코드가 아니라 데이터다" — 마지막 페이지, 급한 글씨'},
+ {id:4, icon:'🗣️', title:'동료 증언', detail:'"그날 평소보다 조용했어요. 커피도 안 마시고"'},
+ {id:5, icon:'🎥', title:'CCTV', detail:'21:28 연구소 정문 출입. 가방을 들고 있음. 뛰지 않음. 걸어서 나감.'},
+ {id:6, icon:'☕', title:'커피잔', detail:'책상 위. 반쯤 마신 상태. 식지 않음 — 퇴근 직전까지 마셨음'},
+ {id:7, icon:'🌧️', title:'날씨', detail:'당일 폭우. 우산 없이 나감 — 의도적? 급한 상황?'},
+ {id:8, icon:'🔒', title:'보안 로그', detail:'22:00 개인 클라우드 접속. 파일 3개 업로드. 이후 접속 없음'}
+];
+const HYPS = [
+ {id:'A', title:'조퇴', detail:'그냥 집에 갔다. 특별한 일 없음.', contradictions:[1,6]},
+ {id:'B', title:'납치', detail:'누군가 데려갔다. "준비됐습니다"는 협박.', contradictions:[5,7]},
+ {id:'C', title:'자발적 은둔', detail:'스스로 사라졌다. 무언가 계획.', contradictions:[]}
+];
+let phase=1, usedClues=[], selectedHyp=null, destroyed=[];
+function init(){
+ const g=document.getElementById('clueGrid');
+ g.innerHTML=CLUES.map(c=>'<div class="clue" onclick="investigate('+c.id+')" id="clue-'+c.id+'"><div class="icon">'+c.icon+'</div><div class="title">'+c.title+'</div><div class="detail" style="display:none">'+c.detail+'</div></div>').join('');
+}
+function investigate(id){
+ const el=document.getElementById('clue-'+id);
+ el.querySelector('.detail').style.display='block';
+ el.classList.add('used');
+ if(!usedClues.includes(id)) usedClues.push(id);
+ if(usedClues.length>=5) showHypotheses();
+}
+function showHypotheses(){
+ document.getElementById('sec-clues').style.display='none';
+ document.getElementById('sec-hypothesis').style.display='block';
+ document.getElementById('ph1').classList.remove('on');
+ document.getElementById('ph2').classList.add('on');
+ const g=document.getElementById('hypGrid');
+ g.innerHTML=HYPS.map(h=>'<div class="hyp" onclick="selectHyp(''+h.id+'')" id="hyp-'+h.id+'"><div class="hyp-title">'+h.title+'</div><div class="hyp-desc">'+h.detail+'</div></div>').join('');
+ log('가설을 선택하세요. 그리고 반증을 찾아 부숴야 합니다.');
+}
+function selectHyp(id){
+ document.querySelectorAll('.hyp').forEach(e=>e.classList.remove('selected'));
+ document.getElementById('hyp-'+id).classList.add('selected');
+ selectedHyp=id;
+ document.getElementById('sec-contradict').style.display='block';
+ document.getElementById('ph2').classList.remove('on');
+ document.getElementById('ph3').classList.add('on');
+ const g=document.getElementById('contraGrid');
+ g.innerHTML=CLUES.map(c=>'<div class="clue" onclick="tryContradict('+c.id+')" id="contra-'+c.id+'"><div class="icon">'+c.icon+'</div><div class="title">'+c.title+'</div></div>').join('');
+ log('가설 "'+HYPS.find(h=>h.id===id).title+'" 선택됨. 반증 단서를 찾으세요.');
+}
+function tryContradict(clueId){
+ const hyp=HYPS.find(h=>h.id===selectedHyp);
+ if(hyp.contradictions.includes(clueId)){
+  log('⚡ 반증 성공! 단서 "'+CLUES.find(c=>c.id===clueId).title+'"가 가설 "'+hyp.title+'"와 모순됩니다.');
+  document.getElementById('contra-'+clueId).classList.add('contradicts');
+  document.getElementById('hyp-'+selectedHyp).classList.add('destroyed');
+  destroyed.push(selectedHyp);
+  if(destroyed.length===2){ reveal(); return; }
+  const remaining=HYPS.filter(h=>!destroyed.includes(h.id));
+  if(remaining.length>0){
+   selectedHyp=remaining[0].id;
+   log('남은 가설: '+remaining.map(h=>h.title).join(', ')+' — 계속 반증을 찾으세요.');
+  }
+ }else{
+  log('❌ "'+CLUES.find(c=>c.id===clueId).title+'"는 가설 "'+hyp.title+'"와 모순되지 않습니다.');
+ }
+}
+function log(msg){
+ const l=document.getElementById('log');
+ l.innerHTML='<div>'+msg+'</div>'+l.innerHTML;
+}
+function reveal(){
+ document.getElementById('sec-clues').style.display='none';
+ document.getElementById('sec-hypothesis').style.display='none';
+ document.getElementById('sec-contradict').style.display='none';
+ document.getElementById('ph3').classList.remove('on');
+ document.getElementById('ph4').classList.add('on');
+ const winner=HYPS.find(h=>!destroyed.includes(h.id));
+ document.getElementById('reveal').style.display='block';
+ document.getElementById('revealTitle').textContent='🎉 진실: '+winner.title;
+ document.getElementById('revealText').innerHTML=winner.id==='C' ? '연구원은 스스로 떠났다.<br><br>노트의 "진짜 문제는 코드가 아니라 데이터다" — AI가 코드를 대신하는 시대에 데이터 선별이 핵심임을 깨달은 그는, 클라우드에 연구 자료를 올린 뒤 폭우 속으로 걸어 나갔다. 우산도 없이. <b>모순 없는 가설은 하나뿐이었다.</b>' : winner.detail;
+}
+init();
+</script></body></html>
