@@ -3,179 +3,39 @@ name: Auto Update Task Status
 on:
   push:
     branches: [main]
+  pull_request:
+    paths:
+      - .github/workflows/task-autoupdate.yml
+      - scripts/task-completion.js
+      - scripts/task-completion.test.js
+      - scripts/check-task-completion-workflow.js
+      - tasks/_template/GOAL.md
+      - tasks/_template/STATUS.md
+      - tasks/_template/TESTS.md
 
 permissions:
-  contents: write
-  issues: write
+  contents: read
 
 jobs:
-  update-task-status:
+  verify-completion-gate:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test scripts/task-completion.test.js
+      - run: node scripts/check-task-completion-workflow.js
+
+  update-task-status:
+    if: github.event_name == 'push'
+    needs: verify-completion-gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
 
-      - name: Parse CLE2 IDs from commit and update STATUS.md
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-
-            // Get the commit messages that triggered this push
-            const commits = context.payload.commits || [];
-            if (commits.length === 0) {
-              core.info('No commits found, skipping.');
-              return;
-            }
-
-            // Completion is destructive task state. Require an explicit marker such as
-            // [complete CLE2-16] instead of treating every commit that mentions a task
-            // as proof that all goals and tests passed.
-            const completionIds = new Set();
-            let prNumber = null;
-
-            for (const commit of commits) {
-              const msg = commit.message || '';
-
-              for (const m of msg.matchAll(/\[complete\s+CLE2-(\d+)\]/ig)) {
-                completionIds.add(m[1]);
-              }
-
-              // Fix: also collect all PR numbers, prefer the last one found
-              for (const m of msg.matchAll(/\(#(\d+)\)/g)) {
-                prNumber = m[1];
-              }
-            }
-
-            if (completionIds.size === 0) {
-              core.info('No explicit [complete CLE2-N] marker found, skipping task completion.');
-              return;
-            }
-
-            const today = new Date().toISOString().slice(0, 10);
-            const refTag = prNumber ? `PR #${prNumber}` : 'direct commit';
-
-            for (const cle2Id of completionIds) {
-              core.info(`Processing CLE2-${cle2Id}, ${refTag}`);
-
-              const taskBase = `tasks/CLE2-${cle2Id}`;
-
-              // Find ALL slug directories (fix: was first directory only)
-              let slugDirs = [];
-              try {
-                const entries = fs.readdirSync(taskBase);
-                for (const entry of entries) {
-                  const stat = fs.statSync(`${taskBase}/${entry}`);
-                  if (stat.isDirectory()) {
-                    slugDirs.push(entry);
-                  }
-                }
-              } catch (e) {
-                core.info(`No task directory found for CLE2-${cle2Id}, skipping.`);
-                continue;
-              }
-
-              if (slugDirs.length === 0) {
-                core.info(`No slug directory found for CLE2-${cle2Id}, skipping.`);
-                continue;
-              }
-
-              // If multiple slug dirs exist, process all but log a warning
-              if (slugDirs.length > 1) {
-                core.warning(`CLE2-${cle2Id} has ${slugDirs.length} slug directories: ${slugDirs.join(', ')}. Processing all.`);
-              }
-
-              for (const slugDir of slugDirs) {
-                const statusPath = `${taskBase}/${slugDir}/STATUS.md`;
-                if (!fs.existsSync(statusPath)) {
-                  core.info(`STATUS.md not found at ${statusPath}, skipping.`);
-                  continue;
-                }
-
-                // Update STATUS.md
-                let content = fs.readFileSync(statusPath, 'utf8');
-
-                content = content.replace(/## 현재 상태\n[🔄✅⏸️].*$/m, `## 현재 상태\n✅ 완료`);
-                content = content.replace(/🔄 진행 중/g, '✅ 완료');
-                content = content.replace(/⏸️ 대기/g, '✅ 완료');
-
-                const phaseMatch = content.match(/전체 Phase:\s*(\d+)\/(\d+)/);
-                if (phaseMatch) {
-                  const total = phaseMatch[2];
-                  content = content.replace(/전체 Phase:\s*\d+\/\d+\s*완료/, `전체 Phase: ${total}/${total} 완료`);
-                  content = content.replace(/현재 Phase:.*$/m, '현재 Phase: 완료');
-                }
-
-                // Move 진행 중 items to 완료 (fix: handle all 3 checkbox formats)
-                const inProgressSection = content.match(/## 진행 중인 작업\n([\s\S]*?)(?=\n## |$)/);
-                if (inProgressSection) {
-                  // Match all checkbox variants: ☐ ⬜ and - [ ]
-                  const checkboxLines = inProgressSection[1].match(/^- \[ \].*$/gm) || [];
-                  checkboxLines.push(...(inProgressSection[1].match(/^[☐⬜].*$/gm) || []));
-                  if (checkboxLines.length > 0) {
-                    const completedItems = checkboxLines.map(s => s.replace(/- \[ \]/, '- [x]').replace(/[☐⬜]/, '✅')).join('\n') + '\n';
-                    content = content.replace(
-                      /(## 완료된 작업\n(?:- \[x\].*\n|✅.*\n)*)/,
-                      `$1${completedItems}`
-                    );
-                  }
-                }
-                // Fix: Replace entire section content to prevent duplicate (없음) insertion.
-                // Old regex used (?:- \[ \].*\n)* which matches zero times → duplicate (없음) each run.
-                content = content.replace(
-                  /## 진행 중인 작업\n[\s\S]*?(?=\n## |$)/,
-                  '## 진행 중인 작업\n- (없음)\n'
-                );
-
-                // Add changelog entry
-                const changelogEntry = `| ${today} | ${refTag} 머지 완료, 자동 업데이트 | GitHub Actions |`;
-                if (content.includes('## 변경 이력')) {
-                  const lastSep = content.lastIndexOf('|---');
-                  if (lastSep >= 0) {
-                    const insertPos = content.indexOf('\n', lastSep);
-                    content = content.slice(0, insertPos + 1) + changelogEntry + '\n' + content.slice(insertPos + 1);
-                  }
-                }
-
-                // Fix: Same zero-match fix for 다음 작업 section
-                content = content.replace(
-                  /## 다음 작업\n[\s\S]*?(?=\n## |$)/,
-                  '## 다음 작업\n- (없음)\n'
-                );
-                content = content.replace(/## 블로커\n-.*$/m, '## 블로커\n- 없음');
-
-                fs.writeFileSync(statusPath, content);
-                core.info(`Updated ${statusPath}`);
-
-                // Update TESTS.md (fix: handle all 3 checkbox formats ☐ ⬜ - [ ])
-                const testsPath = `${taskBase}/${slugDir}/TESTS.md`;
-                if (fs.existsSync(testsPath)) {
-                  let testsContent = fs.readFileSync(testsPath, 'utf8');
-                  // Fix: all 3 checkbox formats → checked
-                  testsContent = testsContent.replace(/[☐⬜]/gu, '✅');
-                  testsContent = testsContent.replace(/- \[ \]/g, '- [x]');
-                  testsContent = testsContent.replace(/\*\*결과\*\*:.*$/m, '**결과**: 통과');
-                  testsContent = testsContent.replace(/\*\*검증 일자\*\*:.*$/m, `**검증 일자**: ${today}`);
-                  fs.writeFileSync(testsPath, testsContent);
-                  core.info(`Updated ${testsPath}`);
-                }
-
-                // Fix: Check GOAL.md completion before blindly marking '완료'
-                const goalPath = `${taskBase}/${slugDir}/GOAL.md`;
-                if (fs.existsSync(goalPath)) {
-                  const goalContent = fs.readFileSync(goalPath, 'utf8');
-                  const uncheckedGoals = goalContent.match(/- \[ \]/g) || [];
-                  const uncheckedBoxes = goalContent.match(/[☐⬜]/gu) || [];
-                  const totalUnchecked = uncheckedGoals.length + uncheckedBoxes.length;
-                  if (totalUnchecked > 0) {
-                    core.warning(`CLE2-${cle2Id}/${slugDir}: GOAL.md has ${totalUnchecked} unchecked items, but STATUS marked as 완료. Manual verification needed.`);
-                  }
-                }
-              }
-            }
+      - name: Complete only evidenced tasks
+        run: node scripts/task-completion.js
 
       - name: Commit changes
         run: |
@@ -183,14 +43,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add tasks/
           git diff --staged --quiet || {
-            # Fix: use actual CLE2 IDs from commit messages, not unset vars.CLE2_ID
-            # Extract CLE2 IDs from the trigger commits
-            CLE2_IDS=$(git log --format='%s' -${{ github.event.commits.length || 1 }} | grep -oP 'CLE2-\d+' | sort -u | tr '\n' ' ' | sed 's/ $//')
-            if [ -z "$CLE2_IDS" ]; then
-              CLE2_IDS="task"
-            fi
-            git commit -m "chore: auto-update ${CLE2_IDS} task status (merged)"
+            git commit -m "chore: auto-update evidenced task status"
             git push
           }
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

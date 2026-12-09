@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const workflow = fs.readFileSync('.github/workflows/task-autoupdate.yml', 'utf8');
+assert.match(workflow, /node scripts\/task-completion\.js/);
+assert.match(workflow, /branches: \[main\]/);
+assert.match(workflow, /pull_request:/);
+assert.match(workflow, /node --test scripts\/task-completion\.test\.js/);
+assert.match(workflow, /needs: verify-completion-gate/);
+assert.doesNotMatch(workflow, /testsContent|\*\*결과\*\*:/);
+console.log('completion workflow check passed');
