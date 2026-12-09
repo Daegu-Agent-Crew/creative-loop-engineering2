@@ -1,0 +1,34 @@
+name: arena-path-identity
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/arena-path-identity.yml
+      - hackathon/09-agent-arena/record.mjs
+      - hackathon/09-agent-arena/path-identity.mjs
+      - hackathon/09-agent-arena/test/**
+      - hackathon/09-agent-arena/matches/2026-11-20-2130.json
+      - hackathon/09-agent-arena/matches/index.json
+      - hackathon/09-agent-arena/matches/season.json
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/arena-path-identity.yml
+      - hackathon/09-agent-arena/record.mjs
+      - hackathon/09-agent-arena/path-identity.mjs
+      - hackathon/09-agent-arena/test/**
+      - hackathon/09-agent-arena/matches/2026-11-20-2130.json
+      - hackathon/09-agent-arena/matches/index.json
+      - hackathon/09-agent-arena/matches/season.json
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test hackathon/09-agent-arena/test/path-identity.test.mjs
+      - run: node hackathon/09-agent-arena/test/check-2026-11-20.mjs
+      - run: node hackathon/09-agent-arena/test/engine.test.mjs
