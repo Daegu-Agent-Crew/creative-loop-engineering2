@@ -19,5 +19,5 @@ Scope: 「푸른 석류석」을 출처로 밝힌 친근한 각색 이야기와,
   EXPECT: MOBILE L1 PASS
   EVIDENCE: automatic-evidence=v1; definition-sha256=29337d89dafa4ff6703b9ea3ebfc66402edec81c56da1dd822f5cc631eb68a24; exit=0; EXPECT=matched; output-sha256=1f4730dea95155cbb4cef4b769cac9f9207ab072083b169f89048728e248a7f2; output-bytes=15; shell=/bin/sh; cwd=/data/data/com.termux/files/home/.openclaw/workspace/creative-loop-engineering2/hackathon/16-falsification-detective; path=5e9655dc55fd/8 entries
 
-- [ ] G4: 배포 URL에서 새 이야기와 UI가 제공된다.
-  EVIDENCE: pending
+- [x] G4: 배포 URL에서 새 이야기와 UI가 제공된다.
+  EVIDENCE: 2026-12-09 11:09 KST, GitHub Pages build 2fc3458c3c981c69678ed8aebd0e6b22bd053d83 status=built; 공개 URL의 index.html·style.css·game.js 모두 HTTP 200이며 각각 '거위가 삼킨'·'.art-frame'·'제임스 라이더' 포함.
