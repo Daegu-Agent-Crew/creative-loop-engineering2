@@ -10,6 +10,7 @@ on:
       - hackathon/09-agent-arena/matches/2026-11-20-2130.json
       - hackathon/09-agent-arena/matches/index.json
       - hackathon/09-agent-arena/matches/season.json
+      - tasks/CLE2-30/arena-path-twins/**
   push:
     branches: [main]
     paths:
@@ -20,6 +21,7 @@ on:
       - hackathon/09-agent-arena/matches/2026-11-20-2130.json
       - hackathon/09-agent-arena/matches/index.json
       - hackathon/09-agent-arena/matches/season.json
+      - tasks/CLE2-30/arena-path-twins/**
 
 permissions:
   contents: read
