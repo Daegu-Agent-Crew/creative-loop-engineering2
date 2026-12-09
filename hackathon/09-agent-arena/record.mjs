@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RULES, HOUSE, runMatch } from './engine.js';
 import { BarFeed } from './feed.js';
+import { annotatePaths } from './path-identity.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
@@ -59,14 +60,8 @@ for (const [s, f] of Object.entries(feeds)) {
 const match = { id, start, end, warm, kst_start: kst.slice(0, 16).replace('T', ' '), rules: RULES, strategies, bars };
 const { results, ranking } = runMatch(match);
 
-// #143 실행 경로 활성화 판정 — 이벤트열(진입·청산 k·사유)이 같은 전략끼리 묶어 표시
-const pathKey = r => (r.events || []).map(e => e.type + ':' + e.k + ':' + e.why).join('|') || 'no-entry';
-const pathGroups = {};
-for (const r of results) (pathGroups[pathKey(r)] ??= []).push(r.agent);
-for (const r of results) {
-  r.path_twins = pathGroups[pathKey(r)].filter(a => a !== r.agent);
-  r.unique_path = r.path_twins.length === 0;
-}
+// #157: compare observed execution, independently of strategy configuration.
+const paths = annotatePaths(results, strategies);
 match.results = results.map(({ curve, ...r }) => ({ ...r, curve }));
 match.ranking = ranking;
 mkdirSync(join(HERE, 'matches'), { recursive: true });
@@ -77,7 +72,7 @@ const idxF = join(HERE, 'matches', 'index.json');
 const idx = existsSync(idxF) ? JSON.parse(readFileSync(idxF, 'utf8')) : [];
 const summary = { id, kst_start: match.kst_start, ranking, scores: Object.fromEntries(results.map(r => [r.agent, r.score])),
   rets: Object.fromEntries(results.map(r => [r.agent, r.ret])), liquidated: results.filter(r => r.liquidated).map(r => r.agent),
-  paths: { distinct: Object.keys(pathGroups).length, total: results.length }, unique_path_agents: results.filter(r => r.unique_path).map(r => r.agent) };
+  paths, unique_path_agents: results.filter(r => r.unique_path).map(r => r.agent) };
 writeFileSync(idxF, JSON.stringify([summary, ...idx.filter(m => m.id !== id)], null, 1));
 const season = {};
 for (const m of [summary, ...idx.filter(m => m.id !== id)].filter(m => !m.id.startsWith('test-'))) for   // 시범 경기(test-)는 시즌 제외

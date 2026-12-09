@@ -691,12 +691,10 @@
   },
   "liquidated": [],
   "paths": {
-   "distinct": 5,
+   "distinct": 4,
    "total": 5
   },
   "unique_path_agents": [
-   "daeguru",
-   "daeguru2",
    "laika",
    "house-hold",
    "house-coin"
