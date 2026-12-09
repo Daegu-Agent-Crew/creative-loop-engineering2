@@ -121,7 +121,7 @@ function buildTimeline(){
   g.innerHTML=html;
   g.querySelectorAll('.tlnm').forEach(el=>el.addEventListener('click',()=>select(el.dataset.sym)));
   g.querySelectorAll('.cell[data-sym]').forEach(el=>el.addEventListener('click',()=>{
-    dateIdx=+document.getElementById('slider').value=D.dates.indexOf(el.dataset.d); render(); stop();
+    dateIdx=D.dates.indexOf(el.dataset.d); document.getElementById('slider').value=dateIdx; render(); stop();
   }));
 }
 function select(s){ selected = (selected===s?null:s);

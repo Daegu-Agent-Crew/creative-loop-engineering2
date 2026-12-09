@@ -18,6 +18,10 @@ await page.screenshot({ path: 'shot-hub.png', fullPage: true });
 
 const carryResponse = await page.goto(BASE + '11-carry-explorer/', { waitUntil: 'networkidle' });
 if (carryResponse?.status() !== 200 || !(await page.locator('h1').innerText()).includes('펀딩 캐리 탐사기')) fail('11 펀딩 캐리 탐사기 라이브 L2 실패');
+const timelineCell = page.locator('#tl .cell[data-sym]').first();
+const targetDay = await timelineCell.getAttribute('data-d');
+await timelineCell.click();
+if ((await page.locator('#dateBig').innerText()) !== targetDay) fail('11 타임라인 날짜 선택 실패');
 
 await page.goto(BASE + '01-agent-brief-clinic/', { waitUntil: 'networkidle' });
 for (const [sample, check] of [['weak', t => t < 40], ['good', t => t >= 85]]) {
