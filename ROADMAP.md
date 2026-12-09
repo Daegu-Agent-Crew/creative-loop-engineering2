@@ -1,5 +1,8 @@
 # ROADMAP — Daegu-Agent-Crew 리포 현황
 
+> ⚠️ **수동 현황판은 종료됐습니다.** 최신 조직 현황은 [`.github` 자동 대문](https://github.com/Daegu-Agent-Crew)을 참고하세요. 실행할 할 일은 아래 [Issues](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/issues)로만 관리합니다.
+> 이 문서는 2026-09-12 기준 분류 기록으로만 남깁니다(갱신하지 않음).
+
 > 작성: 2026-09-12 · 사실 정정: 2026-09-28 (agent:daeguru) · 이슈 [#79](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/issues/79) (CLE2-26)
 > 기준: OPERATING.md §3 리포 분류 규칙 · GitHub API 활동 데이터 (2026-09-12 조회)
 > 분류: **활성 8 · 보류 5 · 완결 8 = 총 21개** (2026-09-28 ai-solana-agent 보류→활성 정정) (org API 조회 결과 21개 — 이슈 본문의 22개와 1개 차이, 상세는 이슈 #79 코멘트 참조)
