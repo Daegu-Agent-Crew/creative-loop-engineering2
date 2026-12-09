@@ -101,7 +101,7 @@ try {
         });
         const protectedByPanel = ${JSON.stringify(protectedByPanel)};
         const overlaps = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
-        const protectedClear = bubbles.every((bubble) => {
+        const protectedHits = bubbles.flatMap((bubble) => {
           const art = bubble.closest('.art').getBoundingClientRect();
           const box = bubble.getBoundingClientRect();
           const actual = {
@@ -111,7 +111,7 @@ try {
             height: box.height / art.height * 100
           };
           const id = bubble.closest('.panel').dataset.panelId;
-          return !(protectedByPanel[id] || []).some((protectedBox) => overlaps(actual, protectedBox));
+          return (protectedByPanel[id] || []).some((protectedBox) => overlaps(actual, protectedBox)) ? [id] : [];
         });
         return {
           panels: panels.length,
@@ -120,7 +120,8 @@ try {
           overflowPx: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
           minBubbleFont: Math.min(...bubbles.map((bubble) => parseFloat(getComputedStyle(bubble).fontSize))),
           insideArt,
-          protectedClear
+          protectedClear: protectedHits.length === 0,
+          protectedHits
         };
       })()`
     });
