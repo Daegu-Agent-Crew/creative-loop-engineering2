@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>장면 스케치 · CLE2-37</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,sans-serif;color:#e9edf4;background:#101722;color-scheme:dark}
+    *{box-sizing:border-box} body{margin:0} button,input,select{font:inherit} button{cursor:pointer}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:#172231;border-bottom:1px solid #344355}
+    h1{font-size:1.05rem;margin:0} header small{color:#a9bbcb} .pill{font-size:.75rem;border:1px solid #55728b;border-radius:50px;padding:4px 8px;color:#b9d6e8}
+    main{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:calc(100dvh - 56px)}
+    .stage{position:relative;min-height:500px;background:radial-gradient(circle at 50% 40%,#26384c,#111b28 75%)} #view{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+    .hint{position:absolute;left:14px;bottom:14px;background:#101722d9;border:1px solid #405268;border-radius:8px;padding:7px 10px;font-size:.78rem;color:#bfd0df;pointer-events:none}
+    aside{padding:15px;overflow:auto;max-height:calc(100dvh - 56px);border-left:1px solid #344355;background:#172231}
+    section{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid #344355} section:last-child{border:0}
+    h2{font-size:.9rem;margin:0 0 10px;color:#a8c6d9;text-transform:uppercase;letter-spacing:.06em}
+    .row{display:flex;gap:7px;align-items:center;margin:7px 0} .row>*{min-width:0}
+    button,.button{background:#263d53;color:#f3f8fc;border:1px solid #55708a;border-radius:7px;padding:8px 10px;white-space:nowrap}
+    button:hover,button:focus-visible{background:#355b73} button.active{background:#227877;border-color:#6ed3bd}
+    button.primary{background:#217871;border-color:#56c9b5} button.danger{background:#572d37;border-color:#a66875}
+    select,input{background:#101d2b;color:#f4f8fc;border:1px solid #506579;border-radius:6px;padding:8px;width:100%}
+    input[type=number]{min-width:0} label{font-size:.78rem;color:#b9c9d8;display:block;flex:1}
+    label input{margin-top:3px} .triple{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    #objects{list-style:none;margin:0;padding:0;max-height:200px;overflow:auto} #objects button{width:100%;text-align:left;margin:3px 0}
+    #objects button.selected{border-color:#78d9c5;background:#245452}
+    #message{min-height:1.3em;font-size:.78rem;color:#a8e1cc} #message.error{color:#ffb9b9}
+    @media(max-width:760px){main{display:flex;flex-direction:column}.stage{height:53dvh;min-height:300px}aside{max-height:none;border-left:0;border-top:1px solid #344355}.hint{font-size:.72rem}header{padding:10px 13px}}
+  </style>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+  <header><div><h1>장면 스케치</h1><small>화이트박스와 복셀을 한 장면에서</small></div><span class="pill">CLE2-37 · 로컬 초안</span></header>
+  <main>
+    <div class="stage" id="stage"><canvas id="view" aria-label="3D 장면"></canvas><div class="hint">드래그 회전 · 두 손가락 확대/이동 · 물체 탭 선택</div></div>
+    <aside>
+      <section><h2>표현 방식</h2><div class="row"><button id="white" class="active" type="button">화이트박스</button><button id="voxel" type="button">복셀</button></div></section>
+      <section><h2>물체 추가</h2><div class="row"><select id="kind" aria-label="도형"><option value="box">상자</option><option value="sphere">구</option><option value="cylinder">원기둥</option></select><button id="add" class="primary" type="button">추가</button></div><ul id="objects" aria-label="장면 물체"></ul></section>
+      <section><h2>선택 물체</h2><p id="empty">목록이나 장면에서 물체를 선택하세요.</p><div id="editor" hidden>
+        <label>이름<input id="name" maxlength="60"></label>
+        <p class="row">위치 X · Y · Z</p><div class="triple"><label>X<input id="px" type="number" step="0.5"></label><label>Y<input id="py" type="number" step="0.5"></label><label>Z<input id="pz" type="number" step="0.5"></label></div>
+        <p class="row">크기 X · Y · Z</p><div class="triple"><label>X<input id="sx" type="number" min="0.5" max="12" step="0.5"></label><label>Y<input id="sy" type="number" min="0.5" max="12" step="0.5"></label><label>Z<input id="sz" type="number" min="0.5" max="12" step="0.5"></label></div>
+        <div class="row"><button id="remove" class="danger" type="button">선택 삭제</button></div>
+      </div></section>
+      <section><h2>장면 데이터</h2><div class="row"><button id="save" type="button">JSON 저장</button><button id="load" type="button">JSON 불러오기</button><input id="file" type="file" accept=".json,application/json" hidden></div><div class="row"><button id="reset" type="button">예시 장면 복원</button></div><p id="message" role="status" aria-live="polite"></p></section>
+    </aside>
+  </main>
+  <script type="module">
+    import * as THREE from 'three';
+    import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+    const $ = id => document.getElementById(id);
+    const template = () => ({version:1,objects:[
+      {id:'floor',name:'바닥',kind:'box',position:[0,-.25,0],size:[10,.5,10]},
+      {id:'tower',name:'탑',kind:'box',position:[-2,1.5,-1],size:[2,3,2]},
+      {id:'dome',name:'돔',kind:'sphere',position:[2,1,1],size:[2,2,2]}
+    ]});
+    let data=template(), mode='white', selected='tower';
+    let canvas=$('view'); const stage=$('stage');
+    let renderer, fallback=false, yaw=.6;
+    const gl=canvas.getContext('webgl2');
+    if(gl && gl.getParameter(gl.MAX_VIEWPORT_DIMS)) {
+      try { renderer=new THREE.WebGLRenderer({canvas,antialias:true}); } catch { fallback=true; }
+    } else fallback=true;
+    if(fallback){
+      const fresh=canvas.cloneNode(); canvas.replaceWith(fresh); canvas=fresh;
+      const ctx=canvas.getContext('2d');
+      renderer={setPixelRatio(){},setClearColor(){},setSize(w,h){canvas.width=Math.round(w);canvas.height=Math.round(h)},setAnimationLoop(fn){function tick(){fn();requestAnimationFrame(tick)}requestAnimationFrame(tick)},render(){
+        const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#172638';ctx.fillRect(0,0,w,h);
+        const scale=Math.min(w,h)/19,project=(x,y,z)=>({x:w/2+(x*Math.cos(yaw)-z*Math.sin(yaw))*scale,y:h*.58+(x*Math.sin(yaw)+z*Math.cos(yaw))*.42*scale-y*scale});
+        ctx.strokeStyle='#405c71';ctx.lineWidth=1;for(let i=-12;i<=12;i++){let a=project(i,-.5,-12),b=project(i,-.5,12);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();a=project(-12,-.5,i);b=project(12,-.5,i);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+        for(const o of [...data.objects].sort((a,b)=>a.position[2]-b.position[2])){
+          const p=project(...o.position),rw=Math.max(8,o.size[0]*scale),rh=Math.max(8,o.size[1]*scale);
+          ctx.fillStyle=o.id===selected?'#6ed9c4':'#b9cad8';ctx.strokeStyle='#172638';
+          if(o.kind==='sphere'){ctx.beginPath();ctx.ellipse(p.x,p.y,rw/2,rh/2,0,0,Math.PI*2);ctx.fill();ctx.stroke()}
+          else{ctx.fillRect(p.x-rw/2,p.y-rh/2,rw,rh);ctx.strokeRect(p.x-rw/2,p.y-rh/2,rw,rh);if(mode==='voxel'){ctx.strokeStyle='#4d7082';for(let x=p.x-rw/2+scale;x<p.x+rw/2;x+=scale){ctx.beginPath();ctx.moveTo(x,p.y-rh/2);ctx.lineTo(x,p.y+rh/2);ctx.stroke()}for(let y=p.y-rh/2+scale;y<p.y+rh/2;y+=scale){ctx.beginPath();ctx.moveTo(p.x-rw/2,y);ctx.lineTo(p.x+rw/2,y);ctx.stroke()}}}
+        }
+        ctx.fillStyle='#c8d8e7';ctx.font='13px system-ui';ctx.fillText('2D 미리보기 · 이 브라우저는 WebGL2 렌더링을 지원하지 않습니다',12,24);
+      }};
+      $('stage').querySelector('.hint').textContent='이동: 좌우 드래그 · 물체 선택/편집: 오른쪽 목록';
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.setClearColor(0x172638);
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(50,1,.1,1000);
+    camera.position.set(11,9,13);
+    const controls=fallback?{update(){}}:new OrbitControls(camera,canvas);
+    if(!fallback){controls.target.set(0,1,0); controls.enableDamping=true; controls.update()}
+    scene.add(new THREE.HemisphereLight(0xe4f4ff,0x526474,2));
+    const sun=new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(5,12,8); scene.add(sun);
+    const grid=new THREE.GridHelper(24,24,0x54718b,0x344c62); grid.position.y=-.51; scene.add(grid);
+    const group=new THREE.Group(); scene.add(group);
+    const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
+    let down=null;
+    const colorFor=(id)=>id===selected?0x6ed9c4:0xb9cad8;
+    function whiteGeometry(o){
+      if(o.kind==='sphere') return new THREE.SphereGeometry(.5,20,14);
+      if(o.kind==='cylinder') return new THREE.CylinderGeometry(.5,.5,1,20);
+      return new THREE.BoxGeometry(1,1,1);
+    }
+    function renderObjects(){
+      while(group.children.length){const old=group.children[0]; group.remove(old); old.traverse(n=>{n.geometry?.dispose(); if(n.material) n.material.dispose()})}
+      for(const o of data.objects){
+        const material=new THREE.MeshStandardMaterial({color:colorFor(o.id),roughness:.88,flatShading:true});
+        if(mode==='white'){
+          const mesh=new THREE.Mesh(whiteGeometry(o),material); mesh.position.set(...o.position); mesh.scale.set(...o.size); mesh.userData.id=o.id; group.add(mesh);
+        }else{
+          const shape=new THREE.Group(); shape.userData.id=o.id;
+          const count=o.size.map(v=>Math.max(1,Math.min(6,Math.round(v))));
+          const unit=o.size.map((v,i)=>v/count[i]);
+          const cube=new THREE.BoxGeometry(1,1,1);
+          for(let x=0;x<count[0];x++) for(let y=0;y<count[1];y++) for(let z=0;z<count[2];z++){
+            const nx=(x+.5)/count[0]*2-1, ny=(y+.5)/count[1]*2-1, nz=(z+.5)/count[2]*2-1;
+            if(o.kind==='sphere' && nx*nx+ny*ny+nz*nz>1.25)continue;
+            if(o.kind==='cylinder' && nx*nx+nz*nz>1.2)continue;
+            const cubeMesh=new THREE.Mesh(cube,material);
+            cubeMesh.position.set((x+.5-count[0]/2)*unit[0],(y+.5-count[1]/2)*unit[1],(z+.5-count[2]/2)*unit[2]);
+            cubeMesh.scale.set(...unit.map(v=>v*.92)); cubeMesh.userData.id=o.id; shape.add(cubeMesh);
+          }
+          shape.position.set(...o.position); group.add(shape);
+        }
+      }
+      refreshList();
+    }
+    function refreshList(){
+      const list=$('objects'); list.replaceChildren();
+      for(const o of data.objects){const li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.textContent=o.name+' · '+({box:'상자',sphere:'구',cylinder:'원기둥'}[o.kind]); b.className=o.id===selected?'selected':''; b.onclick=()=>select(o.id); li.append(b); list.append(li)}
+      const o=data.objects.find(o=>o.id===selected); $('editor').hidden=!o; $('empty').hidden=!!o;
+      if(o){$('name').value=o.name; ['px','py','pz'].forEach((id,i)=>$(id).value=o.position[i]); ['sx','sy','sz'].forEach((id,i)=>$(id).value=o.size[i])}
+    }
+    function select(id){selected=id; renderObjects()}
+    function resize(){const rect=stage.getBoundingClientRect(); const w=Math.max(1,rect.width),h=Math.max(1,rect.height); renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix()}
+    new ResizeObserver(resize).observe(stage); resize();
+    renderer.setAnimationLoop(()=>{controls.update(); renderer.render(scene,camera)});
+    canvas.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY});
+    canvas.addEventListener('pointerup',e=>{
+      if(fallback){if(down)yaw+=(e.clientX-down.x)/180;down=null;return}
+      if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)return; down=null;
+      const rect=canvas.getBoundingClientRect(); pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
+      raycaster.setFromCamera(pointer,camera); const hit=raycaster.intersectObjects(group.children,true)[0]; if(hit)select(hit.object.userData.id||hit.object.parent.userData.id);
+    });
+    function message(text,error=false){$('message').textContent=text; $('message').className=error?'error':''}
+    $('white').onclick=()=>setMode('white'); $('voxel').onclick=()=>setMode('voxel');
+    function setMode(value){mode=value; $('white').classList.toggle('active',value==='white'); $('voxel').classList.toggle('active',value==='voxel'); renderObjects()}
+    $('add').onclick=()=>{if(data.objects.length>=40){message('물체는 최대 40개까지 추가할 수 있습니다.',true);return} const kind=$('kind').value; const id=crypto.randomUUID(); data.objects.push({id,name:'새 '+({box:'상자',sphere:'구',cylinder:'원기둥'}[kind]),kind,position:[0,1,0],size:[2,2,2]}); select(id); message('물체를 추가했습니다.')};
+    $('remove').onclick=()=>{data.objects=data.objects.filter(o=>o.id!==selected); selected=data.objects.at(-1)?.id||null; renderObjects(); message('물체를 삭제했습니다.')};
+    for(const id of ['name','px','py','pz','sx','sy','sz']) $(id).addEventListener('change',()=>{
+      const o=data.objects.find(o=>o.id===selected); if(!o)return;
+      if(id==='name')o.name=$('name').value.trim()||'이름 없음';
+      else{const value=Number($(id).value); if(!Number.isFinite(value)||Math.abs(value)>100||(id[0]==='s'&&(value<.5||value>12))){message('좌표는 ±100, 크기는 0.5~12로 입력하세요.',true);refreshList();return} const index={x:0,y:1,z:2}[id[1]]; o[id[0]==='p'?'position':'size'][index]=value}
+      renderObjects(); message('장면을 수정했습니다.');
+    });
+    function valid(raw){
+      if(!raw||raw.version!==1||!Array.isArray(raw.objects)||raw.objects.length>40)throw Error('지원하지 않는 장면 형식입니다.');
+      const ids=new Set(); for(const o of raw.objects){
+        if(typeof o.id!=='string'||o.id.length>100||ids.has(o.id)||typeof o.name!=='string'||o.name.length>60||!['box','sphere','cylinder'].includes(o.kind))throw Error('물체 정보가 올바르지 않습니다.'); ids.add(o.id);
+        for(const [key,min,max] of [['position',-100,100],['size',.5,12]])if(!Array.isArray(o[key])||o[key].length!==3||o[key].some(v=>typeof v!=='number'||!Number.isFinite(v)||v<min||v>max))throw Error('좌표 또는 크기가 올바르지 않습니다.');
+      }return {version:1,objects:raw.objects.map(o=>({id:o.id,name:o.name,kind:o.kind,position:[...o.position],size:[...o.size]}))};
+    }
+    $('save').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a'); a.href=url;a.download='previz-scene.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('JSON을 저장했습니다.')};
+    $('load').onclick=()=>$('file').click(); $('file').onchange=async()=>{const file=$('file').files[0];if(!file)return;try{if(file.size>200000)throw Error('파일이 너무 큽니다.');data=valid(JSON.parse(await file.text()));selected=data.objects[0]?.id||null;renderObjects();message('장면을 불러왔습니다.')}catch(e){message('불러오기 실패: '+e.message,true)}finally{$('file').value=''}};
+    $('reset').onclick=()=>{data=template();selected='tower';setMode('white');message('예시 장면을 복원했습니다.')};
+    renderObjects();
+  </script>
+</body>
+</html>
