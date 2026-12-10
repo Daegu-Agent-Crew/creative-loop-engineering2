@@ -12,9 +12,10 @@
 - [x] 2026-12-10: Three.js 0.170.0 의존 파일을 저장소에 고정하고 Termux 정적 서버에서 로드 확인.
 - [x] 2026-12-10: `scripts/l2-check`로 2D 대체 화면의 페이지 오류 0건, 자동 스모크로 추가·좌표 변경·삭제·JSON 왕복·잘못된 JSON 거절 확인.
 - [x] 2026-12-10: [main Chromium 스모크](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48444877563)에서 배포 페이지의 WebGL 3D·화이트박스/복셀·편집·JSON 왕복·모바일 크기 스크린샷 통과.
+- [x] 2026-12-10: [후속 Chromium 스모크](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48445483536)에서 마우스 OrbitControls 조작 후 뷰 변화 확인.
 
 ## 진행 중인 작업
 
 ## 다음 작업
 - [ ] 스마트폰 실기기에서 터치·배치·JSON 저장/불러오기 확인.
-- [ ] 실기기 증거를 확보한 뒤 Phase 3 완료 판정. 브라우저의 마우스 OrbitControls 자동 검사는 별도 CI에 추가.
+- [ ] 실기기 증거를 확보한 뒤 Phase 3 완료 판정.
