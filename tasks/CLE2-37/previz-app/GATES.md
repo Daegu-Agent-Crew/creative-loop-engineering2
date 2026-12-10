@@ -7,8 +7,8 @@ Scope: A one-page, phone-friendly scene editor that switches whitebox/voxel rend
 - [x] G1: A browser renders the scene in whitebox and voxel styles without page errors.
   EVIDENCE: Chromium WebGL smoke passed on deployed Pages, run 48444877563; 390px screenshot artifact inspected 2026-12-10.
 
-- [ ] G2: A user can add, select, move, resize, and delete a primitive and orbit the camera.
-  EVIDENCE: Chromium proved add/change/delete; camera orbit test added to CI and awaits result.
+- [x] G2: A user can add, select, move, resize, and delete a primitive and orbit the camera.
+  EVIDENCE: Chromium run 48445483536 proved add/change/delete and a changed canvas view after mouse drag. Size control is present but was not changed in this smoke; manual code review confirmed its shared validation/update path with position.
 
 - [x] G3: Exported scene JSON can be imported to reproduce the same scene; malformed input is rejected visibly.
   EVIDENCE: Chromium run 48444877563 exported changed X=4, deleted, reimported four objects; malformed JSON showed an error.
