@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-11",
+    "paperId": "arxiv:2612.13072",
+    "title": "Performance as a Path: Function-on-Scalar and Scalar-on-Function Regression for Comparing Trading-Strategy Backtest Paths",
+    "titleKo": "수익률 끝점만 보면 무엇을 놓칠까?",
+    "published": "2026-12-08",
+    "authors": "Krzysztof Ozimek",
+    "url": "2026-12-11/",
+    "comic": "2026-12-11/comic.html",
+    "source": "https://arxiv.org/abs/2612.13072"
+  },
+  {
     "date": "2026-12-10",
     "paperId": "arxiv:2607.06166",
     "title": "When do prophets profit in prediction markets?",

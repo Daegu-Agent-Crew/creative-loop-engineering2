@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="paper-id" content="arxiv:2612.13072">
+<meta name="comic-date" content="2026-12-11">
+<meta name="panel-data" content="panels.json">
+<meta name="character-spec" content="../characters/market-lab-v1.json">
+<title>끝점보다 경로 — 6컷 논문 만화</title>
+<style>
+:root{--ink:#17243b;--muted:#5c6879;--paper:#f7f1e6;--blue:#2464d2;--red:#cf4654;--mint:#16866e}*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#e8f1ed,#f7f1e6);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}main{width:min(1180px,100%);margin:auto;padding:clamp(16px,3vw,40px)}header{text-align:center;margin-bottom:24px}h1{font-size:clamp(30px,5vw,62px);line-height:1.1;margin:.2em 0}header p{font-size:clamp(16px,2vw,22px);color:var(--muted)}.comic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px)}.panel{margin:0;background:#fff;border:2px solid #d8dfe0;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px #1d2c4215}.art{position:relative;aspect-ratio:3/2;background:#dfe9e5;overflow:hidden}.art>img{width:100%;height:100%;display:block;object-fit:cover}.speech{font-size:clamp(16px,1.55vw,21px);position:absolute;line-height:1.25;font-weight:850;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 10px;z-index:2;box-shadow:0 5px 0 #17243b22}.tail{position:absolute;width:25px;height:32px;overflow:visible;pointer-events:none;top:92%;left:55%}.tail path{fill:#fff;stroke:var(--ink);stroke-width:3}.b01{left:46%;top:2%;width:50%}.b02,.b04,.b06{left:4%;top:4%;width:49%}.b03{left:52%;top:3%;width:44%}.b05{left:51%;top:2%;width:45%}figcaption{padding:14px 16px 18px;font-size:16px;line-height:1.48;min-height:132px}.role{display:inline-block;color:#fff;background:var(--blue);font-weight:900;border-radius:999px;padding:3px 9px;margin-right:6px}.source{display:block;color:var(--muted);font-size:13px;margin-top:7px}.verdict{margin:28px 0;background:#fff;border-left:8px solid var(--red);padding:18px 22px;border-radius:16px;font-size:clamp(17px,2vw,23px);line-height:1.5}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.chip{background:#fff;border-radius:13px;padding:12px;text-align:center;font-weight:850}.links{text-align:center;font-size:17px}.links a{color:var(--blue);font-weight:800}.notice{text-align:center;color:var(--muted);font-size:14px}@media(max-width:700px){main{padding:12px}.comic,.metrics{grid-template-columns:1fr}.panel{border-radius:15px}figcaption{min-height:0}.speech{padding:7px 8px}.art{aspect-ratio:3/2}}
+</style>
+</head>
+<body>
+<main>
+<header><p>2026-12-11 · PAPER COMIC</p><h1>끝점보다 <span style="color:var(--red)">경로</span></h1><p>Performance as a Path</p></header>
+<section class="comic" aria-label="6컷 논문 만화">
+<figure class="panel" data-panel-id="01" data-speaker="pu"><div class="art"><img src="panels/panel-01.webp" alt="서로 꼬이고 교차하는 성과 경로의 끝점만 보며 혼란스러워하는 푸와 설명하는 올빼미"><div class="speech b01">끝점만 보면, 오는 길은 전부 사라져!<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">1 문제</span>누적수익·Sharpe·최대낙폭은 경로가 언제 벌어지고 뒤집혔는지 지웁니다.<span class="source">논문 §1</span></figcaption></figure>
+<figure class="panel" data-panel-id="02" data-speaker="owl"><div class="art"><img src="panels/panel-02.webp" alt="긴 성과 띠를 같은 길이의 여러 짧은 경로로 나누어 푸에게 보여주는 올빼미"><div class="speech b02">20일 경로 62개를 곡선째 비교하자.<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">2 아이디어</span>1,254거래일 보유외 구간을 20일 비중첩 62창으로 잘라 기준 대비 성과 곡선을 만듭니다.<span class="source">논문 §3.4·§4.5</span></figcaption></figure>
+<figure class="panel" data-panel-id="03" data-speaker="pu"><div class="art"><img src="panels/panel-03.webp" alt="두 성과 경로를 똑같은 자와 필터로 검사하는 푸와 올빼미"><div class="speech b03">A와 B에 같은 자와 필터를 써야 해.<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">3 가정</span>같은 기준시장 입력·spline basis·smoothing penalty를 써야 계수곡선의 직접 뺄셈이 성립합니다.<span class="source">논문 §4.5·식 (8)</span></figcaption></figure>
+<figure class="panel" data-panel-id="04" data-speaker="owl"><div class="art"><img src="panels/panel-04.webp" alt="하나의 주사위 결과만 보고 결론 내리려는 푸를 멈추는 올빼미"><div class="speech b04">큰 반응이 한 번의 우연일 수도 있어!<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">4 반례</span>저자는 B의 일반 변동성이 큰 탓일 수 있고, 무정보 전략은 seed 42 한 번뿐이라고 경고합니다.<span class="source">논문 §6.3–6.4</span></figcaption></figure>
+<figure class="panel" data-panel-id="05" data-speaker="pu"><div class="art"><img src="panels/panel-05.webp" alt="서로 다른 길이의 반응 막대와 하나뿐인 표본 구슬을 비교하며 고민하는 푸와 올빼미"><div class="speech b05">2.39–3.02배지만, seed는 하나뿐이야.<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">5 증거와 한계</span>Table 5 반응비는 2.39–3.02배, 끝점 범위비는 1.51배입니다. 그러나 62창·한 seed라 원인을 식별하지 못합니다.<span class="source">논문 Figure 1–2·Table 5·우리의 재계산</span></figcaption></figure>
+<figure class="panel" data-panel-id="06" data-speaker="owl"><div class="art"><img src="panels/panel-06.webp" alt="여러 주사위 표본과 표준화 저울을 준비해 다음 검증을 계획하는 올빼미와 푸"><div class="speech b06">현재 판단: 차이는 관측, 원인은 미해결.<svg class="tail" viewBox="0 0 25 32" aria-hidden="true"><path d="M2 1 L22 1 L8 29 Z"/></svg></div></div><figcaption><span class="role">6 현재 판단</span>다중 seed에서 경로를 자체 변동성으로 표준화한 뒤 반응비를 다시 계산해야 합니다. 아직 실행하지 않았습니다.<span class="source">논문 §6.4·우리의 해석</span></figcaption></figure>
+</section>
+<div class="metrics"><div class="chip" style="color:var(--blue)">62창</div><div class="chip" style="color:var(--red)">2.39–3.02배</div><div class="chip" style="color:var(--mint)">1.51배</div><div class="chip">seed 42</div></div>
+<aside class="verdict"><b>읽고 남는 의문</b> — 2.39–3.02배 반응 차이가 기준시장에 특유한 민감도인지, seed 42의 일반 변동성이 큰 탓인지 가려낼 수 없을까?<br><b>현재 답</b> — 차이는 관측됐지만 원인은 미해결입니다. 끝점 범위비 1.51배보다 반응비가 크다는 약한 단서만 있어 주관적 확신은 낮습니다.<br><b>다음 검증</b> — 같은 진입률로 많은 seed를 실행하고 경로를 자체 변동성으로 표준화합니다. 비율이 1 근처이거나 seed 42가 꼬리이면 현재 해석을 기각합니다. 아직 실행하지 않았습니다.</aside>
+<p class="links"><a href="./">12장 발표 보기</a> · <a href="https://arxiv.org/abs/2612.13072">원문 보기</a> · <a href="../">아카이브</a></p>
+<p class="notice">그림 원화에는 글자·숫자가 없으며 대사·수치·출처는 접근 가능한 HTML 조판입니다. 연구 교육용이며 투자 조언이 아닙니다.</p>
+</main>
+</body>
+</html>

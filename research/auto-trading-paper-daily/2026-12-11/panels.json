@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["62창", "2.39–3.02배", "1.51배", "seed 42"],
+  "panels": [
+    {
+      "id": "01", "role": "problem", "image": "panels/panel-01.webp", "speaker": "pu",
+      "dialogue": "끝점만 보면, 오는 길은 전부 사라져!",
+      "caption": "누적수익·Sharpe·최대낙폭은 경로가 언제 벌어지고 뒤집혔는지 지웁니다.",
+      "source": "논문 §1",
+      "bubbleBox": {"x": 46, "y": 2, "width": 50, "height": 32}, "tailTarget": {"x": 25, "y": 70},
+      "protectedBoxes": [{"id":"pu-face","x":8,"y":49,"width":25,"height":30},{"id":"owl-face","x":31,"y":50,"width":22,"height":29}]
+    },
+    {
+      "id": "02", "role": "idea", "image": "panels/panel-02.webp", "speaker": "owl",
+      "dialogue": "20일 경로 62개를 곡선째 비교하자.",
+      "caption": "1,254거래일 보유외 구간을 20일 비중첩 62창으로 잘라 기준 대비 성과 곡선을 만듭니다.",
+      "source": "논문 §3.4·§4.5",
+      "bubbleBox": {"x": 4, "y": 4, "width": 49, "height": 31}, "tailTarget": {"x": 77, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":56,"y":48,"width":22,"height":30},{"id":"owl-face","x":77,"y":48,"width":21,"height":30}]
+    },
+    {
+      "id": "03", "role": "assumption", "image": "panels/panel-03.webp", "speaker": "pu",
+      "dialogue": "A와 B에 같은 자와 필터를 써야 해.",
+      "caption": "같은 기준시장 입력·spline basis·smoothing penalty를 써야 계수곡선의 직접 뺄셈이 성립합니다.",
+      "source": "논문 §4.5·식 (8)",
+      "bubbleBox": {"x": 52, "y": 3, "width": 44, "height": 32}, "tailTarget": {"x": 27, "y": 68},
+      "protectedBoxes": [{"id":"pu-face","x":8,"y":47,"width":25,"height":31},{"id":"owl-face","x":33,"y":49,"width":21,"height":29}]
+    },
+    {
+      "id": "04", "role": "counterexample", "image": "panels/panel-04.webp", "speaker": "owl",
+      "dialogue": "큰 반응이 한 번의 우연일 수도 있어!",
+      "caption": "저자는 B의 일반 변동성이 큰 탓일 수 있고, 무정보 전략은 seed 42 한 번뿐이라고 경고합니다.",
+      "source": "논문 §6.3–6.4",
+      "bubbleBox": {"x": 4, "y": 4, "width": 49, "height": 32}, "tailTarget": {"x": 78, "y": 68},
+      "protectedBoxes": [{"id":"pu-face","x":56,"y":48,"width":22,"height":30},{"id":"owl-face","x":77,"y":47,"width":21,"height":31}]
+    },
+    {
+      "id": "05", "role": "evidence-limit", "image": "panels/panel-05.webp", "speaker": "pu",
+      "dialogue": "2.39–3.02배지만, seed는 하나뿐이야.",
+      "caption": "Table 5 반응비는 2.39–3.02배, 끝점 범위비는 1.51배입니다. 그러나 62창·한 seed라 원인을 식별하지 못합니다.",
+      "source": "논문 Figure 1–2·Table 5·우리의 재계산",
+      "bubbleBox": {"x": 51, "y": 2, "width": 45, "height": 34}, "tailTarget": {"x": 26, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":8,"y":48,"width":24,"height":30},{"id":"owl-face","x":32,"y":49,"width":22,"height":29}]
+    },
+    {
+      "id": "06", "role": "judgment", "image": "panels/panel-06.webp", "speaker": "owl",
+      "dialogue": "현재 판단: 차이는 관측, 원인은 미해결.",
+      "caption": "다중 seed에서 경로를 자체 변동성으로 표준화한 뒤 반응비를 다시 계산해야 합니다. 아직 실행하지 않았습니다.",
+      "source": "논문 §6.4·우리의 해석",
+      "bubbleBox": {"x": 4, "y": 4, "width": 49, "height": 32}, "tailTarget": {"x": 78, "y": 68},
+      "protectedBoxes": [{"id":"pu-face","x":56,"y":48,"width":22,"height":30},{"id":"owl-face","x":77,"y":47,"width":21,"height":31}]
+    }
+  ]
+}
