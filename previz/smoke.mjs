@@ -30,9 +30,9 @@ try{
   await page.locator('#remove').click();
   check(await page.locator('#objects li').count()===3,'delete failed');
   await page.locator('#file').setInputFiles({name:'scene.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
-  check(await page.locator('#objects li').count()===4,'JSON import failed');
+  await page.waitForFunction(()=>document.querySelectorAll('#objects li').length===4,null,{timeout:5000});
   await page.locator('#file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{bad')});
-  check((await page.locator('#message').textContent()).includes('불러오기 실패'),'malformed JSON not rejected');
+  await page.waitForFunction(()=>(document.querySelector('#message')?.textContent||'').includes('불러오기 실패'),null,{timeout:5000});
   await page.screenshot({path:'previz-mobile.png',fullPage:true});
   check(errors.length===0,errors.join(' | '));
   console.log('CLE2-37 PASS: WebGL 3D, style toggle, add/edit/delete, JSON round-trip, invalid JSON, mobile viewport; console errors 0');
