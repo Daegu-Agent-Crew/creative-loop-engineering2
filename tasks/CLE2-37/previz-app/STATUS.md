@@ -4,17 +4,17 @@
 🟡 시제품 구현·검증 진행 중
 
 ## 진행률
-- 전체 Phase: 0/3 완료 (Phase 1 코드 작성, 실제 WebGL 3D 검증 전)
-- 현재 Phase: 1~3 통합 시제품 검증
+- 전체 Phase: 2/3 완료 (Phase 1 3D 뷰어, Phase 2 씬 편집·JSON 검증; Phase 3 실제 스마트폰 터치 미검증)
+- 현재 Phase: 3 스마트폰 실기기 확인
 
 ## 완료된 작업
 - [x] 2026-12-10: `previz/`에 도형 배치·편집, 표현 전환, JSON 저장·불러오기 코드 작성.
 - [x] 2026-12-10: Three.js 0.170.0 의존 파일을 저장소에 고정하고 Termux 정적 서버에서 로드 확인.
 - [x] 2026-12-10: `scripts/l2-check`로 2D 대체 화면의 페이지 오류 0건, 자동 스모크로 추가·좌표 변경·삭제·JSON 왕복·잘못된 JSON 거절 확인.
+- [x] 2026-12-10: [main Chromium 스모크](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48444877563)에서 배포 페이지의 WebGL 3D·화이트박스/복셀·편집·JSON 왕복·모바일 크기 스크린샷 통과.
 
 ## 진행 중인 작업
 
 ## 다음 작업
-- [ ] WebGL2가 정상인 기기 브라우저에서 화이트박스·복셀 3D 표현과 OrbitControls 확인.
 - [ ] 스마트폰 실기기에서 터치·배치·JSON 저장/불러오기 확인.
-- [ ] 해당 증거를 확보한 뒤 Phase 1~3 완료 판정.
+- [ ] 실기기 증거를 확보한 뒤 Phase 3 완료 판정. 브라우저의 마우스 OrbitControls 자동 검사는 별도 CI에 추가.

@@ -16,6 +16,11 @@ try{
   const gl=await page.locator('#view').evaluate(canvas=>canvas.getContext('webgl2'));
   check(!!gl,'WebGL2 context missing');
   check(await page.locator('#objects li').count()===3,'sample scene missing');
+  const beforeOrbit=await page.locator('#view').screenshot();
+  await page.mouse.move(120,230);await page.mouse.down();await page.mouse.move(240,260,{steps:8});await page.mouse.up();
+  await page.waitForTimeout(350);
+  const afterOrbit=await page.locator('#view').screenshot();
+  check(!beforeOrbit.equals(afterOrbit),'camera orbit did not change the view');
   await page.locator('#voxel').click();
   check(await page.locator('#voxel').evaluate(e=>e.classList.contains('active')),'voxel switch failed');
   await page.locator('#white').click();
@@ -31,9 +36,9 @@ try{
   check(await page.locator('#objects li').count()===3,'delete failed');
   await page.locator('#file').setInputFiles({name:'scene.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
   await page.waitForFunction(()=>document.querySelectorAll('#objects li').length===4,null,{timeout:5000});
+  await page.screenshot({path:'previz-mobile.png',fullPage:true});
   await page.locator('#file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{bad')});
   await page.waitForFunction(()=>(document.querySelector('#message')?.textContent||'').includes('불러오기 실패'),null,{timeout:5000});
-  await page.screenshot({path:'previz-mobile.png',fullPage:true});
   check(errors.length===0,errors.join(' | '));
-  console.log('CLE2-37 PASS: WebGL 3D, style toggle, add/edit/delete, JSON round-trip, invalid JSON, mobile viewport; console errors 0');
+  console.log('CLE2-37 PASS: WebGL 3D, mouse orbit, style toggle, add/edit/delete, JSON round-trip, invalid JSON, mobile viewport; console errors 0');
 }finally{await browser.close()}
