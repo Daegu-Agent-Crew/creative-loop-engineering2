@@ -49,7 +49,7 @@
   <script type="module">
     import * as THREE from 'three';
     import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-    import {GLTFLoader} from 'three/addons/GLTFLoader.js';
+    import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
     const $ = id => document.getElementById(id);
     const template = () => ({version:1,objects:[
       {id:'floor',name:'바닥',kind:'box',position:[0,-.25,0],size:[10,.5,10]},
