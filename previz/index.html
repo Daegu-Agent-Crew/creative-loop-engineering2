@@ -97,8 +97,7 @@
       document.body.dataset.asset='fallback';
     }else{
       new GLTFLoader().load('./assets/sculta-beacon.glb',gltf=>{
-        // Sculta exports Z-up metres; this viewer uses Three.js Y-up metres.
-        gltf.scene.rotation.x=-Math.PI/2;
+        // Sculta's GLB exporter already maps its Z-up source to glTF Y-up.
         gltf.scene.position.set(0,0,-2);
         scene.add(gltf.scene);
         $('asset-status').textContent='Sculta 신호등 GLB 표시 중 · 3D 예시 소품';

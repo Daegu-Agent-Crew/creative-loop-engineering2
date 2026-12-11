@@ -19,5 +19,5 @@ Scope: A one-page, phone-friendly scene editor that switches whitebox/voxel rend
 ## Sculta GLB demonstration (2026-12-11)
 
 - [ ] S1: A Sculta-generated GLB is committed as a small, valid example asset with its generation source recorded.
-- [ ] S2: The browser shows the example in the existing 3D scene, with Sculta Z-up correctly mapped to Three.js Y-up and an explicit load-error status.
+- [ ] S2: The browser shows the example in the existing 3D scene, using Sculta's exported Y-up glTF coordinates and an explicit load-error status.
 - [ ] S3: A real-browser smoke confirms successful loading without page errors; Android physical touch remains a separate G4 gate.
