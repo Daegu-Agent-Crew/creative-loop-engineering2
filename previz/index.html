@@ -24,7 +24,7 @@
     label input{margin-top:3px} .triple{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
     #objects{list-style:none;margin:0;padding:0;max-height:200px;overflow:auto} #objects button{width:100%;text-align:left;margin:3px 0}
     #objects button.selected{border-color:#78d9c5;background:#245452}
-    #message{min-height:1.3em;font-size:.78rem;color:#a8e1cc} #message.error{color:#ffb9b9}
+    #message{min-height:1.3em;font-size:.78rem;color:#a8e1cc} #message.error,.asset-status.error{color:#ffb9b9}
     @media(max-width:760px){main{display:flex;flex-direction:column}.stage{height:53dvh;min-height:300px}aside{max-height:none;border-left:0;border-top:1px solid #344355}.hint{font-size:.72rem}header{padding:10px 13px}}
   </style>
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
@@ -36,6 +36,7 @@
     <aside>
       <section><h2>표현 방식</h2><div class="row"><button id="white" class="active" type="button">화이트박스</button><button id="voxel" type="button">복셀</button></div></section>
       <section><h2>Sculta 예시 소품</h2><p id="asset-status" role="status" aria-live="polite">신호등 GLB 불러오는 중…</p></section>
+      <section><h2>Sculta 게임 캐릭터</h2><p id="character-status" class="asset-status" role="status" aria-live="polite">센티넬-01 GLB 불러오는 중…</p><div class="row"><button id="focus-character" type="button" disabled>캐릭터 보기</button><button id="show-scene" type="button">전체 장면</button></div></section>
       <section><h2>물체 추가</h2><div class="row"><select id="kind" aria-label="도형"><option value="box">상자</option><option value="sphere">구</option><option value="cylinder">원기둥</option></select><button id="add" class="primary" type="button">추가</button></div><ul id="objects" aria-label="장면 물체"></ul></section>
       <section><h2>선택 물체</h2><p id="empty">목록이나 장면에서 물체를 선택하세요.</p><div id="editor" hidden>
         <label>이름<input id="name" maxlength="60"></label>
@@ -94,7 +95,10 @@
     const group=new THREE.Group(); scene.add(group);
     if(fallback){
       $('asset-status').textContent='GLB는 WebGL2 지원 브라우저에서 표시됩니다.';
+      $('character-status').textContent='캐릭터 GLB는 WebGL2 지원 브라우저에서 표시됩니다.';
+      $('show-scene').disabled=true;
       document.body.dataset.asset='fallback';
+      document.body.dataset.character='fallback';
     }else{
       new GLTFLoader().load('./assets/sculta-beacon.glb',gltf=>{
         // Sculta's GLB exporter already maps its Z-up source to glTF Y-up.
@@ -107,7 +111,31 @@
         $('asset-status').className='error';
         document.body.dataset.asset='error';
       });
+      new GLTFLoader().load('./assets/sentinel-01.glb',gltf=>{
+        // Sculta's GLB exporter converts its Z-up source to glTF Y-up.
+        gltf.scene.position.set(-3,0,2);
+        scene.add(gltf.scene);
+        $('character-status').textContent='센티넬-01 표시 중 · 37부품 로봇 캐릭터';
+        $('focus-character').disabled=false;
+        document.body.dataset.character='loaded';
+      },undefined,()=>{
+        $('character-status').textContent='캐릭터 GLB를 불러오지 못했습니다.';
+        $('character-status').classList.add('error');
+        document.body.dataset.character='error';
+      });
     }
+    $('focus-character').onclick=()=>{
+      if(fallback||document.body.dataset.character!=='loaded')return;
+      controls.target.set(-3,1.7,2);
+      camera.position.set(0,3.7,7.2);
+      controls.update();
+    };
+    $('show-scene').onclick=()=>{
+      if(fallback)return;
+      controls.target.set(0,1,0);
+      camera.position.set(11,9,13);
+      controls.update();
+    };
     const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
     let down=null;
     const colorFor=(id)=>id===selected?0x6ed9c4:0xb9cad8;
