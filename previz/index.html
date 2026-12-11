@@ -96,6 +96,7 @@
     if(fallback){
       $('asset-status').textContent='GLB는 WebGL2 지원 브라우저에서 표시됩니다.';
       $('character-status').textContent='캐릭터 GLB는 WebGL2 지원 브라우저에서 표시됩니다.';
+      $('show-scene').disabled=true;
       document.body.dataset.asset='fallback';
       document.body.dataset.character='fallback';
     }else{

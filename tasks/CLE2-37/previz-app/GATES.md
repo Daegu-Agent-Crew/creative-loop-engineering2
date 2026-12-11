@@ -31,7 +31,7 @@ Scope: A one-page, phone-friendly scene editor that switches whitebox/voxel rend
   CHECK: node previz/check-character.mjs
   EXPECT: CHARACTER_GLB_OK
   EVIDENCE: Sculta 0.4.6 strict eval exported 80,052-byte GLB; `node previz/check-character.mjs` returned CHARACTER_GLB_OK (37 named nodes, 8 materials, self-contained GLB v2).
-- [ ] C2: The character loads in the existing WebGL scene without breaking the beacon or JSON editor.
-  EVIDENCE: pending real-browser smoke run and screenshot.
-- [ ] C3: The character is visually legible at a 390px phone viewport, not hidden behind the scene primitives.
-  EVIDENCE: pending manual screenshot inspection.
+- [x] C2: The character loads in the existing WebGL scene without breaking the beacon or JSON editor.
+  EVIDENCE: [PR Chromium smoke](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48792374678) passed both GLB loads, camera focus, primitive CRUD, JSON round-trip, and console errors 0.
+- [x] C3: The character is visually legible at a 390px phone viewport, not hidden behind the scene primitives.
+  EVIDENCE: Visually inspected [CI character close-up and whole-scene screenshots](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48792374678); face, limbs, shoulder equipment and chest core are distinct.
