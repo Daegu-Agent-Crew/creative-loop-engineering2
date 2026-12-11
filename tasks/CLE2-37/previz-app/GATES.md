@@ -24,3 +24,14 @@ Scope: A one-page, phone-friendly scene editor that switches whitebox/voxel rend
   EVIDENCE: [Chromium screenshot artifact](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48771140246) visually shows the beacon on the floor, separate from primitive objects.
 - [x] S3: A real-browser smoke confirms successful loading without page errors; Android physical touch remains a separate G4 gate.
   EVIDENCE: [PR Chromium smoke](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48771140246) passed WebGL GLB load, existing scene editing/JSON, and console errors 0.
+
+## Sculta game character (2026-12-11)
+
+- [x] C1: A reproducible, recognizably humanoid character GLB has at least 20 named components, including head, torso, both arms and legs, facial details, and equipment.
+  CHECK: node previz/check-character.mjs
+  EXPECT: CHARACTER_GLB_OK
+  EVIDENCE: Sculta 0.4.6 strict eval exported 80,052-byte GLB; `node previz/check-character.mjs` returned CHARACTER_GLB_OK (37 named nodes, 8 materials, self-contained GLB v2).
+- [ ] C2: The character loads in the existing WebGL scene without breaking the beacon or JSON editor.
+  EVIDENCE: pending real-browser smoke run and screenshot.
+- [ ] C3: The character is visually legible at a 390px phone viewport, not hidden behind the scene primitives.
+  EVIDENCE: pending manual screenshot inspection.
