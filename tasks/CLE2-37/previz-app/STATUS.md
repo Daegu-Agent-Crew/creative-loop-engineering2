@@ -13,6 +13,7 @@
 - [x] 2026-12-10: `scripts/l2-check`로 2D 대체 화면의 페이지 오류 0건, 자동 스모크로 추가·좌표 변경·삭제·JSON 왕복·잘못된 JSON 거절 확인.
 - [x] 2026-12-10: [main Chromium 스모크](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48444877563)에서 배포 페이지의 WebGL 3D·화이트박스/복셀·편집·JSON 왕복·모바일 크기 스크린샷 통과.
 - [x] 2026-12-10: [후속 Chromium 스모크](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48445483536)에서 마우스 OrbitControls 조작 후 뷰 변화 확인.
+- [x] 2026-12-11: Sculta 0.4.6으로 예시 GLB 소품을 생성하고 프리비즈에 연결. [PR Chromium 스모크와 390px 캡처](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48771140246)에서 3D 표시를 확인. 소품은 JSON 편집 도형과 별개다.
 
 ## 진행 중인 작업
 

@@ -1,0 +1,6 @@
+# CLE2-37 example prop. Sculta 0.4.6, units=m, Z-up.
+# Run with Sculta eval, scene=true, out=["sculta-beacon.glb"].
+base = cyl(0.65,0.22,segs=24,at=(0,0,0.11)) | mat("base",color=(0.18,0.28,0.34),metallic=0.7,roughness=0.35)
+shaft = cyl(0.20,1.65,segs=16,at=(0,0,1.045)) | mat("shaft",color=(0.54,0.62,0.68),metallic=0.65,roughness=0.4)
+ring = torus(0.34,0.07,at=(0,0,1.78)) | mat("ring",color=(0.1,0.82,0.72),emissive=(0.03,0.3,0.25))
+cap = sphere(0.27,at=(0,0,1.94)) | mat("lamp",color=(0.15,0.9,0.77),emissive=(0.08,0.5,0.4))

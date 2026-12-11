@@ -15,3 +15,12 @@ Scope: A one-page, phone-friendly scene editor that switches whitebox/voxel rend
 
 - [ ] G4: The static page can be served from Termux and used in a phone-sized browser viewport.
   EVIDENCE: HTTP 200 from Termux server and 390px Moli screenshot; physical Android touch remains unverified.
+
+## Sculta GLB demonstration (2026-12-11)
+
+- [x] S1: A Sculta-generated GLB is committed as a small, valid example asset with its generation source recorded.
+  EVIDENCE: `previz/assets/sculta-beacon.glb` is 44,244 bytes, GLB v2 with four meshes/materials; `.pipe` source included.
+- [x] S2: The browser shows the example in the existing 3D scene, using Sculta's exported Y-up glTF coordinates and an explicit load-error status.
+  EVIDENCE: [Chromium screenshot artifact](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48771140246) visually shows the beacon on the floor, separate from primitive objects.
+- [x] S3: A real-browser smoke confirms successful loading without page errors; Android physical touch remains a separate G4 gate.
+  EVIDENCE: [PR Chromium smoke](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/actions/runs/48771140246) passed WebGL GLB load, existing scene editing/JSON, and console errors 0.

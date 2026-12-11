@@ -1,0 +1,21 @@
+name: previz-smoke
+on:
+  pull_request:
+    paths:
+      - 'previz/**'
+      - '.github/workflows/previz-smoke.yml'
+  workflow_dispatch:
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8767 --bind 127.0.0.1 >/tmp/previz-server.log 2>&1 &
+      - run: PREVIZ_URL=http://127.0.0.1:8767/previz/ node previz/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: previz-mobile, path: previz-mobile.png }
