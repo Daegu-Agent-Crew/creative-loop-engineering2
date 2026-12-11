@@ -2,6 +2,8 @@
 
 브라우저에서 상자·구·원기둥을 배치하고 화이트박스/복셀 표현을 바꾸며, 장면을 JSON으로 내보내거나 다시 읽는다. 빌드 도구와 라이선스 계정은 필요 없다. Three.js 0.170.0과 OrbitControls를 `vendor/`에 고정해 CDN 연결 없이 정적 서버에서 로드한다(원 라이선스: `vendor/LICENSE`).
 
+Sculta 0.4.6으로 생성한 신호등 소품(`assets/sculta-beacon.glb`)을 3D 예시 장면에 표시한다. 생성 코드는 `assets/sculta-beacon.pipe`에 기록했다. GLTFLoader와 BufferGeometryUtils도 Three.js r170 버전을 로컬에 고정했으며 같은 `vendor/LICENSE`를 따른다. Sculta의 Z-up 미터 좌표를 뷰어의 Y-up 미터 좌표로 회전해 표시한다. 예시 GLB는 편집 가능한 JSON 도형 수에 포함되지 않으며, WebGL2를 지원하지 않으면 표시하지 않는다.
+
 ## Termux에서 열기
 
 저장소 루트에서 `python -m http.server 8767 --bind 0.0.0.0`을 실행한 뒤 같은 기기의 브라우저에서 `http://127.0.0.1:8767/previz/`을 연다. 다른 기기에서는 같은 Wi-Fi의 Termux 기기 IP로 접속한다. 공개 네트워크에서는 서버를 노출하지 않는다.

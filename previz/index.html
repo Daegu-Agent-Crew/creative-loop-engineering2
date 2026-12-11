@@ -35,6 +35,7 @@
     <div class="stage" id="stage"><canvas id="view" aria-label="3D 장면"></canvas><div class="hint">드래그 회전 · 두 손가락 확대/이동 · 물체 탭 선택</div></div>
     <aside>
       <section><h2>표현 방식</h2><div class="row"><button id="white" class="active" type="button">화이트박스</button><button id="voxel" type="button">복셀</button></div></section>
+      <section><h2>Sculta 예시 소품</h2><p id="asset-status" role="status" aria-live="polite">신호등 GLB 불러오는 중…</p></section>
       <section><h2>물체 추가</h2><div class="row"><select id="kind" aria-label="도형"><option value="box">상자</option><option value="sphere">구</option><option value="cylinder">원기둥</option></select><button id="add" class="primary" type="button">추가</button></div><ul id="objects" aria-label="장면 물체"></ul></section>
       <section><h2>선택 물체</h2><p id="empty">목록이나 장면에서 물체를 선택하세요.</p><div id="editor" hidden>
         <label>이름<input id="name" maxlength="60"></label>
@@ -48,6 +49,7 @@
   <script type="module">
     import * as THREE from 'three';
     import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+    import {GLTFLoader} from 'three/addons/GLTFLoader.js';
     const $ = id => document.getElementById(id);
     const template = () => ({version:1,objects:[
       {id:'floor',name:'바닥',kind:'box',position:[0,-.25,0],size:[10,.5,10]},
@@ -90,6 +92,23 @@
     const sun=new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(5,12,8); scene.add(sun);
     const grid=new THREE.GridHelper(24,24,0x54718b,0x344c62); grid.position.y=-.51; scene.add(grid);
     const group=new THREE.Group(); scene.add(group);
+    if(fallback){
+      $('asset-status').textContent='GLB는 WebGL2 지원 브라우저에서 표시됩니다.';
+      document.body.dataset.asset='fallback';
+    }else{
+      new GLTFLoader().load('./assets/sculta-beacon.glb',gltf=>{
+        // Sculta exports Z-up metres; this viewer uses Three.js Y-up metres.
+        gltf.scene.rotation.x=-Math.PI/2;
+        gltf.scene.position.set(0,0,-2);
+        scene.add(gltf.scene);
+        $('asset-status').textContent='Sculta 신호등 GLB 표시 중 · 3D 예시 소품';
+        document.body.dataset.asset='loaded';
+      },undefined,()=>{
+        $('asset-status').textContent='GLB를 불러오지 못했습니다.';
+        $('asset-status').className='error';
+        document.body.dataset.asset='error';
+      });
+    }
     const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
     let down=null;
     const colorFor=(id)=>id===selected?0x6ed9c4:0xb9cad8;
