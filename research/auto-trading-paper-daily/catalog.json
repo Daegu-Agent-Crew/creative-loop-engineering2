@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-12",
+    "paperId": "arxiv:2612.16306",
+    "title": "Optimal time to sell a stock in the presence of gap, default and volatility risks",
+    "titleKo": "최고가를 모를 때, 주식은 언제 팔까?",
+    "published": "2026-12-10",
+    "authors": "Aleksandar Mijatović, Martijn R. Pistorius, Dante Mata",
+    "url": "2026-12-12/",
+    "comic": "2026-12-12/comic.html",
+    "source": "https://arxiv.org/abs/2612.16306"
+  },
+  {
     "date": "2026-12-11",
     "paperId": "arxiv:2612.13072",
     "title": "Performance as a Path: Function-on-Scalar and Scalar-on-Function Regression for Comparing Trading-Strategy Backtest Paths",

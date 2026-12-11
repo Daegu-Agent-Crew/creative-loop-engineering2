@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["3가지 정책", "Figure 1–9", "0.5+0.5+0.1=1.10", "q=0.15"],
+  "panels": [
+    {
+      "id": "01", "role": "problem", "image": "panels/panel-01.webp", "speaker": "pu",
+      "dialogue": "최고가를 모르면, 언제 팔아야 하지?",
+      "caption": "미래 최고가를 아는 예언자와 달리 작은 투자자는 gap·default 전에 매도 시점을 정해야 합니다.",
+      "source": "논문 §1·(INF)/(SUP)",
+      "bubbleBox": {"x": 49, "y": 3, "width": 47, "height": 31}, "tailTarget": {"x": 25, "y": 70},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "02", "role": "idea", "image": "panels/panel-02.webp", "speaker": "owl",
+      "dialogue": "정답은 즉시·장벽·끝까지, 세 갈래야.",
+      "caption": "drift와 risk가 낮으면 즉시, 중간이면 최고가 대비 장벽, 높으면 부도까지 보유가 최적입니다.",
+      "source": "Theorem 2.1–2.2·Table 1",
+      "bubbleBox": {"x": 4, "y": 3, "width": 50, "height": 32}, "tailTarget": {"x": 80, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    },
+    {
+      "id": "03", "role": "assumption", "image": "panels/panel-03.webp", "speaker": "pu",
+      "dialogue": "이 지도는 네 가지 가정 안에서만 맞아.",
+      "caption": "작은 투자자, 양의 점프 없음, 상수 q, 독립 회수율을 둡니다. 독립은 한 사건이 다른 사건의 발생확률을 바꾸지 않는 가정입니다.",
+      "source": "논문 (A1)–(A4)",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 32}, "tailTarget": {"x": 25, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":32,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "04", "role": "counterexample", "image": "panels/panel-04.webp", "speaker": "owl",
+      "dialogue": "양의 점프나 시장충격이면 정리 밖이야!",
+      "caption": "부도율이 변하거나 가격·회수율이 엮이고 큰 주문이 시장을 움직이면 논문의 최적성 보장은 적용되지 않습니다.",
+      "source": "논문 §1·Remark 2.2(V)",
+      "bubbleBox": {"x": 4, "y": 3, "width": 50, "height": 32}, "tailTarget": {"x": 80, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    },
+    {
+      "id": "05", "role": "evidence-limit", "image": "panels/panel-05.webp", "speaker": "pu",
+      "dialogue": "세 모형·아홉 그림, 실거래 검증은 없어.",
+      "caption": "GBM·jump-diffusion·Carr–Wu의 Figure 1–9가 세 정책 구역을 보이지만 데이터·비용·슬리피지는 없습니다.",
+      "source": "논문 §2.5·Figure 1–9",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 32}, "tailTarget": {"x": 25, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":32,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "06", "role": "judgment", "image": "panels/panel-06.webp", "speaker": "owl",
+      "dialogue": "현재 판단: 이론은 유용, 숫자 재현은 미해결.",
+      "caption": "0.5+0.5+0.1=1.10이라 혼합확률이 아닙니다. 저자 코드로 Figure 4–6의 실제 입력을 확인해야 합니다.",
+      "source": "논문 §2.5.2·arXiv TeX 대조",
+      "bubbleBox": {"x": 4, "y": 3, "width": 50, "height": 32}, "tailTarget": {"x": 80, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    }
+  ]
+}
