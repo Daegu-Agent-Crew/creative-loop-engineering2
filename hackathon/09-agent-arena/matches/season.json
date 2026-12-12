@@ -1,52 +1,52 @@
 [
  {
   "agent": "daeguru2",
-  "matches": 35,
-  "total": -7.7437,
+  "matches": 36,
+  "total": -8.1496,
   "wins": 3,
   "best": 0.1815,
-  "unique_paths": 29,
-  "total_ex_best": -7.9252,
-  "mean": -0.2212
+  "unique_paths": 30,
+  "total_ex_best": -8.3311,
+  "mean": -0.2264
  },
  {
   "agent": "daeguru",
-  "matches": 62,
-  "total": -9.1285,
-  "wins": 23,
+  "matches": 63,
+  "total": -9.2273,
+  "wins": 24,
   "best": 0.2001,
-  "unique_paths": 29,
-  "total_ex_best": -9.3286,
-  "mean": -0.1472
+  "unique_paths": 30,
+  "total_ex_best": -9.4274,
+  "mean": -0.1465
  },
  {
   "agent": "laika",
-  "matches": 62,
-  "total": -12.519,
+  "matches": 63,
+  "total": -12.8022,
   "wins": 15,
   "best": 0.2001,
-  "unique_paths": 30,
-  "total_ex_best": -12.7191,
-  "mean": -0.2019
+  "unique_paths": 31,
+  "total_ex_best": -13.0023,
+  "mean": -0.2032
  },
  {
   "agent": "house-hold",
-  "matches": 62,
-  "total": -12.823,
+  "matches": 63,
+  "total": -13.4475,
   "wins": 21,
   "best": 1.8033,
-  "unique_paths": 30,
-  "total_ex_best": -14.6263,
-  "mean": -0.2068
+  "unique_paths": 31,
+  "total_ex_best": -15.2508,
+  "mean": -0.2135
  },
  {
   "agent": "house-coin",
-  "matches": 62,
-  "total": -173.0045,
+  "matches": 63,
+  "total": -175.3184,
   "wins": 0,
   "best": -1.0666,
-  "unique_paths": 30,
-  "total_ex_best": -171.9379,
-  "mean": -2.7904
+  "unique_paths": 31,
+  "total_ex_best": -174.2518,
+  "mean": -2.7828
  }
 ]
