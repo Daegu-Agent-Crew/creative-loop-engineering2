@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-13",
+    "paperId": "arxiv:2612.16128",
+    "title": "Asymmetric Information-Based Stock Trading Statistical Modeling and Data Analysis: An Information Transmission Approach",
+    "titleKo": "주문 수만 보고 숨은 정보를 맞힐 수 있을까?",
+    "published": "2026-12-10",
+    "authors": "Yuan Zhao, Atah Abdi, Ali Abdi",
+    "url": "2026-12-13/",
+    "comic": "2026-12-13/comic.html",
+    "source": "https://arxiv.org/abs/2612.16128"
+  },
+  {
     "date": "2026-12-12",
     "paperId": "arxiv:2612.16306",
     "title": "Optimal time to sell a stock in the presence of gap, default and volatility risks",
