@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["565종목", "17년", "Pc 평균 0.92", "PIN 평균 0.14"],
+  "panels": [
+    {
+      "id": "01", "role": "problem", "image": "panels/panel-01.webp", "speaker": "pu",
+      "dialogue": "주문 수만 보고 숨은 사건을 맞힐 수 있을까?",
+      "caption": "하루 매수·매도 수 뒤에 악재·무소식·호재 중 무엇이 있었는지 묻습니다.",
+      "source": "논문 §I",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 31}, "tailTarget": {"x": 25, "y": 70},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "02", "role": "idea", "image": "panels/panel-02.webp", "speaker": "owl",
+      "dialogue": "시장을 통신 채널처럼 읽어 보자.",
+      "caption": "숨은 사건을 입력, 매수·매도 수를 출력으로 두고 MAP 수신기가 가장 그럴듯한 사건을 고릅니다.",
+      "source": "Figure 2·식 (6)",
+      "bubbleBox": {"x": 4, "y": 3, "width": 48, "height": 31}, "tailTarget": {"x": 80, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    },
+    {
+      "id": "03", "role": "assumption", "image": "panels/panel-03.webp", "speaker": "pu",
+      "dialogue": "모형의 규칙 안에서만 판정해.",
+      "caption": "사건별 주문 수는 VdJ 분포를 따릅니다. 조건부 독립은 한 주문 사건이 다른 주문 사건의 발생확률을 바꾸지 않는 가정입니다.",
+      "source": "식 (14)–(19)",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 31}, "tailTarget": {"x": 25, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":32,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "04", "role": "counterexample", "image": "panels/panel-04.webp", "speaker": "owl",
+      "dialogue": "같은 주문 모양이 여러 사건에서 겹쳐!",
+      "caption": "Figure 5의 영역은 겹치고, 실제 거래자료에는 정답 사건 라벨이 없습니다.",
+      "source": "Figure 5·§IV",
+      "bubbleBox": {"x": 4, "y": 3, "width": 48, "height": 31}, "tailTarget": {"x": 80, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    },
+    {
+      "id": "05", "role": "evidence-limit", "image": "panels/panel-05.webp", "speaker": "pu",
+      "dialogue": "565종목·17년, Pc 평균은 0.92야.",
+      "caption": "Table II의 PIN 평균은 0.14, Pc 평균은 0.92입니다. 그러나 둘 다 1994–2010 자료에 적합한 모형에서 계산했습니다.",
+      "source": "Table II·§IV",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 31}, "tailTarget": {"x": 25, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":32,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "06", "role": "judgment", "image": "panels/panel-06.webp", "speaker": "owl",
+      "dialogue": "현재 판단: 0.92는 실전 정답률이 아니야.",
+      "caption": "모형 내 분리도로 읽어야 합니다. 다음 단계는 뉴스 라벨을 고정한 out-of-sample 비교이며 아직 미해결입니다.",
+      "source": "식 (19)·§IV·우리의 대조",
+      "bubbleBox": {"x": 4, "y": 3, "width": 48, "height": 31}, "tailTarget": {"x": 80, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    }
+  ]
+}
