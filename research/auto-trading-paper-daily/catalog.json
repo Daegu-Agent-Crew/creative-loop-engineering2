@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-14",
+    "paperId": "arxiv:2612.12087",
+    "title": "Adverse Selection and Fill Timing in Limit Orders: A Dynamic Competing-Risks Framework",
+    "titleKo": "기다린 주문은 왜 나쁜 순간에 체결될까?",
+    "published": "2026-12-07",
+    "authors": "Chun Hin Cheung, Guanqiao Feng, Shravanth Srinivas, Bhiksha Ramakrishnan",
+    "url": "2026-12-14/",
+    "comic": "2026-12-14/comic.html",
+    "source": "https://arxiv.org/abs/2612.12087"
+  },
+  {
     "date": "2026-12-13",
     "paperId": "arxiv:2612.16128",
     "title": "Asymmetric Information-Based Stock Trading Statistical Modeling and Data Analysis: An Information Transmission Approach",
