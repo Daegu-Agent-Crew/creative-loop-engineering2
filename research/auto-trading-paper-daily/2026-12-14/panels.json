@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["0.210 bps", "10/12종목", "C-td 0.500→0.786–0.808", "최소 체결률 60%"],
+  "panels": [
+    {
+      "id": "01", "role": "problem", "image": "panels/panel-01.webp", "speaker": "pu",
+      "dialogue": "왜 내 주문은 나쁜 순간에 체결되지?",
+      "caption": "한정가 주문은 기다리는 동안 정보가 빠른 상대에게 불리한 순간에 체결될 수 있습니다.",
+      "source": "논문 §I",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 31}, "tailTarget": {"x": 25, "y": 70},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "02", "role": "idea", "image": "panels/panel-02.webp", "speaker": "owl",
+      "dialogue": "유리함과 독성을 한 시계로 함께 보자.",
+      "caption": "유리한 체결과 독성 체결을 서로 배타적인 경쟁위험으로 두고 주문장 변화마다 확률을 갱신합니다.",
+      "source": "Figure 1·§3.2–4.1",
+      "bubbleBox": {"x": 4, "y": 3, "width": 48, "height": 31}, "tailTarget": {"x": 80, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    },
+    {
+      "id": "03", "role": "assumption", "image": "panels/panel-03.webp", "speaker": "pu",
+      "dialogue": "최우선 호가·1단위·시장충격 0으로 재생해.",
+      "caption": "과거 주문장을 재생해 최우선 bid·ask에 unit order를 놓고, 시장충격 없이 대기열을 추적합니다.",
+      "source": "§5.1·§6.3",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 31}, "tailTarget": {"x": 25, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":32,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "04", "role": "counterexample", "image": "panels/panel-04.webp", "speaker": "owl",
+      "dialogue": "긴 시간에 독성 예까지 적으면 못 맞혀!",
+      "caption": "긴 markout horizon과 희소 독성 클래스가 함께인 세 종목은 어떤 encoder도 빈도 기준 PR-AUC를 넘지 못했습니다.",
+      "source": "Table 1·3·§6.1",
+      "bubbleBox": {"x": 4, "y": 3, "width": 48, "height": 31}, "tailTarget": {"x": 80, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    },
+    {
+      "id": "05", "role": "evidence-limit", "image": "panels/panel-05.webp", "speaker": "pu",
+      "dialogue": "독성 비용은 0.210 bps 줄었어.",
+      "caption": "Mamba는 10/12종목에서 개선했지만 측정값은 독성 비용이며, 수수료·기회비용·시장충격을 합친 순손익은 아닙니다.",
+      "source": "Figure 4·§6.3",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 31}, "tailTarget": {"x": 25, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":32,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "06", "role": "judgment", "image": "panels/panel-06.webp", "speaker": "owl",
+      "dialogue": "현재 판단: 비용 감소가 순수익은 아니야.",
+      "caption": "독립된 새 기간에서 spread·rebate·fee·취소·지연·시장충격을 모두 합친 순손익 검증이 필요합니다.",
+      "source": "§6.3·우리의 방법 대조",
+      "bubbleBox": {"x": 4, "y": 3, "width": 48, "height": 31}, "tailTarget": {"x": 80, "y": 69},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    }
+  ]
+}
