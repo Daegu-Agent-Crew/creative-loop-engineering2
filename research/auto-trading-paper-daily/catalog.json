@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-15",
+    "paperId": "arxiv:2612.18365",
+    "title": "Market Making and Informed Trading: Leakage of Information and Adverse Selection",
+    "titleKo": "좋은 정보가 왜 시장조성자를 해칠까?",
+    "published": "2026-12-11",
+    "authors": "Álvaro Cartea, Adrien Mathieu, Leandro Sánchez-Betancourt",
+    "url": "2026-12-15/",
+    "comic": "2026-12-15/comic.html",
+    "source": "https://arxiv.org/abs/2612.18365"
+  },
+  {
     "date": "2026-12-14",
     "paperId": "arxiv:2612.12087",
     "title": "Adverse Selection and Fill Timing in Limit Orders: A Dynamic Competing-Risks Framework",
