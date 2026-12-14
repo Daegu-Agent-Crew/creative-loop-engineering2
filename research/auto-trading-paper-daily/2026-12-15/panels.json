@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["1.410→0.918", "pα,ε=0.000", "1.236→0.791"],
+  "panels": [
+    {
+      "id": "01", "role": "problem", "image": "panels/panel-01.webp", "speaker": "pu",
+      "dialogue": "좋은 정보를 호가에 쓰면 들키지 않을까?",
+      "caption": "시장조성자가 신호에 따라 호가를 기울이면 정보거래자는 그 움직임에서 신호를 읽을 수 있습니다.",
+      "source": "초록·§5.2",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 31}, "tailTarget": {"x": 24, "y": 71},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "02", "role": "idea", "image": "panels/panel-02.webp", "speaker": "owl",
+      "dialogue": "먼저 호가하고, 상대의 최적 반응까지 계산해!",
+      "caption": "시장조성자가 먼저 정책을 고르고 정보거래자가 반응하는 Stackelberg 평형을 FBSDE로 풉니다.",
+      "source": "§3–4",
+      "bubbleBox": {"x": 4, "y": 3, "width": 48, "height": 31}, "tailTarget": {"x": 80, "y": 70},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    },
+    {
+      "id": "03", "role": "assumption", "image": "panels/panel-03.webp", "speaker": "pu",
+      "dialogue": "독점·선형 호가·모형 세계라는 가정이야.",
+      "caption": "독점 시장조성자 한 명, 선형·상수 계수 호가, 실거래 자료가 아닌 시뮬레이션을 가정합니다.",
+      "source": "§2·§6·§7",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 31}, "tailTarget": {"x": 24, "y": 70},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":32,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "04", "role": "counterexample", "image": "panels/panel-04.webp", "speaker": "owl",
+      "dialogue": "상대 신호가 없으면 정보 값이 0이 될 수도 있어!",
+      "caption": "정보거래자 신호가 없고 시장조성자 신호만 완벽한 극한에서 그림자가격은 pα,ε=0.000입니다.",
+      "source": "Table 2·§6.2",
+      "bubbleBox": {"x": 4, "y": 3, "width": 48, "height": 31}, "tailTarget": {"x": 80, "y": 70},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    },
+    {
+      "id": "05", "role": "evidence-limit", "image": "panels/panel-05.webp", "speaker": "pu",
+      "dialogue": "그림자가격은 1.410에서 0.918로 줄었어.",
+      "caption": "εM=0.50에서 εI가 0.50→3.00이면 1.410→0.918입니다. 하지만 실제 체결·비용·수익은 시험하지 않았습니다.",
+      "source": "Table 2·§7",
+      "bubbleBox": {"x": 50, "y": 3, "width": 46, "height": 31}, "tailTarget": {"x": 24, "y": 70},
+      "protectedBoxes": [{"id":"pu-face","x":7,"y":47,"width":25,"height":30},{"id":"owl-face","x":32,"y":48,"width":22,"height":29}]
+    },
+    {
+      "id": "06", "role": "judgment", "image": "panels/panel-06.webp", "speaker": "owl",
+      "dialogue": "현재 판단: 누설을 끈 비교실험이 더 필요해.",
+      "caption": "역선택 감소와 누설 증가가 함께 작동합니다. 누설 경로를 끈 반사실 모형으로 두 효과를 분리해야 합니다.",
+      "source": "식 (49)·우리의 방법 대조",
+      "bubbleBox": {"x": 4, "y": 3, "width": 48, "height": 31}, "tailTarget": {"x": 80, "y": 70},
+      "protectedBoxes": [{"id":"pu-face","x":57,"y":48,"width":22,"height":30},{"id":"owl-face","x":78,"y":47,"width":21,"height":31}]
+    }
+  ]
+}

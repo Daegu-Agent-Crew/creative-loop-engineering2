@@ -131,7 +131,7 @@ try {
   socket.close();
   browser.kill('SIGTERM');
   server.close();
-  fs.rmSync(profileDir, { recursive: true, force: true });
+  fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }
 
 const bad = results.filter((result) =>
