@@ -3,6 +3,8 @@
 ## 현재 상태
 🚧 Phase 1 코드 초안 작성·L1 검사 통과. 실브라우저/화면/사람 플레이 검증 전 (2026-12-15)
 
+초안 PR: [#219](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/pull/219) (기획 PR [#218](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/pull/218) 기반)
+
 ## 진행률
 - 전체 Phase: 0/3 완료
 - 현재 Phase: Phase 1 검증·리뷰 중

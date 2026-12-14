@@ -32,7 +32,7 @@
 - **결과**: L1 통과. L2/L3 미실행이므로 브라우저 동작은 미검증.
 - **실행 명령**: `node tutorials/ai-hill-delivery/tests/check.mjs`, `node --check` (3개 모듈), `git diff --check`
 - **L2 환경 확인**: OpenClaw browser `start`가 `No supported browser found` 반환. 호스트 Chromium 실행 파일 없음.
-- **근거 링크**: Phase 1 PR 생성 후 추가
+- **근거 링크**: [Phase 1 초안 PR #219](https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/pull/219)
 
 ## 인계 확인
 - 학습자가 11개 중 무엇을 직접 결정했고, AI가 대신한 부분은 무엇인가?
