@@ -42,4 +42,7 @@ assert.equal(timed.state, 'lost'); assert.equal(timed.reason, '시간이 끝났�
 const flipped = createRun(); flipped.state = 'playing'; flipped.angle += 2;
 update(flipped, {}, 1 / 60);
 assert.equal(flipped.state, 'lost'); assert.equal(flipped.reason, '차가 전복됐습니다');
+const tilted = createRun('speed'); tilted.state = 'playing';
+for (let frame = 0; frame < 180 && tilted.state === 'playing'; frame++) update(tilted, { forward: true }, 1 / 60);
+assert.equal(tilted.state, 'lost', '기울기 입력으로 실제 전복 가능');
 console.log('CLE2-39 static checks passed');

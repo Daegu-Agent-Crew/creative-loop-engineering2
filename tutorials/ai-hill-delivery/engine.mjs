@@ -47,7 +47,7 @@ export function update(run, input, dt, tuning = {}) {
   run.angle += ((target - run.angle) * grip * 3 + steering * tilt + crest) * dt;
   run.wobble = Math.abs(run.angle - target);
   run.elapsed += dt;
-  if (run.wobble > 1.25) {
+  if (run.wobble > 1) {
     run.state = 'lost'; run.reason = '차가 전복됐습니다';
   } else if (run.elapsed >= LIMIT) {
     run.state = 'lost'; run.reason = '시간이 끝났습니다';
