@@ -1,6 +1,6 @@
 # Gates — CLE2-39 Phase 1
 
-OWNS: tutorials/ai-hill-delivery/**, tasks/CLE2-39/ai-game-tutorial/GATES.md, tasks/CLE2-39/ai-game-tutorial/STATUS.md, tasks/CLE2-39/ai-game-tutorial/TESTS.md
+OWNS: tutorials/ai-hill-delivery/**, .github/workflows/cle2-39-smoke.yml, tasks/CLE2-39/ai-game-tutorial/GATES.md, tasks/CLE2-39/ai-game-tutorial/STATUS.md, tasks/CLE2-39/ai-game-tutorial/TESTS.md
 
 Scope: 한국어 11단계 실습과 실제 플레이 가능한 「언덕 너머 배달」의 Phase 1 공개 후보.
 
