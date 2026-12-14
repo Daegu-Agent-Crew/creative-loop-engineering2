@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="11가지 AI 게임 제작 요령을 직접 쓰며 첫 게임을 완성하는 한국어 튜토리얼">
+  <title>언덕 너머 배달 — AI와 첫 게임 완성하기</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-head">
+    <a class="back" href="../../">← CLE2</a>
+    <span class="eyebrow">AI GAME LAB · 실습형 튜토리얼</span>
+    <h1>언덕 너머 배달</h1>
+    <p>11가지 방법을 직접 써 보며, <strong>내가 고친 게임 한 편</strong>을 완성하세요.</p>
+  </header>
+  <main>
+    <section class="intro" aria-label="시작 안내">
+      <div><strong>목표</strong><span>90초 안에 언덕을 넘어 소포 배달</span></div>
+      <div><strong>준비</strong><span>브라우저와 AI 코딩 도구, 저장할 폴더</span></div>
+      <div><strong>결과</strong><span>내 게임 파일 + 실습 기록 + 공개 링크</span></div>
+    </section>
+    <section class="game-panel" aria-labelledby="gameHeading">
+      <div class="section-title"><div><span class="eyebrow">PLAY FIRST</span><h2 id="gameHeading">먼저 한 판</h2></div><p>도형뿐인 예시 게임입니다. 조작감부터 비교하세요.</p></div>
+      <div class="game-toolbar">
+        <label>시제품 <select id="mode"><option value="speed">속도형 — 빠르고 위험</option><option value="grip" selected>접지형 — 안정적</option><option value="skill">기술형 — 기울기 중시</option><option value="route">경로형 — 길 선택</option></select></label>
+        <label>경로 <select id="route"><option value="ridge">능선</option><option value="valley">계곡</option></select></label>
+        <button id="startBtn" class="primary" type="button">시작</button>
+        <button id="settingsBtn" type="button" aria-expanded="false" aria-controls="debugPanel">⚙ 설정 / F5</button>
+        <button id="muteBtn" type="button">🔇 소리 켜기</button>
+      </div>
+      <div class="canvas-wrap"><canvas id="game" width="840" height="450" role="img" aria-label="언덕에서 배달차를 운전하는 게임 화면"></canvas></div>
+      <div class="hud" aria-label="주행 정보"><span>상태 <strong id="runState">대기</strong></span><span>남은 시간 <strong id="timer">90.0초</strong></span><span>거리 <strong id="distance">0%</strong></span><span>속도 <strong id="speed">0 px/s</strong></span><span>최고 기록 <strong id="best">기록 없음</strong></span></div>
+      <p id="gameStatus" class="status" role="status" aria-live="polite">시작을 누르면 90초 배달이 시작됩니다.</p>
+      <div class="controls" aria-label="터치 조작"><button type="button" data-control="brake">← 제동</button><button type="button" data-control="accelerate">가속 →</button><button type="button" data-control="backward">↶ 뒤 기울기</button><button type="button" data-control="forward">앞 기울기 ↷</button></div>
+      <p class="key-help">키보드: ←/A 제동 · →/D 가속 · ↑/W 뒤로 · ↓/S 앞으로 · F5 설정. 모바일은 위 버튼을 누르세요.</p>
+      <div id="debugPanel" class="debug" hidden><h3>조작감 실험실</h3><p>한 번에 하나만 바꾸고 전후를 플레이해 비교하세요. 저장은 이 브라우저에만 됩니다.</p>
+        <div class="sliders"><label>중력 <output id="gravityValue">1</output><input id="gravity" type="range" min="0.5" max="1.6" step="0.1"></label><label>접지 <output id="gripValue">1.28</output><input id="grip" type="range" min="0.4" max="2" step="0.04"></label><label>가속 <output id="accelerationValue">85</output><input id="acceleration" type="range" min="50" max="170" step="5"></label><label>기울기 <output id="tiltValue">1.7</output><input id="tilt" type="range" min="0.5" max="5" step="0.1"></label><label>카메라 반응 <output id="cameraValue">0.35</output><input id="camera" type="range" min="0.2" max="0.7" step="0.05" value="0.35"></label></div>
+        <button id="saveTuning" type="button">채택값 저장</button>
+      </div>
+    </section>
+    <section class="learn" aria-labelledby="learnHeading">
+      <div class="section-title"><div><span class="eyebrow">BUILD YOUR OWN</span><h2 id="learnHeading">11단계, 내 게임으로 바꾸기</h2></div><p id="stepProgress">0 / 11개 직접 확인 표시</p></div>
+      <div class="learning-grid"><nav id="stepTabs" class="steps" aria-label="실습 단계"></nav><article class="lesson"><span id="stepNumber" class="eyebrow"></span><h3 id="stepTitle"></h3><p id="stepWhy" class="lesson-lead"></p>
+        <div class="lesson-block"><h4>내가 결정할 것</h4><p id="stepChoice"></p></div><div class="lesson-block"><h4>AI와 직접 해볼 것</h4><p id="stepAction"></p></div>
+        <div class="prompt-head"><h4>복사해서 고칠 프롬프트</h4><button id="copyPrompt" type="button">프롬프트 복사</button></div><pre id="stepPrompt" tabindex="0"></pre>
+        <div class="lesson-block"><h4>플레이·검증</h4><p id="stepCheck"></p></div><p class="file-tag">보관할 파일: <code id="stepFile"></code></p>
+        <label class="notes-label" for="notes">내 선택과 결과 기록</label><textarea id="notes" rows="5" placeholder="내가 고른 값·이유·플레이 결과를 적으세요. 이 브라우저에 임시 저장됩니다."></textarea>
+        <label class="self-check"><input id="selfCheck" type="checkbox"> 직접 해보고 확인했습니다 (자동 검증 아님)</label>
+        <div class="step-actions"><button id="previous" type="button">이전</button><button id="next" class="primary" type="button">다음 단계</button></div>
+      </article></div>
+    </section>
+    <section class="take-home" aria-labelledby="takeHeading"><h2 id="takeHeading">내 파일로 이어가기</h2><p>시작 코드를 내려받아 AI와 수정하세요. 이 페이지는 비교용 완성 예시이며 정답이 아닙니다. 저장한 기록은 내보내서 게임 파일과 함께 보관하세요.</p><div class="take-actions"><a class="button primary" href="./starter/starter.html" download="starter.html">시작 코드 내려받기</a><button id="exportJournal" type="button">실습 기록 .md 내보내기</button><a class="button" href="https://github.com/Daegu-Agent-Crew/creative-loop-engineering2/tree/main/tutorials/ai-hill-delivery">예시 소스 보기</a></div><p class="fineprint">이미지·문구는 직접 만들거나 사용 권한을 확인하세요. 이 페이지는 계정·유료 API·백엔드 없이 작동합니다.</p></section>
+  </main>
+  <footer>Daegu Agent Crew · CLE2-39 · 첫 게임 완성 실습</footer>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
