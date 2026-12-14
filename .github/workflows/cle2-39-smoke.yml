@@ -1,0 +1,24 @@
+name: cle2-39-smoke
+on:
+  pull_request:
+    paths:
+      - 'tutorials/ai-hill-delivery/**'
+      - '.github/workflows/cle2-39-smoke.yml'
+  workflow_dispatch:
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tutorials/ai-hill-delivery/tests/check.mjs
+      - run: npm i --no-save playwright@1.56.1 && npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8767 --bind 127.0.0.1 >/tmp/cle2-39-server.log 2>&1 &
+      - run: HILL_URL=http://127.0.0.1:8767/tutorials/ai-hill-delivery/ node tutorials/ai-hill-delivery/tests/l2-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cle2-39-screenshots
+          path: tutorials/ai-hill-delivery/artifacts/*.png
