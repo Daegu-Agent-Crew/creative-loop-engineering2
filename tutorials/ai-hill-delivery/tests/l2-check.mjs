@@ -32,6 +32,7 @@ try {
   await desktop.waitForFunction(() => document.querySelector('#runState')?.textContent === '차가 전복됐습니다', undefined, { timeout: 5000 });
   await desktop.keyboard.up('ArrowDown');
   await desktop.locator('#startBtn').click();
+  await desktop.waitForFunction(() => document.querySelector('#runState')?.textContent === '주행 중');
   assert.equal(await desktop.locator('#runState').textContent(), '주행 중');
   await desktop.keyboard.press('F5');
   assert.equal(await desktop.locator('#debugPanel').isVisible(), true);
