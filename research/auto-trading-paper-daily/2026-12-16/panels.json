@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["NLL 0.3761", "7.8배", "NLLdir 0.6976"],
+  "panels": [
+    {"id":"01","role":"problem","image":"panels/panel-01.webp","speaker":"pu","dialogue":"가격이 다른 종목을 같은 자로 재면 될까?","caption":"가격·호가 깊이·정지 비율이 다른 종목을 같은 좌표로 넣으면 확률 보정이 흔들립니다.","source":"초록·Figure 1","bubbleBox":{"x":50,"y":3,"width":46,"height":28},"tailTarget":{"x":23,"y":72},"protectedBoxes":[{"id":"pu-face","x":7,"y":48,"width":25,"height":29},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]},
+    {"id":"02","role":"idea","image":"panels/panel-02.webp","speaker":"owl","dialogue":"중간값에서 몇 틱인지, 깊이는 비율로 바꾸자.","caption":"RelaLOB은 가격을 중간가격 기준 틱 거리로, 수량을 전체 표시 깊이의 비율로 바꿉니다.","source":"§4.1·Figure 2","bubbleBox":{"x":4,"y":3,"width":48,"height":28},"tailTarget":{"x":80,"y":71},"protectedBoxes":[{"id":"pu-face","x":57,"y":48,"width":22,"height":29},{"id":"owl-face","x":78,"y":47,"width":21,"height":30}]},
+    {"id":"03","role":"assumption","image":"panels/panel-03.webp","speaker":"pu","dialogue":"20건 뒤 예측이지만 실제 시간은 제각각이야.","caption":"10단계 호가 100개로 20-message 뒤를 예측합니다. 같은 20건도 시장마다 실제 초가 다릅니다.","source":"Table 1·§7.2","bubbleBox":{"x":50,"y":3,"width":46,"height":28},"tailTarget":{"x":23,"y":72},"protectedBoxes":[{"id":"pu-face","x":7,"y":48,"width":25,"height":29},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]},
+    {"id":"04","role":"counterexample","image":"panels/panel-04.webp","speaker":"owl","dialogue":"한 틱 시장에서는 선형 모형이 더 잘했어.","caption":"정적인 CSCO·INTC에서 OFI–QI Logit NLL 0.3761은 RelaLOB 0.4211보다 낮았습니다.","source":"Table 9·§6.8","bubbleBox":{"x":4,"y":3,"width":48,"height":28},"tailTarget":{"x":80,"y":71},"protectedBoxes":[{"id":"pu-face","x":57,"y":48,"width":22,"height":29},{"id":"owl-face","x":78,"y":47,"width":21,"height":30}]},
+    {"id":"05","role":"evidence-limit","image":"panels/panel-05.webp","speaker":"pu","dialogue":"넓은 시장은 방향이 거의 동전 던지기였어.","caption":"PCLN·TSLA는 시계가 7.8배 느렸고 NLLdir 0.6976이었습니다. 실제 체결·비용·수익은 시험하지 않았습니다.","source":"Table 9·§7.1","bubbleBox":{"x":50,"y":3,"width":46,"height":28},"tailTarget":{"x":23,"y":72},"protectedBoxes":[{"id":"pu-face","x":7,"y":48,"width":25,"height":29},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]},
+    {"id":"06","role":"judgment","image":"panels/panel-06.webp","speaker":"owl","dialogue":"현재 판단: 시간과 스프레드를 따로 시험하자.","caption":"상대좌표는 움직임 위험에는 유용하지만 방향 전이는 미해결입니다. 실제 시간과 spread를 분리한 검증이 필요합니다.","source":"우리의 재계산·다음 검증","bubbleBox":{"x":4,"y":3,"width":48,"height":28},"tailTarget":{"x":80,"y":71},"protectedBoxes":[{"id":"pu-face","x":57,"y":48,"width":22,"height":29},{"id":"owl-face","x":78,"y":47,"width":21,"height":30}]}
+  ]
+}
