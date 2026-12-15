@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-16",
+    "paperId": "arxiv:2612.21695",
+    "title": "Probabilistic mid-price forecasting with relative order book representations",
+    "titleKo": "가격이 달라도 같은 자로 주문장을 잴 수 있을까?",
+    "published": "2026-12-14",
+    "authors": "Peiguang Zhang, Heping Fang, Peng Yang",
+    "url": "2026-12-16/",
+    "comic": "2026-12-16/comic.html",
+    "source": "https://arxiv.org/abs/2612.21695"
+  },
+  {
     "date": "2026-12-15",
     "paperId": "arxiv:2612.18365",
     "title": "Market Making and Informed Trading: Leakage of Information and Adverse Selection",
