@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="paper-id" content="arxiv:2612.25661">
+<meta name="comic-date" content="2026-12-18">
+<meta name="panel-data" content="panels.json">
+<meta name="character-spec" content="../characters/market-lab-v1.json">
+<title>가격 되돌림은 수익 신호일까? — 6컷 논문 만화</title>
+<style>
+:root{--ink:#17243b;--muted:#56657b;--paper:#fffdf7;--mint:#58d7bb;--gold:#f4bf55;--rose:#ef7882;--line:#d9e1eb}
+*{box-sizing:border-box}html,body{margin:0;background:#111a29;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:hidden}body{padding:clamp(12px,3vw,36px)}main{width:min(1180px,100%);margin:auto;background:var(--paper);border-radius:28px;padding:clamp(18px,4vw,48px);box-shadow:0 24px 70px #0005}header{display:grid;gap:10px;margin-bottom:26px}.eyebrow{font-size:13px;letter-spacing:.12em;font-weight:900;color:#14735f}h1{margin:0;font-size:clamp(32px,5.4vw,66px);line-height:1.05;letter-spacing:-.045em}header p{margin:0;font-size:clamp(16px,2vw,22px);line-height:1.5;color:var(--muted)}
+.comic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}.panel{margin:0;border:2px solid var(--line);border-radius:21px;overflow:hidden;background:#fff;box-shadow:0 10px 25px #15223912}.art{position:relative;aspect-ratio:4/3;background:#eaf2ef;overflow:hidden}.art>img{display:block;width:100%;height:100%;object-fit:cover}.num{position:absolute;left:10px;bottom:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#14233bdd;color:#fff;font-size:18px;font-weight:950;border:2px solid #fff}
+.speech{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--w);min-height:var(--h);padding:10px 12px;border:2px solid var(--ink);border-radius:17px;background:#fffffff2;color:#14233b;font-size:clamp(16px,1.65vw,20px);font-weight:850;line-height:1.28;filter:drop-shadow(0 5px 8px #17243b26)}.speech[data-speaker="pu"]{border-color:#168f78}.speech[data-speaker="owl"]{border-color:#6d4c2f}.tail{position:absolute;top:calc(100% - 3px);width:62px;height:58px;overflow:visible;pointer-events:none}.tail path{fill:#fffffff2;stroke:currentColor;stroke-width:3}.tail[data-side="right"]{right:12px}.tail[data-side="left"]{left:12px}.speech[data-speaker="pu"] .tail{color:#168f78}.speech[data-speaker="owl"] .tail{color:#6d4c2f}
+figcaption{display:grid;gap:6px;padding:14px 16px 17px;font-size:clamp(14px,1.45vw,17px);line-height:1.45}.role{font-size:12px;font-weight:900;letter-spacing:.08em;color:#14735f}.source{font-size:12px;color:var(--muted)}.metrics{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}.metric{border-radius:999px;padding:8px 12px;background:#e9faf5;color:#126954;font-weight:850}.verdict{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{border:2px solid var(--line);border-radius:18px;padding:16px;background:#fff;font-size:clamp(15px,1.6vw,19px);line-height:1.5}.box strong{color:#a33e45}.links{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;font-size:15px}.links a{color:#185fc4;font-weight:850}.notice{font-weight:900;color:#a13d45}
+@media(max-width:700px){body{padding:0}main{border-radius:0;padding:18px 12px 28px}.comic,.verdict{grid-template-columns:1fr}.panel{border-radius:17px}.speech{padding:8px 10px;line-height:1.24}.tail{height:46px;width:50px}figcaption{padding:12px 13px 15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="eyebrow">OLIGOPOLISTIC KYLE MODELS · 2026-12-16</span>
+  <h1>가격 되돌림은<br>수익 신호일까?</h1>
+  <p>소수 시장조성자의 임시 가격충격을 중학생도 읽을 수 있게 재구성한 6컷 논문 만화입니다.</p>
+</header>
+
+<section class="comic" aria-label="6컷 논문 만화">
+  <figure class="panel" data-panel-id="01" data-speaker="pu">
+    <div class="art"><img src="panels/panel-01.webp" alt="소수의 시장조성 부스 앞에서 튀는 가격을 보며 고민하는 푸와 올빼미"><span class="num">1</span><div class="speech" data-speaker="pu" style="--x:52%;--y:3%;--w:44%;--h:25%">부스가 몇 곳뿐이면 가격이 왜 튀지?<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">문제</span><span>소수의 시장조성자가 주문을 나눠 받는 불완전경쟁 시장에서는 영구 충격 말고 잠깐의 가격 충격도 생길 수 있습니다.</span><span class="source">출처: §3.1·§6</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="02" data-speaker="owl">
+    <div class="art"><img src="panels/panel-02.webp" alt="여러 경매가 연속시간으로 이어지는 모형을 보여 주는 올빼미"><span class="num">2</span><div class="speech" data-speaker="owl" style="--x:4%;--y:3%;--w:48%;--h:25%">경매를 촘촘히 늘려 두 세계를 이어 보자.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">아이디어</span><span>현재 잡음 주문을 보지 못하는 경우와 보는 경우의 N회 경매를 풀고 N→∞ 연속시간 한계와 연결합니다.</span><span class="source">출처: Figure 1·Theorems 2.2–2.8</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="03" data-speaker="pu">
+    <div class="art"><img src="panels/panel-03.webp" alt="세 개 이상의 부스와 확률 모형의 운동장을 확인하는 푸"><span class="num">3</span><div class="speech" data-speaker="pu" style="--x:50%;--y:3%;--w:46%;--h:26%">M≥3, 정규분포, 선형·대칭 규칙이 운동장이야.<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">가정</span><span>청산가치와 잡음 주문은 정규분포, 연속 잡음은 Brownian motion입니다. 독립은 한 사건이 다른 사건의 발생확률을 바꾸지 않는 가정입니다.</span><span class="source">출처: §2.1·§3.2</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="04" data-speaker="owl">
+    <div class="art"><img src="panels/panel-04.webp" alt="되돌림 앞에 놓인 거래비용 장벽을 가리키는 올빼미"><span class="num">4</span><div class="speech" data-speaker="owl" style="--x:4%;--y:3%;--w:50%;--h:26%">되돌림을 맞혀도 비용 뒤 수익은 다를 수 있어.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">반례</span><span>음의 자기상관은 방향의 관계입니다. 논문은 spread·수수료·slippage를 뺀 자동매매 수익을 증명하지 않습니다.</span><span class="source">출처: Eq. 6.3·논문의 미검증 범위</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="05" data-speaker="pu">
+    <div class="art"><img src="panels/panel-05.webp" alt="가격 반전 모형과 비어 있는 실증 자료 칸을 함께 보는 푸"><span class="num">5</span><div class="speech" data-speaker="pu" style="--x:50%;--y:3%;--w:46%;--h:26%">M=3 상관 −0.447. 실험은 없어.<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">증거와 한계</span><span>공식은 −1/√((M−1)²+1)입니다. 이 값은 이론 모형 대입이며 실제 시장 측정치나 백테스트 결과가 아닙니다.</span><span class="source">출처: Eq. 6.1–6.3·우리 계산</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="06" data-speaker="owl">
+    <div class="art"><img src="panels/panel-06.webp" alt="비용을 넣은 다음 검증 계획을 세우는 푸와 올빼미"><span class="num">6</span><div class="speech" data-speaker="owl" style="--x:4%;--y:3%;--w:50%;--h:26%">현재 판단: 비용 포함 검증 없이는 수익 신호가 아니야.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">현재 판단</span><span>되돌림 후보 신호일 수는 있지만 실제 수익성은 미해결입니다. spread×2·수수료·1틱 지연·체결확률을 넣은 walk-forward 검증이 필요합니다.</span><span class="source">출처: 우리의 해석·다음 검증</span></figcaption>
+  </figure>
+</section>
+
+<div class="metrics" aria-label="핵심 수치"><span class="metric">가정 M≥3</span><span class="metric">잡음 상쇄 1/M</span><span class="metric">M=3 상관 −0.447</span></div>
+<section class="verdict">
+  <div class="box"><strong>오늘의 의문</strong><br>음의 자기상관만 보고 되돌림 자동매매를 해도 될까? 비용을 빼고도 수익이 남는 방법은 없을까?</div>
+  <div class="box"><strong>현재 판단</strong><br>논문은 상관을 증명했지만 비용 차감 수익은 증명하지 않았습니다. 실제 수익성은 미해결입니다.</div>
+</section>
+<footer class="links"><a href="index.html">발표로 돌아가기</a><a href="https://arxiv.org/abs/2612.25661">원문 보기</a><span class="notice">투자 조언 아님</span></footer>
+</main>
+</body>
+</html>

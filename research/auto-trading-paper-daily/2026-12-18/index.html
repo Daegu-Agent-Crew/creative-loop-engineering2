@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="paper-id" content="arxiv:2612.25661">
+<meta name="paper-date" content="2026-12-16">
+<meta name="deck-date" content="2026-12-18">
+<meta name="paper-authors" content="Seongjin Kim, Jin Hyuk Choi, Byung Hwa Lim">
+<title>소수의 시장조성자가 가격을 흔들면? — Oligopolistic Kyle Models</title>
+<style>
+:root{--ink:#17243b;--muted:#53627b;--paper:#fffdf7;--mint:#4fd1b5;--gold:#f2b84b;--rose:#f06c78;--blue:#5b8def;--line:#dbe3ec}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#101827;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:hidden}
+body{display:grid;place-items:center}.deck{width:100%;min-height:100svh}.slide{display:none;min-height:100svh;background:var(--paper);padding:clamp(22px,4vw,60px) clamp(20px,6vw,88px) 72px;position:relative;overflow-x:hidden}.slide.active{display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2vw,24px)}
+.eyebrow{font-size:clamp(12px,1.4vw,16px);font-weight:900;letter-spacing:.12em;color:#167762}.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:#e7faf5;color:#126551;font-size:clamp(12px,1.3vw,15px);font-weight:800}.tag.warn{background:#fff0ed;color:#a64042}.tag.info{background:#edf3ff;color:#315fb7}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,7vw,82px);line-height:1.02;letter-spacing:-.055em;max-width:1100px}h2{font-size:clamp(29px,4.5vw,58px);line-height:1.08;letter-spacing:-.04em;max-width:1100px}.lead{font-size:clamp(18px,2.4vw,28px);line-height:1.48;max-width:1000px}.small{font-size:clamp(13px,1.5vw,17px);line-height:1.55;color:var(--muted)}strong{color:#0e6c5a}a{color:#185ec8;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px);width:min(1100px,100%)}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:2px solid var(--line);border-radius:22px;padding:clamp(16px,2.3vw,28px);background:#fff;box-shadow:0 10px 28px #18243a0b}.card h3{margin:0 0 8px;font-size:clamp(18px,2.1vw,27px)}.card p,.card li{font-size:clamp(15px,1.7vw,21px);line-height:1.42}.card ul{margin:8px 0 0;padding-left:1.1em}.mint{border-color:#9ee8d8;background:#f0fdf9}.gold{border-color:#f5d38a;background:#fffaf0}.rose{border-color:#f3a9b0;background:#fff5f5}.blue{border-color:#a8c1f5;background:#f4f7ff}
+.flow{display:flex;align-items:stretch;gap:10px;width:min(1100px,100%)}.node{flex:1;border:2px solid var(--line);border-radius:20px;background:#fff;padding:18px;text-align:center;font-size:clamp(16px,1.8vw,23px);font-weight:800}.arrow{align-self:center;font-size:clamp(22px,3vw,38px);color:var(--muted)}
+.equation{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:clamp(23px,3.6vw,46px);font-weight:950}.pill{padding:10px 16px;border-radius:16px;background:#17243b;color:#fff}.bars{display:grid;gap:12px;width:min(950px,100%)}.bar{display:grid;grid-template-columns:minmax(115px,1fr) 3fr auto;gap:12px;align-items:center}.track{height:22px;border-radius:99px;background:#e9eef5;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--mint)}.fill.goldfill{background:var(--gold)}.value{font-size:clamp(15px,1.8vw,21px);font-weight:900}
+.obs{counter-reset:obs;display:grid;gap:10px}.obs div{position:relative;padding:14px 16px 14px 50px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:clamp(16px,1.9vw,22px);line-height:1.4}.obs div:before{counter-increment:obs;content:counter(obs);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#17243b;color:#fff;font-weight:900}.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(14px,3vw,34px);width:min(1120px,100%)}
+.source{font-size:clamp(12px,1.3vw,15px);color:var(--muted);border-top:1px solid var(--line);padding-top:10px}.note{border-left:7px solid var(--rose);padding:12px 16px;background:#fff2f1;border-radius:8px 16px 16px 8px;font-size:clamp(16px,1.9vw,22px);line-height:1.45;max-width:1000px}
+.nav{position:fixed;z-index:5;left:0;right:0;bottom:0;height:56px;background:#101827eb;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 18px}.nav button{border:1px solid #ffffff44;background:#ffffff10;color:#fff;border-radius:12px;padding:7px 15px;font-size:18px;cursor:pointer}.nav button:focus{outline:3px solid var(--gold)}#count{font-variant-numeric:tabular-nums;font-weight:900;min-width:64px;text-align:center}
+@media(max-width:700px){.slide{justify-content:flex-start!important;padding-top:28px}.grid,.grid.three,.split{grid-template-columns:1fr}.flow{flex-direction:column}.arrow{transform:rotate(90deg)}.bar{grid-template-columns:105px 1fr auto;gap:8px}.card{border-radius:17px;padding:14px}.card h3{margin-bottom:5px}.card p,.card li{font-size:15px}.lead{font-size:18px}.source{font-size:12px}.hide-mobile{display:none}}
+</style>
+</head>
+<body>
+<main class="deck" aria-label="논문 발표 슬라이드">
+  <section class="slide active">
+    <span class="eyebrow">2026-12-18 · 오늘의 자동매매 논문</span>
+    <h1>소수의 시장조성자가<br>가격을 흔들면?</h1>
+    <p class="lead">39쪽 이론 논문을 <strong>학교 축제의 몇 안 되는 교환 부스</strong> 이야기로 읽어 봅니다.</p>
+    <p class="small">Oligopolistic Kyle Models: Discrete-Time Limits and Continuous-Time Admissibility<br>Seongjin Kim · Jin Hyuk Choi · Byung Hwa Lim · 2026-12-16</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">연구 질문</span>
+    <h2>교환 부스가 몇 곳뿐이면, 주문 한 번이 남긴 흔적은?</h2>
+    <div class="grid three">
+      <article class="card mint"><h3>정보를 아는 학생</h3><p>행사 끝에 티켓 가치가 얼마인지 먼저 압니다.</p></article>
+      <article class="card gold"><h3>그냥 바꾸는 학생</h3><p>정보와 무관하게 티켓을 사고팝니다.</p></article>
+      <article class="card blue"><h3>교환 부스 M곳</h3><p>주문을 받아 가격을 정합니다. 논문은 <strong>M≥3</strong>을 가정합니다.</p></article>
+    </div>
+    <p class="source">논문 §2.1·§3.2 · 실제 데이터가 아닌 Kyle형 이론 모형</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag info">모형의 운동장</span>
+    <h2>N번의 경매를 점점 촘촘하게</h2>
+    <div class="flow" aria-label="이산시간에서 연속시간으로 가는 흐름">
+      <div class="node">1회<br>주문</div><div class="arrow">→</div>
+      <div class="node">N회<br>경매</div><div class="arrow">→</div>
+      <div class="node">N→∞<br>연속시간</div>
+    </div>
+    <div class="grid">
+      <article class="card"><h3>정규분포</h3><p>마지막 가치와 잡음 주문을 수학적으로 다루기 쉽게 둡니다.</p></article>
+      <article class="card"><h3>선형·대칭 균형</h3><p>모든 부스가 같은 규칙을 쓰는 균형을 풉니다.</p></article>
+    </div>
+    <p class="source">Theorems 2.2·2.6: 두 이산시간 선형 균형의 존재와 유일성</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">핵심 갈림길</span>
+    <h2>정보 학생이 “지금 들어온 잡음 주문”을 볼 수 있나?</h2>
+    <div class="grid">
+      <article class="card mint"><h3>못 본다</h3><p>순간 잡음에 반응하지 못합니다.</p><p><strong>연속시간:</strong> 매끈한 유한변동 전략</p></article>
+      <article class="card gold"><h3>본다</h3><p>잡음 주문 일부를 바로 상쇄합니다.</p><p><strong>연속시간:</strong> martingale 성분 허용</p></article>
+    </div>
+    <p class="note">“허용 전략”의 차이는 단순 기술 선택이 아니라, 이산 경매에서 무엇을 볼 수 있는지의 흔적입니다.</p>
+    <p class="source">Figure 1 · Theorems 2.4·2.8·3.3·4.2</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag info">논문의 방법</span>
+    <h2>가격 대신 “부스가 믿는 가치”를 추적</h2>
+    <div class="flow">
+      <div class="node">총 주문 흐름</div><div class="arrow">→</div>
+      <div class="node">믿음 과정<br><strong>v̄</strong></div><div class="arrow">→</div>
+      <div class="node">각자의 최적 주문</div>
+    </div>
+    <p class="lead">연속시간에는 순간 가격식을 그대로 쓰기 어렵습니다. 저자는 <strong>belief process와 quadratic covariation</strong>으로 목적함수를 다시 써서 이 문제를 피합니다.</p>
+    <p class="source">논문 §3.1 · Theorem 5.3이 이산 공변동의 연속시간 수렴을 확인</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">정확한 결과 ①</span>
+    <h2>잡음을 보면, 그중 <strong>1/M</strong>을 바로 받아낸다</h2>
+    <div class="equation"><span class="pill">M=3</span><span>잡음 상쇄</span><span>1/3</span></div>
+    <div class="bars">
+      <div class="bar"><b>원래 흔들림</b><div class="track"><div class="fill goldfill" style="width:100%"></div></div><span class="value">1</span></div>
+      <div class="bar"><b>남은 흔들림</b><div class="track"><div class="fill" style="width:44.44%"></div></div><span class="value">4/9</span></div>
+    </div>
+    <p class="lead">총 주문흐름의 이차변동은 <strong>((M−1)/M)²</strong>배. M=3이면 4/9입니다.</p>
+    <p class="source">Theorem 3.3·논문 §6 · 모형 대입값이며 실험 측정치가 아님</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">정확한 결과 ②</span>
+    <h2>정보가 더 빨리 새지 않아도 이익은 옮겨 간다</h2>
+    <div class="grid">
+      <article class="card gold"><h3>내부자 기대이익</h3><p>유한변동: <strong>1</strong></p><p>무제한: <strong>4/3</strong></p></article>
+      <article class="card mint"><h3>부스 1곳 기대이익</h3><p>유한변동: <strong>1/3</strong></p><p>무제한: <strong>2/9</strong></p></article>
+    </div>
+    <p class="lead">단위는 σvσu, M=3 대입. 추가 1/3은 정보 보상이 아니라 <strong>잡음 주문을 받아 준 유동성 공급 보상</strong>입니다.</p>
+    <p class="source">Table 1·논문 §6 · 세 경우 모두 정보 불확실성 Σ(t)=σv²(1−t)</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">정확한 결과 ③</span>
+    <h2>잠깐 튄 가격은 다음 경매에서 되돌아온다</h2>
+    <div class="equation"><span>상관</span><span class="pill">−1/√((M−1)²+1)</span></div>
+    <div class="grid three">
+      <article class="card rose"><h3>M=3</h3><p><strong>−0.447</strong></p></article>
+      <article class="card gold"><h3>M=5</h3><p><strong>−0.243</strong></p></article>
+      <article class="card mint"><h3>M=10</h3><p><strong>−0.110</strong></p></article>
+    </div>
+    <p class="lead">부스가 많아져 경쟁이 강해질수록 0에 가까워집니다.</p>
+    <p class="source">Eq. 6.1–6.3 · 소수 시장조성자가 만든 temporary price impact의 결과</p>
+  </section>
+
+  <section class="slide" data-inquiry="question">
+    <span class="tag warn">읽고 남는 의문</span>
+    <h2>음의 자기상관만 보고 되돌림 자동매매를 해도 될까?</h2>
+    <div class="obs">
+      <div><strong>관찰 A:</strong> 모형에서는 인접 가격변화 상관이 엄격히 음수입니다.</div>
+      <div><strong>관찰 B:</strong> 논문에는 실증 데이터, bid–ask spread, 수수료, slippage가 없습니다.</div>
+    </div>
+    <p class="note">방향을 맞히는 것과 비용 뒤 돈을 버는 것은 같은 말이 아닙니다.</p>
+  </section>
+
+  <section class="slide" data-inquiry="attempt">
+    <span class="tag info">답을 찾는 시도</span>
+    <h2>현재 답: <strong>아직 수익 신호는 아니다</strong></h2>
+    <div class="split">
+      <div class="obs">
+        <div><strong>근거:</strong> Eq. 6.3은 상관만 증명합니다.</div>
+        <div><strong>설명 1:</strong> 임시 충격이 사라져 되돌림이 생깁니다.</div>
+        <div><strong>설명 2:</strong> 왕복 비용이 되돌림보다 크면 순손실입니다.</div>
+      </div>
+      <article class="card rose"><h3>불확실성</h3><p><strong>실제 수익성은 미해결.</strong> 이 판단은 논문이 증명한 범위와 하지 않은 범위를 나눈 것입니다.</p><h3>다음 검증</h3><p>실시간 호가에서 spread×2·수수료·1틱 지연·체결확률을 넣은 walk-forward 순수익을 비교합니다.</p></article>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag warn">한계와 안전선</span>
+    <h2>이 논문이 말한 것 / 말하지 않은 것</h2>
+    <div class="grid">
+      <article class="card mint"><h3>논문 결과</h3><ul><li>선형 균형과 수렴률 증명</li><li>임시 가격충격과 음의 상관</li><li>허용 전략에 따른 이익 이전</li></ul></article>
+      <article class="card rose"><h3>우리의 해석·미검증</h3><ul><li>되돌림은 후보 신호</li><li>실거래·비선형 균형 미검증</li><li>거래비용·slippage·표본 검증 없음</li></ul></article>
+    </div>
+    <p class="lead"><strong>투자 조언 아님.</strong> 이론적 음의 상관은 수익 보장이 아닙니다.</p>
+    <p class="source"><a href="https://arxiv.org/abs/2612.25661">원문 보기</a> · <a href="comic.html">같은 논문의 6컷 만화 보기</a></p>
+  </section>
+</main>
+<nav class="nav" aria-label="슬라이드 이동"><button type="button" id="prev" aria-label="이전 슬라이드">←</button><span id="count">01 / 11</span><button type="button" id="next" aria-label="다음 슬라이드">→</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+function show(index){current=(index+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));document.querySelector('#count').textContent=`${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;}
+document.querySelector('#prev').addEventListener('click',()=>show(current-1));document.querySelector('#next').addEventListener('click',()=>show(current+1));
+addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();show(current+1)}if(event.key==='ArrowLeft'){event.preventDefault();show(current-1)}if(event.key==='Home')show(0);if(event.key==='End')show(slides.length-1)});show(0);
+</script>
+</body>
+</html>

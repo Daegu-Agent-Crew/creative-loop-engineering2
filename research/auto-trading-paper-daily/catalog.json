@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-18",
+    "paperId": "arxiv:2612.25661",
+    "title": "Oligopolistic Kyle Models: Discrete-Time Limits and Continuous-Time Admissibility",
+    "titleKo": "소수의 시장조성자가 가격을 흔들면?",
+    "published": "2026-12-16",
+    "authors": "Seongjin Kim, Jin Hyuk Choi, Byung Hwa Lim",
+    "url": "2026-12-18/",
+    "comic": "2026-12-18/comic.html",
+    "source": "https://arxiv.org/abs/2612.25661"
+  },
+  {
     "date": "2026-12-17",
     "paperId": "arxiv:2612.23417",
     "title": "LEXICON: Making Factors Talk with Language-Grounded Anchors in Stock Return Prediction",
