@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["165개 앵커", "CSI 0.84", "S&amp;P 0.44"],
+  "panels": [
+    {"id":"01","role":"problem","image":"panels/panel-01.webp","speaker":"pu","dialogue":"검은 상자가 왜 이 종목을 골랐는지 모르겠어.","caption":"강한 예측 모델의 숨은 요인은 종목과 날짜가 바뀌면 같은 금융 뜻을 유지하지 못할 수 있습니다.","source":"초록·§1","bubbleBox":{"x":50,"y":3,"width":46,"height":28},"tailTarget":{"x":23,"y":72},"protectedBoxes":[{"id":"pu-face","x":7,"y":48,"width":25,"height":29},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]},
+    {"id":"02","role":"idea","image":"panels/panel-02.webp","speaker":"owl","dialogue":"165개 금융 상태 카드로 요인의 뜻을 만들자.","caption":"11개 지표×5개 기간×3개 상태를 자연어 앵커로 고정하고 balanced OT로 요인을 구성합니다.","source":"§4.1·§4.3","bubbleBox":{"x":4,"y":3,"width":48,"height":28},"tailTarget":{"x":80,"y":71},"protectedBoxes":[{"id":"pu-face","x":57,"y":48,"width":22,"height":29},{"id":"owl-face","x":78,"y":47,"width":21,"height":30}]},
+    {"id":"03","role":"assumption","image":"panels/panel-03.webp","speaker":"pu","dialogue":"다음 날 사고 닷새 뒤 파는 규칙으로 겨뤄.","caption":"매일 예측 상위 10%를 t+1 종가에 사고 t+5 종가에 파는 동일가중 long-only 시험입니다.","source":"§5.1·Figure 3","bubbleBox":{"x":50,"y":3,"width":46,"height":28},"tailTarget":{"x":23,"y":72},"protectedBoxes":[{"id":"pu-face","x":7,"y":48,"width":25,"height":29},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]},
+    {"id":"04","role":"counterexample","image":"panels/panel-04.webp","speaker":"owl","dialogue":"설명이 맞아도 수익 예측은 틀릴 수 있어.","caption":"TSLA는 모델 점수 +0.1059였지만 이후 5일 실현수익은 -10.62%였습니다.","source":"Appendix G","bubbleBox":{"x":4,"y":3,"width":48,"height":28},"tailTarget":{"x":80,"y":71},"protectedBoxes":[{"id":"pu-face","x":57,"y":48,"width":22,"height":29},{"id":"owl-face","x":78,"y":47,"width":21,"height":30}]},
+    {"id":"05","role":"evidence-limit","image":"panels/panel-05.webp","speaker":"pu","dialogue":"비용을 빼니 두 시장의 순위가 갈렸어.","caption":"편도 5 bp 뒤 net Sharpe는 CSI 0.84로 1위, S&P 0.44로 DTML 0.49에 이어 2위입니다.","source":"Appendix E","bubbleBox":{"x":50,"y":3,"width":46,"height":28},"tailTarget":{"x":23,"y":72},"protectedBoxes":[{"id":"pu-face","x":7,"y":48,"width":25,"height":29},{"id":"owl-face","x":31,"y":48,"width":22,"height":29}]},
+    {"id":"06","role":"judgment","image":"panels/panel-06.webp","speaker":"owl","dialogue":"현재 판단: 비용 뒤 우위는 시장마다 달라.","caption":"설명은 예측 경로와 정확히 이어지지만 실전 우위는 미해결입니다. spread·시장충격을 넣은 비교가 필요합니다.","source":"Eq. 14·18·우리의 다음 검증","bubbleBox":{"x":4,"y":3,"width":48,"height":28},"tailTarget":{"x":80,"y":71},"protectedBoxes":[{"id":"pu-face","x":57,"y":48,"width":22,"height":29},{"id":"owl-face","x":78,"y":47,"width":21,"height":30}]}
+  ]
+}
