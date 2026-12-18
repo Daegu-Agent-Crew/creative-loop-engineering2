@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-19",
+    "paperId": "arxiv:2612.28838",
+    "title": "Undated but Datable: Masked Bond-Market News and the Limits of LLM Backtests",
+    "titleKo": "날짜를 지운 백테스트, 정말 미래를 몰랐을까?",
+    "published": "2026-12-17",
+    "authors": "Yuki Oda, Kiyoshi Izumi",
+    "url": "2026-12-19/",
+    "comic": "2026-12-19/comic.html",
+    "source": "https://arxiv.org/abs/2612.28838"
+  },
+  {
     "date": "2026-12-18",
     "paperId": "arxiv:2612.25661",
     "title": "Oligopolistic Kyle Models: Discrete-Time Limits and Continuous-Time Admissibility",

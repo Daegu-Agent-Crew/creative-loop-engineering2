@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="paper-id" content="arxiv:2612.28838">
+<meta name="paper-date" content="2026-12-17">
+<meta name="deck-date" content="2026-12-19">
+<meta name="paper-authors" content="Yuki Oda, Kiyoshi Izumi">
+<title>날짜를 지운 백테스트, 정말 미래를 몰랐을까? — Undated but Datable</title>
+<style>
+:root{--ink:#18243a;--muted:#53627a;--paper:#fffdf7;--mint:#4fd1b5;--gold:#f1b84b;--rose:#ee7180;--blue:#5f8ee8;--line:#d9e2ec}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#101827;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:hidden}
+body{display:grid;place-items:center}.deck{width:100%;min-height:100svh}.slide{display:none;min-height:100svh;background:var(--paper);padding:clamp(22px,4vw,58px) clamp(18px,6vw,86px) 72px;position:relative;overflow-x:hidden}.slide.active{display:flex;flex-direction:column;justify-content:center;gap:clamp(13px,2vw,23px)}
+.eyebrow{font-size:clamp(12px,1.35vw,16px);font-weight:900;letter-spacing:.12em;color:#167762}.tag{display:inline-flex;align-items:center;width:max-content;padding:7px 11px;border-radius:999px;background:#e7faf5;color:#126551;font-size:clamp(12px,1.3vw,15px);font-weight:850}.tag.warn{background:#fff0ed;color:#a44047}.tag.info{background:#edf3ff;color:#315fb7}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,6.8vw,80px);line-height:1.03;letter-spacing:-.055em;max-width:1100px}h2{font-size:clamp(28px,4.45vw,56px);line-height:1.08;letter-spacing:-.04em;max-width:1120px}.lead{font-size:clamp(17px,2.3vw,27px);line-height:1.46;max-width:1040px}.small{font-size:clamp(13px,1.45vw,17px);line-height:1.55;color:var(--muted)}strong{color:#0d6d59}a{color:#185ec8;font-weight:850}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(11px,2vw,21px);width:min(1120px,100%)}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:2px solid var(--line);border-radius:22px;padding:clamp(15px,2.2vw,26px);background:#fff;box-shadow:0 10px 28px #18243a0b}.card h3{margin:0 0 7px;font-size:clamp(18px,2vw,26px)}.card p,.card li{font-size:clamp(15px,1.65vw,20px);line-height:1.42}.card ul{margin:7px 0 0;padding-left:1.1em}.mint{border-color:#9ee8d8;background:#f0fdf9}.gold{border-color:#f4d28c;background:#fffaf0}.rose{border-color:#f2a8b0;background:#fff5f5}.blue{border-color:#a8c1f5;background:#f4f7ff}
+.flow{display:flex;align-items:stretch;gap:9px;width:min(1120px,100%)}.node{flex:1;border:2px solid var(--line);border-radius:20px;background:#fff;padding:17px;text-align:center;font-size:clamp(15px,1.8vw,22px);font-weight:850}.arrow{align-self:center;font-size:clamp(22px,3vw,36px);color:var(--muted)}
+.bars{display:grid;gap:13px;width:min(1000px,100%)}.bar{display:grid;grid-template-columns:minmax(135px,1.15fr) 3fr auto;gap:11px;align-items:center}.track{height:25px;border-radius:99px;background:#e8eef4;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--mint)}.fill.goldfill{background:var(--gold)}.fill.rosefill{background:var(--rose)}.value{font-size:clamp(15px,1.8vw,21px);font-weight:950}
+.metric{font-size:clamp(31px,5vw,66px);font-weight:950;letter-spacing:-.05em;color:#0d6d59}.obs{counter-reset:obs;display:grid;gap:10px}.obs div{position:relative;padding:13px 15px 13px 48px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:clamp(15px,1.8vw,21px);line-height:1.4}.obs div:before{counter-increment:obs;content:counter(obs);position:absolute;left:13px;top:11px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#18243a;color:#fff;font-weight:900}.split{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(13px,3vw,32px);width:min(1120px,100%)}
+.source{font-size:clamp(12px,1.25vw,15px);color:var(--muted);border-top:1px solid var(--line);padding-top:9px}.note{border-left:7px solid var(--rose);padding:11px 15px;background:#fff2f1;border-radius:8px 16px 16px 8px;font-size:clamp(15px,1.85vw,21px);line-height:1.44;max-width:1040px}.labels{display:flex;flex-wrap:wrap;gap:9px}.label{padding:8px 12px;border-radius:13px;font-weight:900;background:#eef3f7}.label.good{background:#e5faf4;color:#126551}.label.bad{background:#fff0ed;color:#a44047}
+.nav{position:fixed;z-index:5;left:0;right:0;bottom:0;height:56px;background:#101827ec;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 18px}.nav button{border:1px solid #ffffff44;background:#ffffff10;color:#fff;border-radius:12px;padding:7px 15px;font-size:18px;cursor:pointer}.nav button:focus{outline:3px solid var(--gold)}#count{font-variant-numeric:tabular-nums;font-weight:900;min-width:64px;text-align:center}
+@media(max-width:700px){.slide{justify-content:flex-start!important;padding-top:26px}.grid,.grid.three,.split{grid-template-columns:1fr}.flow{flex-direction:column}.arrow{transform:rotate(90deg)}.bar{grid-template-columns:115px 1fr auto;gap:7px}.card{border-radius:17px;padding:13px}.card h3{margin-bottom:4px}.card p,.card li{font-size:14px}.lead{font-size:17px}.source{font-size:11px}.metric{font-size:34px}.hide-mobile{display:none}}
+</style>
+</head>
+<body>
+<main class="deck" aria-label="논문 발표 슬라이드">
+  <section class="slide active">
+    <span class="eyebrow">2026-12-19 · 오늘의 자동매매 논문</span>
+    <h1>날짜를 지운 백테스트,<br>정말 미래를 몰랐을까?</h1>
+    <p class="lead">66쪽 논문을 <strong>답을 본 학생이 날짜 없는 시험지를 다시 푸는 상황</strong>으로 읽어 봅니다.</p>
+    <p class="small">Undated but Datable: Masked Bond-Market News and the Limits of LLM Backtests<br>Yuki Oda · Kiyoshi Izumi · 2026-12-17</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">연구 질문</span>
+    <h2>날짜를 가렸는데, AI는 왜 20일 뒤 방향을 잘 맞혔을까?</h2>
+    <div class="grid">
+      <article class="card mint"><h3>진짜 예측</h3><p>당시 기사 속 경제 정보만 읽고 미래를 맞혔을 수 있습니다.</p></article>
+      <article class="card rose"><h3>사후 기억</h3><p>금리 수준·정책 말투로 시기를 알아낸 뒤, 이미 아는 결과를 답했을 수 있습니다.</p></article>
+    </div>
+    <p class="note">날짜표만 떼도 교복·유행어·교과서가 학년을 알려 주듯, 경제 상태 자체가 시간표가 될 수 있습니다.</p>
+    <p class="source">논문 RQ1·RQ2, §1·§8.1</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag info">데이터와 검사</span>
+    <h2>같은 기사에 “방향”과 “언제?”를 따로 묻는다</h2>
+    <div class="flow">
+      <div class="node">Reuters 일본 국채<br><strong>300건</strong></div><div class="arrow">→</div>
+      <div class="node">날짜를 가린<br>같은 기사</div><div class="arrow">→</div>
+      <div class="node">20거래일 방향<br>발행 연월</div>
+    </div>
+    <div class="grid">
+      <article class="card"><h3>목표</h3><p>2015–2022년 10년물 JGB 수익률의 20거래일 뒤 상승/하락</p></article>
+      <article class="card"><h3>점수</h3><p>상승·하락을 똑같이 반영한 균형정확도. 항상 한쪽만 답하면 <strong>50%</strong></p></article>
+    </div>
+    <p class="source">Figure 2·§3.1–3.4 · 전일 변화 기준선 43.4%, 과거 20세션 기준선 50.2%(Supplement Table S4)</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">첫 발견</span>
+    <h2>숫자까지 지워도 글의 시대가 남았다</h2>
+    <div class="grid">
+      <article class="card gold"><h3>기본 마스크</h3><div class="metric">86.0%</div><p>Claude Opus 5.5가 정확한 연도를 맞힌 비율</p></article>
+      <article class="card mint"><h3>강한 마스크</h3><div class="metric">53.0%</div><p>숫자·달력 표현까지 지운 뒤에도 맞힌 비율</p></article>
+    </div>
+    <p class="lead">항상 가장 흔한 연도를 고르는 기준은 <strong>13.7%</strong>. 정책 체제와 금리 상태가 숨은 날짜표였습니다.</p>
+    <p class="source">§4.1·Supplement Table S2·S8 · byline/footer까지 제거해도 52.3%</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">핵심 결과 · Figure 1 / Table 6</span>
+    <h2>높은 점수는 “연도를 맞힌 기사”에 몰렸다</h2>
+    <div class="bars">
+      <div class="bar"><b>연도 정답 258건</b><div class="track"><div class="fill" style="width:81.2%"></div></div><span class="value">81.2%</span></div>
+      <div class="bar"><b>연도 오답 40건</b><div class="track"><div class="fill rosefill" style="width:50.4%"></div></div><span class="value">50.4%</span></div>
+    </div>
+    <div class="labels"><span class="label good">격차 +30.8%p</span><span class="label">95% 구간 [+16.7, +45.4]</span></div>
+    <p class="lead">GPT-5.5도 72.6% 대 53.0%, 격차 <strong>+19.6%p</strong>였습니다.</p>
+    <p class="source">Claude Opus 5.5 기본 마스크 · Table 6. 전체 날짜 없는 점수는 Claude 77.2%, GPT-5.5 69.1%(Table 5)</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag warn">날짜 개입 · Figure 4 / Table 9</span>
+    <h2>약 1년 전 날짜를 붙이자, 답이 그 날짜 뒤 결과로 움직였다</h2>
+    <div class="grid three">
+      <article class="card mint"><h3>날짜 없음</h3><div class="metric">77.2%</div><p>원래 결과 정확도</p></article>
+      <article class="card rose"><h3>250세션 전 날짜</h3><div class="metric">51.1%</div><p>원래 결과 정확도</p></article>
+      <article class="card gold"><h3>옛 결과 쪽 이동</h3><div class="metric">+28.4%p</div><p>95% 구간 [+21.2,+35.9]</p></article>
+    </div>
+    <p class="note">그냥 헷갈렸다면 무작위로 흔들려야 합니다. 하지만 답은 <strong>주어진 옛 날짜 뒤 실제 방향</strong>으로 움직였습니다.</p>
+    <p class="source">Claude Opus 5.5 · Table 9·Supplement Table S11</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag info">다른 시장에서도</span>
+    <h2>미국 국채 기사 221건에서도 같은 경고등</h2>
+    <div class="grid">
+      <article class="card mint"><h3>Claude 강한 마스크</h3><div class="metric">+31.1%p</div><p>연도 정답/오답 기사 정확도 격차</p></article>
+      <article class="card blue"><h3>GPT-5.5 강한 마스크</h3><div class="metric">+50.4%p</div><p>연도 정답/오답 기사 정확도 격차</p></article>
+    </div>
+    <p class="lead">날짜만 주었을 때의 20일 방향 정확도도 각각 <strong>97.7%, 99.1%</strong>였습니다.</p>
+    <p class="source">Table 11 · 영어 Reuters 미국 국채 코멘터리 221건, 2015–2022</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">자동매매 백테스트에 적용</span>
+    <h2>정확도 하나 대신 “시점 누수 감사표”를 붙인다</h2>
+    <div class="grid three">
+      <article class="card"><h3>1. 남은 시간 단서</h3><p>숫자·정책어·문체·footer를 기록</p></article>
+      <article class="card"><h3>2. 발행 시기 질문</h3><p>같은 모델에 별도 요청</p></article>
+      <article class="card"><h3>3. 점수 분리</h3><p>연도 정답/오답 기사별 보고</p></article>
+      <article class="card"><h3>4. 날짜만 질문</h3><p>기사 없이 결과 기억 검사</p></article>
+      <article class="card"><h3>5. 날짜 이동</h3><p>답이 옛 결과를 따르는지 검사</p></article>
+      <article class="card"><h3>6. 경제 단위</h3><p>비용 포함 수익으로 재검증</p></article>
+    </div>
+    <p class="source">논문 §7의 감사 절차를 중학생용으로 압축 · 시점 일관 데이터와 지식경계 뒤 표본이 우선</p>
+  </section>
+
+  <section class="slide" data-inquiry="question">
+    <span class="tag warn">읽고 남는 의문</span>
+    <h2>높은 점수는 미래 기억 때문일까, 원래 쉬운 기사였기 때문일까?</h2>
+    <div class="obs">
+      <div><strong>관찰 A:</strong> 잘못된 날짜를 붙이자 답이 그 날짜 뒤 실제 결과 쪽으로 +28.4%p 움직였습니다.</div>
+      <div><strong>관찰 B:</strong> 다른 모델의 답도 일부 날짜 분할에서 좋아져, “쉬운 기사” 설명을 완전히 지우지 못했습니다.</div>
+    </div>
+    <p class="note">날짜가 답을 움직인다는 증거와, 모델이 스스로 추론한 날짜가 원인이라는 증거는 같지 않습니다.</p>
+    <p class="source">§4.3–4.4·§8.3</p>
+  </section>
+
+  <section class="slide" data-inquiry="attempt">
+    <span class="tag info">답을 찾는 시도</span>
+    <h2>현재 답: <strong>미래 기억의 흔적은 강하지만 인과는 미해결</strong></h2>
+    <div class="split">
+      <div class="obs">
+        <div><strong>설명 1:</strong> 시기를 복원해 이미 아는 20일 결과를 사용했습니다.</div>
+        <div><strong>설명 2:</strong> 정책 체제가 선명한 기사가 당시에도 예측하기 쉬웠습니다.</div>
+        <div><strong>근거:</strong> 1일 목표에서는 연도 격차가 검출되지 않아 설명 1에 힘을 보탭니다.</div>
+      </div>
+      <article class="card rose"><h3>확신도</h3><p><strong>주관적 판단: 중간.</strong> shifted-date 증거는 강하지만 self-dating의 인과효과는 식별되지 않았습니다.</p><h3>다음 검증</h3><p>지식경계 뒤 기사에서 시기 단서를 항목별로 가리고, 추론 시기를 무작위 교란합니다. 그래도 점수가 유지되면 설명 1이 약해집니다.</p></article>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag warn">한계와 안전선</span>
+    <h2>이 논문은 “실시간 수익 전략”을 증명하지 않았다</h2>
+    <div class="grid">
+      <article class="card mint"><h3>논문 결과</h3><ul><li>마스킹 기사도 시기 추정 가능</li><li>정확도가 연도 정답 기사에 집중</li><li>거짓 날짜를 따라 답이 이동</li></ul></article>
+      <article class="card rose"><h3>우리의 해석·미검증</h3><ul><li>인과·실시간 예측력 미식별</li><li>일본 뉴스 한 종류·20일 목표 중심</li><li>비용·carry·roll·slippage·체결 없음</li></ul></article>
+    </div>
+    <p class="lead"><strong>투자 조언 아님.</strong> 과거 방향 점수는 거래 수익 보장이 아닙니다.</p>
+    <p class="source"><a href="https://arxiv.org/abs/2612.28838">원문 보기</a> · <a href="comic.html">같은 논문의 6컷 만화 보기</a></p>
+  </section>
+</main>
+<nav class="nav" aria-label="슬라이드 이동"><button type="button" id="prev" aria-label="이전 슬라이드">←</button><span id="count">01 / 11</span><button type="button" id="next" aria-label="다음 슬라이드">→</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+function show(index){current=(index+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));document.querySelector('#count').textContent=`${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;}
+document.querySelector('#prev').addEventListener('click',()=>show(current-1));document.querySelector('#next').addEventListener('click',()=>show(current+1));
+addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();show(current+1)}if(event.key==='ArrowLeft'){event.preventDefault();show(current-1)}if(event.key==='Home')show(0);if(event.key==='End')show(slides.length-1)});show(0);
+</script>
+</body>
+</html>
