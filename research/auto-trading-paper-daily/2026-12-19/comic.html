@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="paper-id" content="arxiv:2612.28838">
+<meta name="comic-date" content="2026-12-19">
+<meta name="panel-data" content="panels.json">
+<meta name="character-spec" content="../characters/market-lab-v1.json">
+<title>날짜 없는 백테스트의 숨은 시간표 — 6컷 논문 만화</title>
+<style>
+:root{--ink:#17243b;--muted:#56657b;--paper:#fffdf7;--mint:#58d7bb;--gold:#f4bf55;--rose:#ef7882;--line:#d9e1eb}
+*{box-sizing:border-box}html,body{margin:0;background:#111a29;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:hidden}body{padding:clamp(12px,3vw,36px)}main{width:min(1180px,100%);margin:auto;background:var(--paper);border-radius:28px;padding:clamp(18px,4vw,48px);box-shadow:0 24px 70px #0005}header{display:grid;gap:10px;margin-bottom:26px}.eyebrow{font-size:13px;letter-spacing:.12em;font-weight:900;color:#14735f}h1{margin:0;font-size:clamp(32px,5.4vw,66px);line-height:1.05;letter-spacing:-.045em}header p{margin:0;font-size:clamp(16px,2vw,22px);line-height:1.5;color:var(--muted)}
+.comic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}.panel{margin:0;border:2px solid var(--line);border-radius:21px;overflow:hidden;background:#fff;box-shadow:0 10px 25px #15223912}.art{position:relative;aspect-ratio:4/3;background:#eaf2ef;overflow:hidden}.art>img{display:block;width:100%;height:100%;object-fit:cover}.num{position:absolute;left:10px;bottom:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#14233bdd;color:#fff;font-size:18px;font-weight:950;border:2px solid #fff}
+.speech{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--w);min-height:var(--h);padding:10px 12px;border:2px solid var(--ink);border-radius:17px;background:#fffffff2;color:#14233b;font-size:clamp(16px,1.65vw,20px);font-weight:850;line-height:1.28;filter:drop-shadow(0 5px 8px #17243b26)}.speech[data-speaker="pu"]{border-color:#168f78}.speech[data-speaker="owl"]{border-color:#6d4c2f}.tail{position:absolute;top:calc(100% - 3px);width:62px;height:58px;overflow:visible;pointer-events:none}.tail path{fill:#fffffff2;stroke:currentColor;stroke-width:3}.tail[data-side="right"]{right:12px}.tail[data-side="left"]{left:12px}.speech[data-speaker="pu"] .tail{color:#168f78}.speech[data-speaker="owl"] .tail{color:#6d4c2f}
+figcaption{display:grid;gap:6px;padding:14px 16px 17px;font-size:clamp(14px,1.45vw,17px);line-height:1.45}.role{font-size:12px;font-weight:900;letter-spacing:.08em;color:#14735f}.source{font-size:12px;color:var(--muted)}.metrics{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}.metric{border-radius:999px;padding:8px 12px;background:#e9faf5;color:#126954;font-weight:850}.verdict{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{border:2px solid var(--line);border-radius:18px;padding:16px;background:#fff;font-size:clamp(15px,1.6vw,19px);line-height:1.5}.box strong{color:#a33e45}.links{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;font-size:15px}.links a{color:#185fc4;font-weight:850}.notice{font-weight:900;color:#a13d45}
+@media(max-width:820px){body{padding:0}main{border-radius:0;padding:18px 12px 28px}.comic,.verdict{grid-template-columns:1fr}.panel{border-radius:17px}.speech{padding:8px 10px;line-height:1.24}.tail{height:46px;width:50px}figcaption{padding:12px 13px 15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="eyebrow">UNDATED BUT DATABLE · 2026-12-17</span>
+  <h1>날짜 없는 백테스트의<br>숨은 시간표</h1>
+  <p>마스킹한 과거 뉴스에서 생기는 시점 누수를 중학생도 읽을 수 있게 재구성한 6컷 논문 만화입니다.</p>
+</header>
+
+<section class="comic" aria-label="6컷 논문 만화">
+  <figure class="panel" data-panel-id="01" data-speaker="pu">
+    <div class="art"><img src="panels/panel-01.webp" alt="날짜 없는 금융 뉴스와 높은 예측 점수를 걱정스럽게 살피는 푸와 올빼미"><span class="num">1</span><div class="speech" data-speaker="pu" style="--x:58%;--y:4%;--w:38%;--h:24%">날짜를 지웠는데도 77.2%. 새는 길은 없을까?<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">문제</span><span>Claude Opus 5.5는 날짜를 가린 일본 국채 기사 300건에서 20거래일 방향을 77.2% 균형정확도로 맞혔습니다.</span><span class="source">출처: Table 5·§1</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="02" data-speaker="owl">
+    <div class="art"><img src="panels/panel-02.webp" alt="같은 뉴스 카드를 방향 예측과 날짜 추정 검사로 나누는 올빼미"><span class="num">2</span><div class="speech" data-speaker="owl" style="--x:4%;--y:4%;--w:44%;--h:24%">같은 글로 방향과 발행 연도를 따로 묻자.<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">아이디어</span><span>예측 요청과 연월 추정 요청을 분리하고, 같은 모델이 연도를 맞힌 기사와 틀린 기사의 정확도를 비교합니다.</span><span class="source">출처: Figure 2·§3</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="03" data-speaker="pu">
+    <div class="art"><img src="panels/panel-03.webp" alt="날짜를 가린 일본 국채 기사와 20일 구슬을 준비하는 푸와 올빼미"><span class="num">3</span><div class="speech" data-speaker="pu" style="--x:54%;--y:4%;--w:42%;--h:24%">기사 300건, 20일 방향, 균형정확도가 운동장이야.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">가정</span><span>2015–2022년 기사에서 20거래일 뒤 10년물 JGB 수익률의 방향을 잽니다. 항상 한 방향만 답하면 균형정확도 50%입니다.</span><span class="source">출처: §3.1·§3.4</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="04" data-speaker="owl">
+    <div class="art"><img src="panels/panel-04.webp" alt="과거 달력 자석이 방향 화살표를 옛 결과 쪽으로 끌어당기는 장면"><span class="num">4</span><div class="speech" data-speaker="owl" style="--x:4%;--y:4%;--w:44%;--h:24%">옛 날짜를 붙이니 답도 옛 결과를 따라가!<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">반례</span><span>250거래세션 전 날짜를 붙이자 그 날짜 뒤 결과와의 일치가 +28.4%p 올랐습니다. 단순 혼란보다 날짜 추종에 가깝습니다.</span><span class="source">출처: Table 9·Figure 4</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="05" data-speaker="pu">
+    <div class="art"><img src="panels/panel-05.webp" alt="높이가 다른 정확도 막대와 쉬운 기사 가능성을 함께 살피는 푸와 올빼미"><span class="num">5</span><div class="speech" data-speaker="pu" style="--x:55%;--y:4%;--w:41%;--h:24%">81.2% 대 50.4%. 그래도 쉬운 글일 수 있어.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">증거와 한계</span><span>연도를 맞힌 기사와 틀린 기사의 격차는 +30.8%p였습니다. 그러나 시기를 알아보기 쉬운 기사가 원래 예측도 쉬웠다는 설명은 남습니다.</span><span class="source">출처: Figure 1·Table 6·§4.4</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="06" data-speaker="owl">
+    <div class="art"><img src="panels/panel-06.webp" alt="새 기사와 무작위 달력 카드로 다음 실험을 설계하는 푸와 올빼미"><span class="num">6</span><div class="speech" data-speaker="owl" style="--x:4%;--y:4%;--w:48%;--h:25%">현재 판단: 미래 기억 흔적은 강하지만 인과는 미해결.<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">현재 판단</span><span>주관적 판단은 중간입니다. 지식경계 뒤 기사에서 시기 단서를 항목별로 가리고, 추론 시기를 무작위 교란하는 검증이 필요합니다.</span><span class="source">출처: 우리의 해석·다음 검증</span></figcaption>
+  </figure>
+</section>
+
+<div class="metrics" aria-label="핵심 수치"><span class="metric">날짜 없음 77.2%</span><span class="metric">81.2% 대 50.4%</span><span class="metric">옛 결과 쪽 +28.4%p</span></div>
+<section class="verdict">
+  <div class="box"><strong>오늘의 의문</strong><br>높은 점수는 미래 기억 때문일까, 아니면 원래 쉬운 기사였기 때문일까?</div>
+  <div class="box"><strong>현재 판단</strong><br>미래 기억의 흔적은 강하지만 인과는 미해결입니다. 숫자형 확신도가 아닌 주관적 판단은 중간입니다.</div>
+</section>
+<footer class="links"><a href="index.html">발표로 돌아가기</a><a href="https://arxiv.org/abs/2612.28838">원문 보기</a><span class="notice">투자 조언 아님</span></footer>
+</main>
+</body>
+</html>
