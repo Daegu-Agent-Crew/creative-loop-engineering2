@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="paper-id" content="arxiv:2612.27852">
+<meta name="comic-date" content="2026-12-20">
+<meta name="panel-data" content="panels.json">
+<meta name="character-spec" content="../characters/market-lab-v1.json">
+<title>작은 오차가 숨긴 일별 기억 — 6컷 논문 만화</title>
+<style>
+:root{--ink:#17243b;--muted:#56657b;--paper:#fffdf7;--mint:#55d4b8;--gold:#f3bc51;--rose:#ed7882;--line:#d9e2ec}
+*{box-sizing:border-box}html,body{margin:0;background:#111a29;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:hidden}body{padding:clamp(12px,3vw,36px)}main{width:min(1180px,100%);margin:auto;background:var(--paper);border-radius:28px;padding:clamp(18px,4vw,48px);box-shadow:0 24px 70px #0005}header{display:grid;gap:10px;margin-bottom:26px}.eyebrow{font-size:13px;letter-spacing:.12em;font-weight:900;color:#14735f}h1{margin:0;font-size:clamp(32px,5.3vw,65px);line-height:1.05;letter-spacing:-.045em}header p{margin:0;font-size:clamp(16px,1.95vw,21px);line-height:1.5;color:var(--muted)}
+.comic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,27px)}.panel{margin:0;border:2px solid var(--line);border-radius:21px;overflow:hidden;background:#fff;box-shadow:0 10px 25px #15223912}.art{position:relative;aspect-ratio:4/3;background:#eaf2ef;overflow:hidden}.art>img{display:block;width:100%;height:100%;object-fit:cover}.num{position:absolute;left:10px;bottom:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#14233bdd;color:#fff;font-size:18px;font-weight:950;border:2px solid #fff}
+.speech{position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--w);min-height:var(--h);padding:10px 12px;border:2px solid var(--ink);border-radius:17px;background:#fffffff2;color:#14233b;font-size:clamp(16px,1.62vw,20px);font-weight:850;line-height:1.28;filter:drop-shadow(0 5px 8px #17243b26)}.speech[data-speaker="pu"]{border-color:#168f78}.speech[data-speaker="owl"]{border-color:#6d4c2f}.tail{position:absolute;top:calc(100% - 3px);width:62px;height:58px;overflow:visible;pointer-events:none}.tail path{fill:#fffffff2;stroke:currentColor;stroke-width:3}.tail[data-side="right"]{right:12px}.tail[data-side="left"]{left:12px}.speech[data-speaker="pu"] .tail{color:#168f78}.speech[data-speaker="owl"] .tail{color:#6d4c2f}
+figcaption{display:grid;gap:6px;padding:14px 16px 17px;font-size:clamp(14px,1.42vw,17px);line-height:1.45}.role{font-size:12px;font-weight:900;letter-spacing:.08em;color:#14735f}.source{font-size:12px;color:var(--muted)}.metrics{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}.metric{border-radius:999px;padding:8px 12px;background:#e9faf5;color:#126954;font-weight:850}.verdict{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{border:2px solid var(--line);border-radius:18px;padding:16px;background:#fff;font-size:clamp(15px,1.55vw,19px);line-height:1.5}.box strong{color:#a33e45}.links{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;font-size:15px}.links a{color:#185fc4;font-weight:850}.notice{font-weight:900;color:#a13d45}
+@media(max-width:820px){body{padding:0}main{border-radius:0;padding:18px 12px 28px}.comic,.verdict{grid-template-columns:1fr}.panel{border-radius:17px}.speech{padding:8px 10px;line-height:1.24}.tail{height:46px;width:50px}figcaption{padding:12px 13px 15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="eyebrow">BEYOND NUMERICAL ACCURACY · 2026-12-17</span>
+  <h1>작은 오차가 숨긴<br>AI의 일별 기억</h1>
+  <p>금융 백테스트에서 숫자 정확도만으로는 보이지 않는 시간 해상도를 6컷으로 읽습니다.</p>
+</header>
+
+<section class="comic" aria-label="6컷 논문 만화">
+  <figure class="panel" data-panel-id="01" data-speaker="pu">
+    <div class="art"><img src="panels/panel-01.webp" alt="같은 오차 계기와 숨은 잔물결을 걱정스럽게 보는 푸와 올빼미"><span class="num">1</span><div class="speech" data-speaker="pu" style="--x:56%;--y:4%;--w:40%;--h:24%">오차가 같아도 숨은 일별 기억은 없을까?<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">문제</span><span>Opus 4.5의 오차는 미국·일본 모두 1.0bp였지만 above-weekly 기울기는 미국 0.65, 일본 -0.03이었습니다.</span><span class="source">출처: Figure 1·Table 7</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="02" data-speaker="owl">
+    <div class="art"><img src="panels/panel-02.webp" alt="연월주 크기의 거친 물결을 체로 거르는 올빼미와 푸"><span class="num">2</span><div class="speech" data-speaker="owl" style="--x:4%;--y:4%;--w:43%;--h:24%">연·월·주 큰 물결을 빼고 잔물결만 비교하자.<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">아이디어</span><span>RCRT는 실제 값과 AI 답에서 같은 연·월·주 재구성을 제거하고, 남은 움직임의 회귀기울기를 잽니다.</span><span class="source">출처: Figure 3·식 (1)</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="03" data-speaker="pu">
+    <div class="art"><img src="panels/panel-03.webp" alt="하나의 경계 상자 안에서 날짜 타일을 검사하는 푸와 올빼미"><span class="num">3</span><div class="speech" data-speaker="pu" style="--x:56%;--y:4%;--w:40%;--h:24%">한 블록 안에서만 재구성해야 공정해.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">가정</span><span>각 블록은 21관측치입니다. 정확 복제의 잔차 기울기는 1, 지정한 거친 재구성만 따르는 답은 기대값 0입니다.</span><span class="source">출처: §3.2–3.4</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="04" data-speaker="owl">
+    <div class="art"><img src="panels/panel-04.webp" alt="부드러운 선이 잔물결을 놓치고 경계 밖 선이 경보를 울리는 장면"><span class="num">4</span><div class="speech" data-speaker="owl" style="--x:4%;--y:4%;--w:38%;--h:24%">작은 오차도, 양성 판정도 함정이 있어!<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">반례</span><span>일본 주간 보간은 0.48bp로 Opus의 1.0bp보다 정확해도 기울기는 -0.01입니다. 공간 밖 거친 규칙의 거짓 W 검출은 최대 12.2%였습니다.</span><span class="source">출처: Table 4·Table S5</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="05" data-speaker="pu">
+    <div class="art"><img src="panels/panel-05.webp" alt="세 검은 상자의 반복 신호와 잠긴 훈련자료 금고를 살피는 푸와 올빼미"><span class="num">5</span><div class="speech" data-speaker="pu" style="--x:56%;--y:4%;--w:40%;--h:24%">미국 정렬은 반복됐지만 원인은 아직 봉인됐어.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">증거와 한계</span><span>세 폐쇄형 모델의 미국 기울기는 0.65·0.53·0.92였고 새 날짜에서도 유지됐습니다. 그러나 훈련셋 노출과 거래 수익은 측정하지 않았습니다.</span><span class="source">출처: Table 7·9·§7.5</span></figcaption>
+  </figure>
+  <figure class="panel" data-panel-id="06" data-speaker="owl">
+    <div class="art"><img src="panels/panel-06.webp" alt="백테스트 앞 시간 해상도 검사문을 작동하는 올빼미와 푸"><span class="num">6</span><div class="speech" data-speaker="owl" style="--x:4%;--y:4%;--w:46%;--h:24%">현재 판단: 시간 해상도 감사를 먼저 하자.<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">현재 판단</span><span>세밀한 기억과 일치하지만 원인은 미해결입니다. 시장·모델별 감사를 거친 뒤 공개 훈련셋에서 날짜별 노출을 비교해야 합니다.</span><span class="source">출처: 우리의 해석·다음 검증</span></figcaption>
+  </figure>
+</section>
+
+<div class="metrics" aria-label="핵심 수치"><span class="metric">미국 0.65 [0.46, 0.80]</span><span class="metric">0.48bp 대 1.0bp</span><span class="metric">거짓 W 최대 12.2%</span></div>
+<section class="verdict">
+  <div class="box"><strong>오늘의 의문</strong><br>미국의 높은 기울기는 정말 날짜별 값을 더 많이 기억해서일까요?</div>
+  <div class="box"><strong>현재 판단</strong><br>세밀한 기억과 일치하지만 원인은 미해결입니다. 숫자형 확신도 대신 주관적 판단은 중간으로 둡니다.</div>
+</section>
+<footer class="links"><a href="index.html">발표로 돌아가기</a><a href="https://arxiv.org/abs/2612.27852">원문 보기</a><span class="notice">투자 조언 아님</span></footer>
+</main>
+</body>
+</html>

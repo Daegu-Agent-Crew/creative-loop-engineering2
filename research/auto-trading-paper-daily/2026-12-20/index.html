@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="paper-id" content="arxiv:2612.27852">
+<meta name="paper-date" content="2026-12-17">
+<meta name="deck-date" content="2026-12-20">
+<meta name="paper-authors" content="Yuki Oda, Kiyoshi Izumi">
+<title>작은 오차가 숨긴 기억 — LLM 금융 백테스트의 시간 해상도</title>
+<style>
+:root{--ink:#17243b;--muted:#56657b;--paper:#fffdf7;--mint:#49cfb2;--gold:#efba4e;--rose:#ed7480;--blue:#648fe5;--line:#d9e2ec}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#101827;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:hidden}body{display:grid;place-items:center}.deck{width:100%;min-height:100svh}.slide{display:none;min-height:100svh;background:var(--paper);padding:clamp(22px,4vw,58px) clamp(18px,6vw,86px) 72px;position:relative;overflow-x:hidden;overflow-y:auto}.slide.active{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,1.8vw,21px)}
+.eyebrow{font-size:clamp(12px,1.3vw,16px);font-weight:900;letter-spacing:.12em;color:#14725f}.tag{display:inline-flex;align-items:center;width:max-content;max-width:100%;padding:7px 11px;border-radius:999px;background:#e8faf5;color:#126551;font-size:clamp(12px,1.25vw,15px);font-weight:900}.tag.warn{background:#fff0ed;color:#a23e46}.tag.info{background:#edf3ff;color:#315fb7}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,6.6vw,78px);line-height:1.03;letter-spacing:-.055em;max-width:1120px}h2{font-size:clamp(28px,4.35vw,54px);line-height:1.08;letter-spacing:-.04em;max-width:1120px}.lead{font-size:clamp(17px,2.25vw,27px);line-height:1.45;max-width:1060px}.small{font-size:clamp(13px,1.4vw,17px);line-height:1.5;color:var(--muted)}strong{color:#0c705b}a{color:#185fc4;font-weight:850}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.8vw,20px);width:min(1120px,100%)}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:2px solid var(--line);border-radius:21px;padding:clamp(14px,2vw,24px);background:#fff;box-shadow:0 10px 28px #18243a0b}.card h3{margin:0 0 6px;font-size:clamp(18px,1.9vw,25px)}.card p,.card li{font-size:clamp(15px,1.58vw,19px);line-height:1.4}.card ul{margin:6px 0 0;padding-left:1.1em}.mint{border-color:#9de5d6;background:#f0fdf9}.gold{border-color:#f1d18b;background:#fffaf0}.rose{border-color:#f1a7af;background:#fff5f5}.blue{border-color:#aac2f3;background:#f4f7ff}
+.flow{display:flex;align-items:stretch;gap:8px;width:min(1120px,100%)}.node{flex:1;border:2px solid var(--line);border-radius:19px;background:#fff;padding:16px;text-align:center;font-size:clamp(15px,1.7vw,21px);font-weight:850}.arrow{align-self:center;font-size:clamp(22px,3vw,35px);color:var(--muted)}
+.bars{display:grid;gap:12px;width:min(1040px,100%)}.bar{display:grid;grid-template-columns:minmax(125px,1.1fr) 3fr auto;gap:10px;align-items:center}.track{height:25px;border-radius:99px;background:#e7edf3;overflow:hidden;position:relative}.track:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #64748b}.fill{height:100%;border-radius:99px;background:var(--mint)}.fill.rosefill{background:var(--rose)}.fill.goldfill{background:var(--gold)}.value{font-size:clamp(15px,1.7vw,20px);font-weight:950;white-space:nowrap}
+.metric{font-size:clamp(31px,4.8vw,64px);font-weight:950;letter-spacing:-.05em;color:#0c705b}.obs{counter-reset:obs;display:grid;gap:9px}.obs div{position:relative;padding:12px 14px 12px 47px;border-radius:15px;background:#fff;border:2px solid var(--line);font-size:clamp(15px,1.7vw,20px);line-height:1.38}.obs div:before{counter-increment:obs;content:counter(obs);position:absolute;left:12px;top:10px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#17243b;color:#fff;font-weight:900}.split{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(12px,2.5vw,28px);width:min(1120px,100%)}
+.source{font-size:clamp(12px,1.2vw,15px);color:var(--muted);border-top:1px solid var(--line);padding-top:8px}.note{border-left:7px solid var(--rose);padding:10px 14px;background:#fff2f1;border-radius:8px 15px 15px 8px;font-size:clamp(15px,1.75vw,20px);line-height:1.42;max-width:1060px}.labels{display:flex;flex-wrap:wrap;gap:8px}.label{padding:8px 11px;border-radius:12px;font-weight:900;background:#eef3f7}.label.good{background:#e5faf4;color:#126551}.label.bad{background:#fff0ed;color:#a23e46}
+.nav{position:fixed;z-index:5;left:0;right:0;bottom:0;height:56px;background:#101827ee;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 18px}.nav button{border:1px solid #ffffff44;background:#ffffff10;color:#fff;border-radius:12px;padding:7px 15px;font-size:18px;cursor:pointer}.nav button:focus{outline:3px solid var(--gold)}#count{font-variant-numeric:tabular-nums;font-weight:900;min-width:64px;text-align:center}
+@media(max-width:700px){.slide{justify-content:flex-start!important;padding-top:24px;gap:10px}.grid,.grid.three,.split{grid-template-columns:1fr}.flow{flex-direction:column}.arrow{transform:rotate(90deg);line-height:.7}.bar{grid-template-columns:105px 1fr auto;gap:6px}.card{border-radius:16px;padding:12px}.card h3{margin-bottom:3px}.card p,.card li{font-size:14px;line-height:1.34}.lead{font-size:17px}.small{font-size:12px}.source{font-size:11px}.metric{font-size:33px}.obs div{font-size:14px;padding:10px 10px 10px 42px}.obs div:before{left:9px;top:8px}.hide-mobile{display:none}}
+</style>
+</head>
+<body>
+<main class="deck" aria-label="논문 발표 슬라이드">
+  <section class="slide active">
+    <span class="eyebrow">2026-12-20 · 오늘의 자동매매 논문</span>
+    <h1>작은 오차가 숨긴<br>AI의 ‘일별 기억’</h1>
+    <p class="lead">52쪽 논문을 <strong>시험 평균점수만 보지 말고, 어느 문제까지 외웠는지 검사하는 법</strong>으로 읽어 봅니다.</p>
+    <p class="small">Beyond Numerical Accuracy: Assessing the Temporal Resolution of LLM Recall in Government Bond Yields<br>Yuki Oda · Kiyoshi Izumi · 2026-12-17</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">연구 질문</span>
+    <h2>오차가 1.0bp면, 정말 ‘그날 값’을 기억한 걸까?</h2>
+    <div class="grid">
+      <article class="card gold"><h3>달력의 큰 흐름만 알아도</h3><p>천천히 움직이는 국채 수익률은 주간 점을 선으로 이어도 실제 일별 값과 꽤 가깝습니다.</p></article>
+      <article class="card mint"><h3>일별 기억까지 있으면</h3><p>주간 선에서 벗어난 작은 오르내림도 AI 답과 실제 값이 함께 움직여야 합니다.</p></article>
+    </div>
+    <p class="note">일본 주간 보간 오차는 <strong>0.48bp</strong>로 Opus의 <strong>1.0bp</strong>보다 작았습니다. 작은 오차만으로 일별 기억을 판정할 수 없습니다.</p>
+    <p class="source">Table 4·Table S17 · 1bp=0.01%p</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag info">방법 · RCRT</span>
+    <h2>연→월→주 ‘큰 물결’을 지우고, 남은 잔물결을 비교한다</h2>
+    <div class="flow">
+      <div class="node">연·월·주<br>거친 재구성</div><div class="arrow">→</div>
+      <div class="node">실제 값과 AI 답에서<br>같이 빼기</div><div class="arrow">→</div>
+      <div class="node">남은 잔물결의<br>회귀기울기</div>
+    </div>
+    <div class="grid three">
+      <article class="card"><h3>0에 가까움</h3><p>지정한 거친 선보다 더 세밀한 정렬이 없음</p></article>
+      <article class="card mint"><h3>1에 가까움</h3><p>남은 일별 움직임을 거의 그대로 복제</p></article>
+      <article class="card rose"><h3>주의</h3><p>1이어도 값 전체가 정확하다는 뜻은 아님</p></article>
+    </div>
+    <p class="source">Figure 3·식 (1)·§3.2–3.4 · 21관측치 블록, 2,000회 whole-block bootstrap</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">실험 운동장</span>
+    <h2>4개 나라 × 8개 모델 × 같은 날짜표</h2>
+    <div class="grid">
+      <article class="card blue"><h3>시장 자료</h3><div class="metric">3,906일</div><p>일본·미국·독일·프랑스 10년물, 2010-01-04~2026-11-06</p></article>
+      <article class="card gold"><h3>주 표본</h3><div class="metric">60블록</div><p>나라별 21일×60=<strong>1,260개 날짜</strong>, 2011–2022</p></article>
+    </div>
+    <div class="labels"><span class="label">모델당 질의 6,300개</span><span class="label">폐쇄형 3개</span><span class="label">오픈웨이트 5개</span><span class="label">250일 이동 대조군</span></div>
+    <p class="source">Table 3·§4 · 최근 15블록 중 지식경계 뒤 블록은 모델별 대조군</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag warn">핵심 반전 · Figure 1 / Table 7</span>
+    <h2>같은 1.0bp 오차, 전혀 다른 일별 정렬</h2>
+    <div class="bars">
+      <div class="bar"><b>Opus · 미국</b><div class="track"><div class="fill" style="width:65%"></div></div><span class="value">0.65</span></div>
+      <div class="bar"><b>Opus · 일본</b><div class="track"><div class="fill rosefill" style="width:3%"></div></div><span class="value">-0.03</span></div>
+    </div>
+    <div class="grid">
+      <article class="card mint"><h3>미국 above-weekly</h3><p><strong>0.65 [0.46, 0.80]</strong> — 주간 재구성 뒤에도 함께 움직임</p></article>
+      <article class="card rose"><h3>일본 above-weekly</h3><p><strong>-0.03 [-0.11, 0.05]</strong> — 검출되지 않음</p></article>
+    </div>
+    <p class="source">Opus 4.5, MedAE는 두 나라 모두 1.0bp · Figure 1·Table 7</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">세 폐쇄형 모델에서 반복</span>
+    <h2>미국의 잔물결 기울기가 매번 가장 컸다</h2>
+    <div class="grid three">
+      <article class="card mint"><h3>Opus 4.5</h3><div class="metric">0.65</div><p>95% 구간 [0.46,0.80]</p></article>
+      <article class="card blue"><h3>GPT-5.4-mini</h3><div class="metric">0.53</div><p>95% 구간 [0.27,0.70]</p></article>
+      <article class="card gold"><h3>GPT-5.5</h3><div class="metric">0.92</div><p>95% 구간 [0.83,0.98]</p></article>
+    </div>
+    <p class="lead">미국−일본 차이는 각각 <strong>+0.68, +0.60, +0.90</strong>. 세 구간 모두 0을 넘었습니다.</p>
+    <p class="source">Table 7·8 · 독일·프랑스 잔차 변동(2.65·3.02bp)은 미국 3.09bp와 비슷해 변동성만의 설명은 어려움</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag info">복제와 대조군</span>
+    <h2>새 날짜에서도 남았지만, ‘암기 원인’까지 증명한 것은 아니다</h2>
+    <div class="grid">
+      <article class="card mint"><h3>별도 40블록 복제</h3><p>미국 기울기: Opus <strong>0.61 [0.41,0.78]</strong>, Mini <strong>0.44 [0.28,0.57]</strong></p></article>
+      <article class="card blue"><h3>대조군</h3><p>미국 W 셀은 250관측치 날짜 이동과 지식경계 뒤 표본에서 경고가 없었습니다.</p></article>
+      <article class="card rose"><h3>거친 규칙의 함정</h3><p>공간 밖 주간 규칙도 거짓 W 검출이 최대 <strong>12.2%</strong>였습니다.</p></article>
+      <article class="card gold"><h3>검출력의 함정</h3><p>일본은 일별 신호 100%+8bp 잡음에서도 W 검출이 <strong>64.0%</strong>뿐입니다.</p></article>
+    </div>
+    <p class="source">Table 5·9·S5·S11·S16</p>
+  </section>
+
+  <section class="slide">
+    <span class="tag">자동매매 백테스트에 적용</span>
+    <h2>수익곡선 전에 ‘시간 해상도 감사표’를 붙인다</h2>
+    <div class="grid three">
+      <article class="card"><h3>1. 전략 주기 맞추기</h3><p>일별 매매면 일별 기억을 검사</p></article>
+      <article class="card"><h3>2. 모델×시장 분리</h3><p>미국 결과를 일본에 복사 금지</p></article>
+      <article class="card"><h3>3. 정확도와 함께</h3><p>잔차 기울기·구간을 보고</p></article>
+      <article class="card"><h3>4. 음성 대조군</h3><p>날짜 이동·지식경계 뒤 표본</p></article>
+      <article class="card"><h3>5. 검출력 공개</h3><p>비검출을 무기억으로 단정 금지</p></article>
+      <article class="card"><h3>6. 최종 경제성</h3><p>비용·슬리피지·체결을 별도 검증</p></article>
+    </div>
+    <p class="source">논문 §7.2를 자동매매 점검표로 재구성</p>
+  </section>
+
+  <section class="slide" data-inquiry="question">
+    <span class="tag warn">읽고 남는 의문</span>
+    <h2>미국의 높은 기울기는 정말 더 많은 ‘날짜별 기억’ 때문일까?</h2>
+    <div class="obs">
+      <div><strong>관찰 A:</strong> 세 폐쇄형 모델·별도 날짜·여러 민감도 검사에서 미국 정렬이 반복됐습니다.</div>
+      <div><strong>관찰 B:</strong> RCRT가 정의하지 않은 거친 규칙도 양성처럼 보일 수 있고, 실제 폐쇄형 훈련셋은 볼 수 없습니다.</div>
+    </div>
+    <p class="note">‘지정한 주간 선으로 설명되지 않음’과 ‘훈련 데이터에서 날짜별 값을 외움’은 같은 문장이 아닙니다.</p>
+    <p class="source">§5.3·§6.2·§7.1·Table 8·11·S5</p>
+  </section>
+
+  <section class="slide" data-inquiry="attempt">
+    <span class="tag info">답을 찾는 시도</span>
+    <h2>현재 답: <strong>세밀한 기억과 일치하지만 원인은 미해결</strong></h2>
+    <div class="split">
+      <div class="obs">
+        <div><strong>설명 1:</strong> 영어권 문서에 날짜별 미국 국채 값이 더 자주 등장했습니다.</div>
+        <div><strong>설명 2:</strong> 제거하지 못한 거친 규칙·프롬프트·데이터 차이가 정렬을 만들었습니다.</div>
+        <div><strong>논문 단서:</strong> 공개 말뭉치의 Treasury 문구는 JGB보다 약 18배 많지만, 닫힌 모델 훈련셋은 아닙니다.</div>
+      </div>
+      <article class="card rose"><h3>확신도</h3><p><strong>주관적 판단: 중간.</strong> 관찰은 튼튼하지만 원인 식별은 제한됩니다.</p><h3>다음 검증</h3><p>공개 훈련셋 모델에서 나라별 ‘날짜+수익률’ 노출 횟수와 기울기를 비교합니다. 관계가 사라지면 기억 설명이 약해집니다.</p></article>
+    </div>
+  </section>
+
+  <section class="slide">
+    <span class="tag warn">한계와 안전선</span>
+    <h2>이 논문은 ‘수익 나는 전략’을 시험하지 않았다</h2>
+    <div class="grid">
+      <article class="card mint"><h3>논문 결과</h3><ul><li>숫자 오차와 시간 해상도는 다름</li><li>미국 above-weekly 정렬이 가장 큼</li><li>새 날짜와 대조군에서도 주요 결과 유지</li></ul></article>
+      <article class="card rose"><h3>미증명·한계</h3><ul><li>암기 원인·부분 기억 방식 미식별</li><li>bootstrap calibration 공동 coverage 75.4–79.6%</li><li>실시간 예측·비용·슬리피지·체결 없음</li></ul></article>
+    </div>
+    <p class="lead"><strong>투자 조언 아님.</strong> 과거 값을 기억한다는 신호는 수익 신호가 아니라 백테스트 누수 경고입니다.</p>
+    <p class="source"><a href="https://arxiv.org/abs/2612.27852">원문 보기</a> · <a href="comic.html">같은 논문의 6컷 만화 보기</a></p>
+  </section>
+</main>
+<nav class="nav" aria-label="슬라이드 이동"><button type="button" id="prev" aria-label="이전 슬라이드">←</button><span id="count">01 / 11</span><button type="button" id="next" aria-label="다음 슬라이드">→</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+function show(index){current=(index+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));document.querySelector('#count').textContent=`${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;}
+document.querySelector('#prev').addEventListener('click',()=>show(current-1));document.querySelector('#next').addEventListener('click',()=>show(current+1));
+addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key===' '){event.preventDefault();show(current+1)}if(event.key==='ArrowLeft'){event.preventDefault();show(current-1)}if(event.key==='Home')show(0);if(event.key==='End')show(slides.length-1)});show(0);
+</script>
+</body>
+</html>
