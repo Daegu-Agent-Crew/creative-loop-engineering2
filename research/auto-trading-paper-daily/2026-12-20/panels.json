@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "characterSpec": "../characters/market-lab-v1.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["0.65 [0.46, 0.80]", "0.48bp 대 1.0bp", "거짓 W 최대 12.2%"],
+  "panels": [
+    {
+      "id": "01",
+      "role": "problem",
+      "image": "panels/panel-01.webp",
+      "speaker": "pu",
+      "dialogue": "오차가 같아도 숨은 일별 기억은 없을까?",
+      "caption": "Opus 4.5의 오차는 미국·일본 모두 1.0bp였지만 above-weekly 기울기는 미국 0.65, 일본 -0.03이었습니다.",
+      "source": "Figure 1·Table 7",
+      "bubbleBox": {"x": 56, "y": 4, "width": 40, "height": 24},
+      "tailTarget": {"x": 17, "y": 63},
+      "protectedBoxes": [
+        {"id": "pu-face", "x": 1, "y": 53, "width": 23, "height": 28},
+        {"id": "owl-face", "x": 24, "y": 55, "width": 21, "height": 28}
+      ]
+    },
+    {
+      "id": "02",
+      "role": "idea",
+      "image": "panels/panel-02.webp",
+      "speaker": "owl",
+      "dialogue": "연·월·주 큰 물결을 빼고 잔물결만 비교하자.",
+      "caption": "RCRT는 실제 값과 AI 답에서 같은 연·월·주 재구성을 제거하고, 남은 움직임의 회귀기울기를 잽니다.",
+      "source": "Figure 3·식 (1)",
+      "bubbleBox": {"x": 4, "y": 4, "width": 43, "height": 24},
+      "tailTarget": {"x": 64, "y": 38},
+      "protectedBoxes": [
+        {"id": "owl-face", "x": 52, "y": 22, "width": 22, "height": 29},
+        {"id": "pu-face", "x": 78, "y": 27, "width": 21, "height": 28}
+      ]
+    },
+    {
+      "id": "03",
+      "role": "assumption",
+      "image": "panels/panel-03.webp",
+      "speaker": "pu",
+      "dialogue": "한 블록 안에서만 재구성해야 공정해.",
+      "caption": "각 블록은 21관측치입니다. 정확 복제의 잔차 기울기는 1, 지정한 거친 재구성만 따르는 답은 기대값 0입니다.",
+      "source": "§3.2–3.4",
+      "bubbleBox": {"x": 56, "y": 4, "width": 40, "height": 24},
+      "tailTarget": {"x": 17, "y": 48},
+      "protectedBoxes": [
+        {"id": "pu-face", "x": 1, "y": 35, "width": 24, "height": 28},
+        {"id": "owl-face", "x": 26, "y": 22, "width": 20, "height": 24}
+      ]
+    },
+    {
+      "id": "04",
+      "role": "counterexample",
+      "image": "panels/panel-04.webp",
+      "speaker": "owl",
+      "dialogue": "작은 오차도, 양성 판정도 함정이 있어!",
+      "caption": "일본 주간 보간은 0.48bp로 Opus의 1.0bp보다 정확해도 기울기는 -0.01입니다. 공간 밖 거친 규칙의 거짓 W 검출은 최대 12.2%였습니다.",
+      "source": "Table 4·Table S5",
+      "bubbleBox": {"x": 4, "y": 4, "width": 38, "height": 24},
+      "tailTarget": {"x": 87, "y": 39},
+      "protectedBoxes": [
+        {"id": "pu-face", "x": 43, "y": 24, "width": 24, "height": 27},
+        {"id": "owl-face", "x": 75, "y": 26, "width": 24, "height": 28}
+      ]
+    },
+    {
+      "id": "05",
+      "role": "evidence-limit",
+      "image": "panels/panel-05.webp",
+      "speaker": "pu",
+      "dialogue": "미국 정렬은 반복됐지만 원인은 아직 봉인됐어.",
+      "caption": "세 폐쇄형 모델의 미국 기울기는 0.65·0.53·0.92였고 새 날짜에서도 유지됐습니다. 그러나 훈련셋 노출과 거래 수익은 측정하지 않았습니다.",
+      "source": "Table 7·9·§7.5",
+      "bubbleBox": {"x": 56, "y": 4, "width": 40, "height": 24},
+      "tailTarget": {"x": 17, "y": 72},
+      "protectedBoxes": [
+        {"id": "pu-face", "x": 1, "y": 62, "width": 25, "height": 28},
+        {"id": "owl-face", "x": 30, "y": 68, "width": 20, "height": 25}
+      ]
+    },
+    {
+      "id": "06",
+      "role": "judgment",
+      "image": "panels/panel-06.webp",
+      "speaker": "owl",
+      "dialogue": "현재 판단: 시간 해상도 감사를 먼저 하자.",
+      "caption": "세밀한 기억과 일치하지만 원인은 미해결입니다. 시장·모델별 감사를 거친 뒤 공개 훈련셋에서 날짜별 노출을 비교해야 합니다.",
+      "source": "우리의 해석·다음 검증",
+      "bubbleBox": {"x": 4, "y": 4, "width": 46, "height": 24},
+      "tailTarget": {"x": 82, "y": 55},
+      "protectedBoxes": [
+        {"id": "pu-face", "x": 34, "y": 48, "width": 24, "height": 27},
+        {"id": "owl-face", "x": 70, "y": 51, "width": 23, "height": 27}
+      ]
+    }
+  ]
+}
