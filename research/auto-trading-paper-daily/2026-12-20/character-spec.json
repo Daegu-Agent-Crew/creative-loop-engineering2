@@ -1,0 +1,26 @@
+{
+  "version": "future-news-cast-2026-12-20-sogon-nal-v1",
+  "selectionDate": "2026-12-20",
+  "selectionReason": "오늘 논문의 핵심인 기억·노출·미해결 원인을 질문하는 역할과 가장 잘 맞고, 최근 논문 만화에 출연하지 않은 인물이라 선택했습니다.",
+  "sourceRepo": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceRoster": "context/forecasts/characters-2026-12-20.md",
+  "sourcePath": "assets/future-characters-2026-12-20.png",
+  "sourceCommit": "9f00357cbd623d09842838357eca1bebb0f9d0e0",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "2880f5636b21ec18091f51d50b213baa16d9fd4193cca4a4ce32dea881125b17",
+  "generationRule": "실제 참조 이미지를 입력하고 소곤날만 등장시킨다. 얼굴·비율·색·부리·눈꺼풀·날개·발·꼬리는 고정하며, 장면과 행동만 바꾼다.",
+  "characters": [
+    {
+      "id": "sogon-nal",
+      "name": "소곤날",
+      "role": "기억의 흔적을 발견하고 조심스럽게 질문하는 관찰자",
+      "lockedTraits": [
+        "낮고 둥근 슬레이트 블루 비둘기 몸",
+        "연보라색 목과 가슴",
+        "짙은 남색의 길고 처진 눈꺼풀",
+        "짧고 둥근 부리",
+        "두 날개·두 발·둥근 부채꼴 꼬리"
+      ]
+    }
+  ]
+}
