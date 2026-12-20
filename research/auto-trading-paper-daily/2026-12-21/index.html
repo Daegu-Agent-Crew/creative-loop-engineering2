@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="paper-id" content="arxiv:2612.25869">
+<meta name="paper-date" content="2026-12-16">
+<meta name="deck-date" content="2026-12-21">
+<meta name="paper-authors" content="Qiyang Chen, Ye Tao, Yan Liu, Guojun Xiong">
+<title>똑똑한 연구 기록장이 수익도 높일까? — FinDO 논문 발표</title>
+<style>
+:root{--ink:#172238;--muted:#5d687a;--paper:#fffdf7;--blue:#3976d4;--mint:#45bea2;--gold:#f2bb4e;--rose:#df6572;--line:#dce4ec}
+*{box-sizing:border-box}html,body{margin:0;background:#101827;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:hidden}body{min-height:100vh}.deck{width:min(1180px,100%);margin:auto}.slide{display:none;min-height:100vh;background:var(--paper);padding:clamp(24px,5vw,76px);align-content:center;position:relative}.slide.active{display:grid}.kicker{font-size:clamp(12px,1.4vw,16px);font-weight:900;letter-spacing:.12em;color:#16745f;margin-bottom:14px}.count{position:absolute;right:clamp(18px,4vw,55px);top:clamp(18px,3vw,38px);font-size:14px;color:var(--muted);font-weight:800}h1,h2{margin:0;letter-spacing:-.045em;line-height:1.06}h1{font-size:clamp(42px,8vw,92px);max-width:950px}h2{font-size:clamp(32px,5.6vw,67px);max-width:980px}h3{font-size:clamp(18px,2.2vw,28px);margin:0 0 8px}.lead{font-size:clamp(18px,2.3vw,28px);line-height:1.55;color:var(--muted);max-width:900px;margin:22px 0 0}.small{font-size:clamp(14px,1.45vw,18px);line-height:1.55;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px);margin-top:28px}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{border:2px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,28px);background:#fff}.card strong{font-size:clamp(22px,3vw,39px);display:block;margin-bottom:6px}.blue{border-color:#9abbe9;background:#f2f7ff}.mint{border-color:#96d8c9;background:#f0fbf8}.gold{border-color:#ead18a;background:#fff9e8}.rose{border-color:#e8a0a7;background:#fff3f4}.flow{display:flex;align-items:center;gap:10px;margin-top:32px}.node{flex:1;border:2px solid var(--line);border-radius:18px;padding:18px;text-align:center;font-weight:900;background:#fff}.arrow{font-size:28px;color:var(--blue)}.bars{margin-top:28px;display:grid;gap:14px}.barrow{display:grid;grid-template-columns:minmax(110px,180px) 1fr auto;align-items:center;gap:12px;font-weight:850}.track{height:26px;background:#e8edf2;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:inherit;background:var(--blue)}.fill.m{background:var(--mint)}.big{font-size:clamp(42px,7vw,84px);font-weight:950;letter-spacing:-.06em}.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-top:30px}.vsmark{font-size:28px;font-weight:950;color:var(--muted)}.label{display:inline-block;border-radius:999px;padding:6px 10px;background:#eaf0f7;font-size:13px;font-weight:900}.quote{margin-top:28px;border-left:8px solid var(--gold);padding:18px 22px;background:#fff9e8;border-radius:0 18px 18px 0;font-size:clamp(20px,3vw,35px);font-weight:900;line-height:1.35}.split{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}.warning{border:3px solid var(--rose);border-radius:22px;padding:22px;background:#fff4f5}.ok{border:3px solid var(--mint);border-radius:22px;padding:22px;background:#f1fcf9}.foot{position:absolute;bottom:clamp(14px,2vw,26px);left:clamp(24px,5vw,76px);right:clamp(24px,5vw,76px);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}.foot a{color:#185fc4;font-weight:800}.nav{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;z-index:5}.nav button{border:0;border-radius:50%;width:44px;height:44px;background:#15243be8;color:#fff;font-size:21px;cursor:pointer}
+@media(max-width:760px){.slide{padding:64px 18px 72px;min-height:100svh}.grid,.grid.four,.split,.vs{grid-template-columns:1fr}.flow{display:grid;grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.barrow{grid-template-columns:90px 1fr auto;font-size:13px}.card{border-radius:17px}.foot{left:18px;right:70px}.vsmark{text-align:center}.lead{margin-top:16px}.grid{margin-top:18px;gap:10px}}
+</style>
+</head>
+<body>
+<main class="deck">
+  <section class="slide active">
+    <span class="count" id="count">01 / 11</span><div class="kicker">FINANCE × RESEARCH MEMORY</div>
+    <h1>똑똑한 연구 기록장이<br>수익도 높일까?</h1>
+    <p class="lead">흩어진 실험·실패·주문을 연결한 <b>FinDO</b>를, 단순한 신호 정리법과 같은 운동장에서 겨룬 논문입니다.</p>
+    <div class="foot"><span>Chen·Tao·Liu·Xiong · 2026-12-16</span><a href="https://arxiv.org/abs/2612.25869">원문</a></div>
+  </section>
+  <section class="slide">
+    <div class="kicker">문제</div><h2>연구실 서랍이 제각각이면<br>같은 실패를 또 한다</h2>
+    <div class="grid four">
+      <div class="card blue"><h3>시장 자료</h3><p class="small">그날 볼 수 있었던 가격</p></div>
+      <div class="card mint"><h3>연구 기록</h3><p class="small">가설·공식·실패 이유</p></div>
+      <div class="card gold"><h3>판단</h3><p class="small">신호·포트폴리오·한도</p></div>
+      <div class="card rose"><h3>행동</h3><p class="small">주문·체결·감사 기록</p></div>
+    </div>
+    <p class="lead">FinDO는 네 서랍을 연결하고, “그때 무엇을 알았나?”를 되돌려 봅니다. (Figure 1)</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">방법</div><h2>고친 답으로 과거 시험지를<br>몰래 바꾸지 않는다</h2>
+    <div class="flow"><div class="node">그때 보인 자료</div><div class="arrow">→</div><div class="node">실험과 실패</div><div class="arrow">→</div><div class="node">선택과 주문</div></div>
+    <div class="quote">수정은 덮어쓰지 않고 새 버전으로 저장한다.</div>
+    <p class="small">SQLite에는 뜻과 연결, Parquet에는 큰 숫자 자료를 저장합니다. 날짜·버전·출처 해시가 둘을 잇습니다. (§3)</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">공정한 경기</div><h2>재료와 비용은 같게,<br>신호 고르는 법만 다르게</h2>
+    <div class="grid">
+      <div class="card"><strong>300종목</strong><span>매번 같은 CSI300 구성</span></div>
+      <div class="card"><strong>25회</strong><span>약 월별 신호일</span></div>
+      <div class="card"><strong>상위 10개</strong><span>다음 날 시가에 매수</span></div>
+      <div class="card"><strong>비용 포함</strong><span>수수료 3bp + 슬리피지 5bp(각 방향), 매도세 5bp</span></div>
+    </div>
+    <p class="small">기간: 2023-01-03~2024-12-26 신호, 최종 청산 2025-01-27. Figure 2B·§4.3.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">논문 결과 ① · 요인 탐색</div><h2>기록의 계보를 보니<br>순위 신호는 더 또렷해졌다</h2>
+    <div class="bars">
+      <div class="barrow"><span>일반 GP</span><div class="track"><div class="fill" style="width:76%"></div></div><b>0.037535</b></div>
+      <div class="barrow"><span>FinDO 계보</span><div class="track"><div class="fill m" style="width:100%"></div></div><b>0.049174</b></div>
+    </div>
+    <div class="grid"><div class="card mint"><strong>+31.01%</strong><span>RankIC 변화</span></div><div class="card mint"><strong>+31.65%</strong><span>RankICIR 변화</span></div></div>
+    <p class="small">Table 1. 다만 연산 선택 정책끼리의 차이는 다중 비교 보정 뒤 유의하지 않았습니다.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">논문 결과 ② · 비용 차감 투자</div><h2>최종 수익 1등은<br>더 단순한 방법이었다</h2>
+    <div class="vs">
+      <div class="card mint"><span class="label">FinDO</span><div class="big">9.13%</div><p>Sharpe 0.334<br>최대 낙폭 -19.83%</p></div>
+      <div class="vsmark">VS</div>
+      <div class="card blue"><span class="label">상관 중복 제거</span><div class="big">9.57%</div><p>Sharpe 0.317<br>최대 낙폭 -23.27%</p></div>
+    </div>
+    <p class="small">Table 3. 우리의 재계산: FinDO 수익 -0.44%p, Sharpe +0.017, 최대 낙폭 3.44%p 축소.</p>
+  </section>
+  <section class="slide" data-inquiry="question">
+    <div class="kicker">읽고 남은 의문</div><h2>구조적 기록은 단순 중복 제거를 넘어<br>실제 수익 우위를 만드는가?</h2>
+    <div class="grid">
+      <div class="ok"><h3>관찰 A</h3><p>FinDO는 평평한 합산보다 수익이 <b>13.72%p</b> 높고 낙폭도 작았습니다.</p></div>
+      <div class="warning"><h3>충돌하는 관찰 B</h3><p>상관 중복 제거보다 수익이 <b>0.44%p 낮고</b>, 차이 구간은 <b>[-1.448, 1.424]%p</b>였습니다.</p></div>
+    </div>
+    <p class="small">Table 3·§5.3. 0을 포함하는 구간이라 어느 쪽의 수익 우위도 확정할 수 없습니다.</p>
+  </section>
+  <section class="slide" data-inquiry="attempt">
+    <div class="kicker">답을 찾는 시도</div><h2>현재 답: 감사 가치는 확인,<br>추가 수익 우위는 미해결</h2>
+    <div class="grid">
+      <div class="card blue"><h3>가능한 설명 1</h3><p>뜻이 겹치는 신호를 줄여 위험은 낮췄지만, 수익을 더 높일 만큼은 아니었다.</p></div>
+      <div class="card gold"><h3>가능한 설명 2</h3><p>단순한 수치 제거법이 이 한 시장·기간에 우연히 더 잘 맞았다.</p></div>
+      <div class="card"><h3>확신도</h3><p>숫자로 만들지 않은 주관적 <b>중간</b>. 25회·한 시장뿐입니다.</p></div>
+      <div class="card rose"><h3>다음 검증</h3><p>다른 시장의 미래 기간을 미리 고정하고 같은 비용으로 재대결한다.</p></div>
+    </div>
+    <p class="small">수익 차이 구간이 계속 0을 포함하고 감사 성능만 남으면 “수익 우위” 해석은 틀립니다.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">논문 결과 ③ · 감사</div><h2>“그때의 기록”을 되살리는 일은<br>FinDO가 정확했다</h2>
+    <div class="grid">
+      <div class="card mint"><strong>94 / 94</strong><span>FinDO 수정 전후 재생</span></div>
+      <div class="card rose"><strong>0 / 94</strong><span>단일 버전 SQL 재생</span></div>
+      <div class="card blue"><strong>23,444</strong><span>버전 인식 쿼리 재구성</span></div>
+      <div class="card gold"><strong>50%</strong><span>최신값만 저장할 때 정확도</span></div>
+    </div>
+    <p class="small">Table 4·§6. 저자도 같은 버전·가시성 규칙을 구현한 관계형 저장소는 똑같이 재생할 수 있다고 밝힙니다.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">하지만 바로 돈을 벌 수 있나? · 한계</div><h2>아직 “실전 우승”이라고<br>말하면 안 된다</h2>
+    <div class="grid">
+      <div class="warning"><h3>실거래 미검증</h3><p>과거 데이터의 모의 체결입니다.</p></div>
+      <div class="warning"><h3>한 시장·작은 표본</h3><p>CSI300, 약 월별 25회입니다.</p></div>
+      <div class="warning"><h3>시점 자료 불완전</h3><p>옛 벤더 조정값과 공식 생성시각을 완전히 복원하지 못했습니다.</p></div>
+      <div class="warning"><h3>결과가 흔들림</h3><p>시장·가격 사용 규칙에 따라 성과 순위가 바뀌었습니다.</p></div>
+    </div>
+    <p class="small">논문 §4.2·§5.3·§7. 거래비용을 넣었어도 실제 슬리피지·시장 충격·미래 성과를 보장하지 않습니다.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">한 문장 결론</div><h2>FinDO는 “수익 기계”보다<br>“연구 블랙박스”에 가깝다</h2>
+    <p class="lead"><b>논문 결과:</b> 요인 순위·낙폭·과거 결정 재생이 좋아졌습니다.<br><b>우리의 해석:</b> 단순 중복 제거보다 추가 수익이 높다는 증거는 아직 없습니다.</p>
+    <div class="grid"><div class="ok"><h3>써 볼 곳</h3><p>실험 실패를 기억하고, 결정 근거를 감사할 때</p></div><div class="warning"><h3>믿으면 안 될 것</h3><p>미래 수익 보장, 모든 시장의 우위</p></div></div>
+    <p class="lead"><a href="comic.html">같은 논문 6컷 만화 보기 →</a></p>
+    <div class="foot"><span><b>투자 조언 아님</b></span><a href="https://arxiv.org/abs/2612.25869">원문 전체</a></div>
+  </section>
+</main>
+<nav class="nav" aria-label="슬라이드 이동"><button id="prev" aria-label="이전">←</button><button id="next" aria-label="다음">→</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));document.querySelector('#count').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');slides[i].prepend(document.querySelector('#count'));history.replaceState(null,'','#'+(i+1))}
+document.querySelector('#prev').onclick=()=>show(i-1);document.querySelector('#next').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+const start=Number(location.hash.slice(1));if(start>=1&&start<=slides.length)show(start-1);
+</script>
+</body>
+</html>

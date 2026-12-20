@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-21",
+    "paperId": "arxiv:2612.25869",
+    "title": "FinDO: A Point-in-Time Financial Decision Ontology for Quantitative Research Agents",
+    "titleKo": "똑똑한 연구 기록장이 수익도 높일까?",
+    "published": "2026-12-16",
+    "authors": "Qiyang Chen, Ye Tao, Yan Liu, Guojun Xiong",
+    "url": "2026-12-21/",
+    "comic": "2026-12-21/comic.html",
+    "source": "https://arxiv.org/abs/2612.25869"
+  },
+  {
     "date": "2026-12-20",
     "paperId": "arxiv:2612.27852",
     "title": "Beyond Numerical Accuracy: Assessing the Temporal Resolution of LLM Recall in Government Bond Yields",
