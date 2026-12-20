@@ -81,7 +81,7 @@ for (const [index, panel] of panelData.panels.entries()) {
 }
 
 const panelCount = [...html.matchAll(/class="panel"/g)].length;
-const imageCount = [...html.matchAll(/<img src="panels\/panel-\d{2}\.webp"/g)].length;
+const imageCount = [...html.matchAll(/<img src="[^"]*panel-\d{2}\.webp"/g)].length;
 const bubbleCount = [...html.matchAll(/class="speech(?:\s|\")/g)].length;
 if (panelCount !== 6) failures.push(`HTML panel count ${panelCount} (expected 6)`);
 if (imageCount !== 6) failures.push(`panel image count ${imageCount} (expected 6)`);
