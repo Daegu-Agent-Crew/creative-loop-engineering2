@@ -1,5 +1,5 @@
 {
-  "version": "future-news-cast-2026-12-20-sogon-nal-v1",
+  "version": "future-news-cast-2026-12-20-sogon-nal-v2-story",
   "selectionDate": "2026-12-20",
   "selectionReason": "오늘 논문의 핵심인 기억·노출·미해결 원인을 질문하는 역할과 가장 잘 맞고, 최근 논문 만화에 출연하지 않은 인물이라 선택했습니다.",
   "sourceRepo": "Daegu-Agent-Crew/ai-agent-news",
@@ -8,7 +8,7 @@
   "sourceCommit": "9f00357cbd623d09842838357eca1bebb0f9d0e0",
   "referenceImage": "cast-reference.png",
   "referenceSha256": "2880f5636b21ec18091f51d50b213baa16d9fd4193cca4a4ce32dea881125b17",
-  "generationRule": "실제 참조 이미지를 입력하고 소곤날만 등장시킨다. 얼굴·비율·색·부리·눈꺼풀·날개·발·꼬리는 고정하며, 장면과 행동만 바꾼다.",
+  "generationRule": "중학생용 이야기 대본을 먼저 고정하고 실제 참조 이미지를 입력한다. 소곤날 한 명의 얼굴·비율·색·부리·눈꺼풀·날개·발·꼬리는 유지하되, 각 컷의 환경·행동·감정·시선 흐름을 별도로 설계한다.",
   "characters": [
     {
       "id": "sogon-nal",

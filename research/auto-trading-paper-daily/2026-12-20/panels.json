@@ -1,92 +1,83 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
+  "audience": "middle-school",
+  "learningGoal": "과거 자료로 AI를 시험할 때, 잘 맞힌 결과가 예측 실력인지 과거 답의 기억인지 먼저 확인해야 한다.",
+  "plainSummary": "AI가 과거 값을 잘 맞혀도 매일의 변화를 기억한 것인지는 별도 검사가 필요하며, 그 신호는 수익이 아니라 백테스트 누수 경고다.",
   "characterSpec": "character-spec.json",
   "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
-  "keyMetrics": ["0.65 [0.46, 0.80]", "0.48bp 대 1.0bp", "거짓 W 최대 12.2%"],
+  "keyMetrics": ["대표 오차: 미국·일본 모두 1.0bp", "잔움직임 겹침: 미국 0.65", "잔움직임 겹침: 일본 -0.03"],
   "panels": [
     {
       "id": "01",
       "role": "problem",
-      "image": "panels-cast/panel-01.webp",
+      "image": "panels-story/panel-01.webp",
       "speaker": "sogon-nal",
-      "dialogue": "오차가 같아도 숨은 일별 기억은 없을까?",
-      "caption": "Opus 4.5의 오차는 미국·일본 모두 1.0bp였지만 above-weekly 기울기는 미국 0.65, 일본 -0.03이었습니다.",
-      "source": "Figure 1·Table 7",
+      "dialogue": "AI가 잘 맞힌 게 예측일까, 과거 답을 기억한 걸까?",
+      "caption": "과거 자료로 AI를 시험하면, AI가 이미 그날 결과를 읽었을 수 있습니다. 그러면 모의시험 점수가 실제보다 좋아 보일 수 있습니다.",
+      "source": "논문 §1",
       "bubbleBox": {"x": 56, "y": 4, "width": 40, "height": 24},
-      "tailTarget": {"x": 17, "y": 63},
-      "protectedBoxes": [
-        {"id": "sogon-nal-face", "x": 1, "y": 48, "width": 29, "height": 38}
-      ]
+      "tailTarget": {"x": 21, "y": 65},
+      "protectedBoxes": [{"id": "sogon-nal-face", "x": 2, "y": 53, "width": 32, "height": 39}]
     },
     {
       "id": "02",
       "role": "idea",
-      "image": "panels-cast/panel-02.webp",
+      "image": "panels-story/panel-02.webp",
       "speaker": "sogon-nal",
-      "dialogue": "연·월·주 큰 물결을 빼고 잔물결만 비교하자.",
-      "caption": "RCRT는 실제 값과 AI 답에서 같은 연·월·주 재구성을 제거하고, 남은 움직임의 회귀기울기를 잽니다.",
-      "source": "Figure 3·식 (1)",
+      "dialogue": "금요일 값만 이어도 매일 값과 꽤 비슷하네!",
+      "caption": "일본 금리는 주 1회 값만 선으로 이어도 AI보다 오차가 작았습니다. 가까운 답이 곧 매일의 기억은 아닙니다.",
+      "source": "논문 §1·Table 4",
       "bubbleBox": {"x": 4, "y": 4, "width": 43, "height": 24},
-      "tailTarget": {"x": 64, "y": 38},
-      "protectedBoxes": [
-        {"id": "sogon-nal-face", "x": 69, "y": 46, "width": 30, "height": 40}
-      ]
+      "tailTarget": {"x": 67, "y": 48},
+      "protectedBoxes": [{"id": "sogon-nal-face", "x": 52, "y": 34, "width": 29, "height": 32}]
     },
     {
       "id": "03",
       "role": "assumption",
-      "image": "panels-cast/panel-03.webp",
+      "image": "panels-story/panel-03.webp",
       "speaker": "sogon-nal",
-      "dialogue": "한 블록 안에서만 재구성해야 공정해.",
-      "caption": "각 블록은 21관측치입니다. 정확 복제의 잔차 기울기는 1, 지정한 거친 재구성만 따르는 답은 기대값 0입니다.",
-      "source": "§3.2–3.4",
+      "dialogue": "큰 흐름을 지우고, 작은 흔들림만 맞춰 보자.",
+      "caption": "연·월·주의 큰 흐름을 실제값과 AI 답에서 똑같이 지운 뒤, 남은 하루하루 움직임이 함께 가는지 봤습니다.",
+      "source": "논문 Figure 3·§3",
       "bubbleBox": {"x": 56, "y": 4, "width": 40, "height": 24},
-      "tailTarget": {"x": 17, "y": 48},
-      "protectedBoxes": [
-        {"id": "sogon-nal-face", "x": 1, "y": 39, "width": 29, "height": 39}
-      ]
+      "tailTarget": {"x": 22, "y": 53},
+      "protectedBoxes": [{"id": "sogon-nal-face", "x": 2, "y": 42, "width": 31, "height": 38}]
     },
     {
       "id": "04",
       "role": "counterexample",
-      "image": "panels-cast/panel-04.webp",
+      "image": "panels-story/panel-04.webp",
       "speaker": "sogon-nal",
-      "dialogue": "작은 오차도, 양성 판정도 함정이 있어!",
-      "caption": "일본 주간 보간은 0.48bp로 Opus의 1.0bp보다 정확해도 기울기는 -0.01입니다. 공간 밖 거친 규칙의 거짓 W 검출은 최대 12.2%였습니다.",
-      "source": "Table 4·Table S5",
-      "bubbleBox": {"x": 4, "y": 4, "width": 38, "height": 24},
-      "tailTarget": {"x": 87, "y": 39},
-      "protectedBoxes": [
-        {"id": "sogon-nal-face", "x": 68, "y": 49, "width": 31, "height": 38}
-      ]
+      "dialogue": "오차는 같은데 미국 쪽만 잔움직임이 겹쳐!",
+      "caption": "한 모델은 미국과 일본에서 대표 오차가 같았습니다. 하지만 작은 일별 움직임은 미국에서만 뚜렷하게 함께 갔습니다.",
+      "source": "논문 Figure 1·Table 7",
+      "bubbleBox": {"x": 4, "y": 4, "width": 42, "height": 24},
+      "tailTarget": {"x": 84, "y": 62},
+      "protectedBoxes": [{"id": "sogon-nal-face", "x": 73, "y": 52, "width": 26, "height": 37}]
     },
     {
       "id": "05",
       "role": "evidence-limit",
-      "image": "panels-cast/panel-05.webp",
+      "image": "panels-story/panel-05.webp",
       "speaker": "sogon-nal",
-      "dialogue": "미국 정렬은 반복됐지만 원인은 아직 봉인됐어.",
-      "caption": "세 폐쇄형 모델의 미국 기울기는 0.65·0.53·0.92였고 새 날짜에서도 유지됐습니다. 그러나 훈련셋 노출과 거래 수익은 측정하지 않았습니다.",
-      "source": "Table 7·9·§7.5",
+      "dialogue": "그래도 ‘외웠다’고 확정할 증거는 아직 없어.",
+      "caption": "지우지 못한 규칙이 남았거나 일본의 작은 신호를 놓쳤을 수도 있습니다. 실제 훈련자료도 공개되지 않았습니다.",
+      "source": "논문 §5.3·§6.3·§7.5",
       "bubbleBox": {"x": 56, "y": 4, "width": 40, "height": 24},
-      "tailTarget": {"x": 17, "y": 72},
-      "protectedBoxes": [
-        {"id": "sogon-nal-face", "x": 1, "y": 49, "width": 29, "height": 38}
-      ]
+      "tailTarget": {"x": 22, "y": 65},
+      "protectedBoxes": [{"id": "sogon-nal-face", "x": 2, "y": 53, "width": 29, "height": 38}]
     },
     {
       "id": "06",
       "role": "judgment",
-      "image": "panels-cast/panel-06.webp",
+      "image": "panels-story/panel-06.webp",
       "speaker": "sogon-nal",
-      "dialogue": "현재 판단: 시간 해상도 감사를 먼저 하자.",
-      "caption": "세밀한 기억과 일치하지만 원인은 미해결입니다. 시장·모델별 감사를 거친 뒤 공개 훈련셋에서 날짜별 노출을 비교해야 합니다.",
-      "source": "우리의 해석·다음 검증",
-      "bubbleBox": {"x": 4, "y": 4, "width": 46, "height": 24},
-      "tailTarget": {"x": 82, "y": 55},
-      "protectedBoxes": [
-        {"id": "sogon-nal-face", "x": 68, "y": 52, "width": 30, "height": 37}
-      ]
+      "dialogue": "과거 경기 전에, AI의 기억부터 검사하자.",
+      "caption": "일별 모의투자는 모델과 시장마다 기억 위험을 따로 검사해야 합니다. 이 결과는 수익 신호가 아니라 누수 경고입니다.",
+      "source": "논문 §7.2·우리의 적용",
+      "bubbleBox": {"x": 4, "y": 4, "width": 43, "height": 24},
+      "tailTarget": {"x": 83, "y": 70},
+      "protectedBoxes": [{"id": "sogon-nal-face", "x": 70, "y": 59, "width": 27, "height": 35}]
     }
   ]
 }
