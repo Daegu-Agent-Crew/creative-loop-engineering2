@@ -7,7 +7,7 @@
 <meta name="comic-date" content="2026-12-20">
 <meta name="panel-data" content="panels.json">
 <meta name="character-spec" content="character-spec.json">
-<title>작은 오차가 숨긴 일별 기억 — 6컷 논문 만화</title>
+<title>AI가 과거 답을 기억했다면? — 소곤날의 6컷 논문 만화</title>
 <style>
 :root{--ink:#17243b;--muted:#56657b;--paper:#fffdf7;--mint:#55d4b8;--gold:#f3bc51;--rose:#ed7882;--line:#d9e2ec}
 *{box-sizing:border-box}html,body{margin:0;background:#111a29;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:hidden}body{padding:clamp(12px,3vw,36px)}main{width:min(1180px,100%);margin:auto;background:var(--paper);border-radius:28px;padding:clamp(18px,4vw,48px);box-shadow:0 24px 70px #0005}header{display:grid;gap:10px;margin-bottom:26px}.eyebrow{font-size:13px;letter-spacing:.12em;font-weight:900;color:#14735f}h1{margin:0;font-size:clamp(32px,5.3vw,65px);line-height:1.05;letter-spacing:-.045em}header p{margin:0;font-size:clamp(16px,1.95vw,21px);line-height:1.5;color:var(--muted)}
@@ -21,35 +21,35 @@ figcaption{display:grid;gap:6px;padding:14px 16px 17px;font-size:clamp(14px,1.42
 <main>
 <header>
   <span class="eyebrow">BEYOND NUMERICAL ACCURACY · 2026-12-17</span>
-  <h1>작은 오차가 숨긴<br>AI의 일별 기억</h1>
-  <p>오늘의 미래뉴스 출연진 ‘소곤날’이 금융 백테스트에서 숫자 정확도만으로는 보이지 않는 시간 해상도를 6컷으로 묻습니다.</p>
+  <h1>AI가 과거 답을<br>기억했다면?</h1>
+  <p>소곤날이 과거 자료로 해 보는 모의시험에서 ‘예측 실력’과 ‘과거 답의 기억’을 구별하는 방법을 찾습니다.</p>
 </header>
 
 <section class="comic" aria-label="6컷 논문 만화">
   <figure class="panel" data-panel-id="01" data-speaker="sogon-nal">
-    <div class="art"><img src="panels-cast/panel-01.webp" alt="같은 오차 계기와 숨은 잔물결을 걱정스럽게 보는 소곤날"><span class="num">1</span><div class="speech" data-speaker="sogon-nal" style="--x:56%;--y:4%;--w:40%;--h:24%">오차가 같아도 숨은 일별 기억은 없을까?<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">문제</span><span>Opus 4.5의 오차는 미국·일본 모두 1.0bp였지만 above-weekly 기울기는 미국 0.65, 일본 -0.03이었습니다.</span><span class="source">출처: Figure 1·Table 7</span></figcaption>
+    <div class="art"><img src="panels-story/panel-01.webp" alt="과거 달력과 봉인된 답안 옆의 예측 기계를 조사하는 소곤날"><span class="num">1</span><div class="speech" data-speaker="sogon-nal" style="--x:56%;--y:4%;--w:40%;--h:24%">AI가 잘 맞힌 게 예측일까, 과거 답을 기억한 걸까?<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">문제</span><span>과거 자료로 AI를 시험하면, AI가 이미 그날 결과를 읽었을 수 있습니다. 그러면 모의시험 점수가 실제보다 좋아 보일 수 있습니다.</span><span class="source">출처: 논문 §1</span></figcaption>
   </figure>
   <figure class="panel" data-panel-id="02" data-speaker="sogon-nal">
-    <div class="art"><img src="panels-cast/panel-02.webp" alt="연월주 크기의 거친 물결을 체로 거르는 소곤날"><span class="num">2</span><div class="speech" data-speaker="sogon-nal" style="--x:4%;--y:4%;--w:43%;--h:24%">연·월·주 큰 물결을 빼고 잔물결만 비교하자.<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">아이디어</span><span>RCRT는 실제 값과 AI 답에서 같은 연·월·주 재구성을 제거하고, 남은 움직임의 회귀기울기를 잽니다.</span><span class="source">출처: Figure 3·식 (1)</span></figcaption>
+    <div class="art"><img src="panels-story/panel-02.webp" alt="주간 양끝을 잇는 매끈한 다리 아래의 들쭉날쭉한 일별 돌을 보는 소곤날"><span class="num">2</span><div class="speech" data-speaker="sogon-nal" style="--x:4%;--y:4%;--w:43%;--h:24%">금요일 값만 이어도 매일 값과 꽤 비슷하네!<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">뜻밖의 사실</span><span>일본 금리는 주 1회 값만 선으로 이어도 AI보다 오차가 작았습니다. 가까운 답이 곧 매일의 기억은 아닙니다.</span><span class="source">출처: 논문 §1·Table 4</span></figcaption>
   </figure>
   <figure class="panel" data-panel-id="03" data-speaker="sogon-nal">
-    <div class="art"><img src="panels-cast/panel-03.webp" alt="하나의 경계 상자 안에서 날짜 타일을 검사하는 소곤날"><span class="num">3</span><div class="speech" data-speaker="sogon-nal" style="--x:56%;--y:4%;--w:40%;--h:24%">한 블록 안에서만 재구성해야 공정해.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">가정</span><span>각 블록은 21관측치입니다. 정확 복제의 잔차 기울기는 1, 지정한 거친 재구성만 따르는 답은 기대값 0입니다.</span><span class="source">출처: §3.2–3.4</span></figcaption>
+    <div class="art"><img src="panels-story/panel-03.webp" alt="큰 물결 종이를 걷어 내고 남은 작은 움직임을 확대해 보는 소곤날"><span class="num">3</span><div class="speech" data-speaker="sogon-nal" style="--x:56%;--y:4%;--w:40%;--h:24%">큰 흐름을 지우고, 작은 흔들림만 맞춰 보자.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">검사 방법</span><span>연·월·주의 큰 흐름을 실제값과 AI 답에서 똑같이 지운 뒤, 남은 하루하루 움직임이 함께 가는지 봤습니다.</span><span class="source">출처: 논문 Figure 3·§3</span></figcaption>
   </figure>
   <figure class="panel" data-panel-id="04" data-speaker="sogon-nal">
-    <div class="art"><img src="panels-cast/panel-04.webp" alt="부드러운 선이 잔물결을 놓치고 경계 밖 선이 경보를 울리는 모습을 보는 소곤날"><span class="num">4</span><div class="speech" data-speaker="sogon-nal" style="--x:4%;--y:4%;--w:38%;--h:24%">작은 오차도, 양성 판정도 함정이 있어!<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">반례</span><span>일본 주간 보간은 0.48bp로 Opus의 1.0bp보다 정확해도 기울기는 -0.01입니다. 공간 밖 거친 규칙의 거짓 W 검출은 최대 12.2%였습니다.</span><span class="source">출처: Table 4·Table S5</span></figcaption>
+    <div class="art"><img src="panels-story/panel-04.webp" alt="같은 오차 계기 아래 서로 다르게 겹치는 두 쌍의 일별 움직임을 비교하는 소곤날"><span class="num">4</span><div class="speech" data-speaker="sogon-nal" style="--x:4%;--y:4%;--w:42%;--h:24%">오차는 같은데 미국 쪽만 잔움직임이 겹쳐!<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">핵심 발견</span><span>한 모델은 미국과 일본에서 대표 오차가 같았습니다. 하지만 작은 일별 움직임은 미국에서만 뚜렷하게 함께 갔습니다.</span><span class="source">출처: 논문 Figure 1·Table 7</span></figcaption>
   </figure>
   <figure class="panel" data-panel-id="05" data-speaker="sogon-nal">
-    <div class="art"><img src="panels-cast/panel-05.webp" alt="세 검은 상자의 반복 신호와 잠긴 훈련자료 금고를 살피는 소곤날"><span class="num">5</span><div class="speech" data-speaker="sogon-nal" style="--x:56%;--y:4%;--w:40%;--h:24%">미국 정렬은 반복됐지만 원인은 아직 봉인됐어.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">증거와 한계</span><span>세 폐쇄형 모델의 미국 기울기는 0.65·0.53·0.92였고 새 날짜에서도 유지됐습니다. 그러나 훈련셋 노출과 거래 수익은 측정하지 않았습니다.</span><span class="source">출처: Table 7·9·§7.5</span></figcaption>
+    <div class="art"><img src="panels-story/panel-05.webp" alt="잠긴 자료실과 숨은 길과 희미한 신호라는 세 가능성을 비교하는 소곤날"><span class="num">5</span><div class="speech" data-speaker="sogon-nal" style="--x:56%;--y:4%;--w:40%;--h:24%">그래도 ‘외웠다’고 확정할 증거는 아직 없어.<svg class="tail" data-side="left" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L12 52 Z"/></svg></div></div><figcaption><span class="role">남은 의문</span><span>지우지 못한 규칙이 남았거나 일본의 작은 신호를 놓쳤을 수도 있습니다. 실제 훈련자료도 공개되지 않았습니다.</span><span class="source">출처: 논문 §5.3·§6.3·§7.5</span></figcaption>
   </figure>
   <figure class="panel" data-panel-id="06" data-speaker="sogon-nal">
-    <div class="art"><img src="panels-cast/panel-06.webp" alt="백테스트 앞 시간 해상도 검사문을 작동하는 소곤날"><span class="num">6</span><div class="speech" data-speaker="sogon-nal" style="--x:4%;--y:4%;--w:46%;--h:24%">현재 판단: 시간 해상도 감사를 먼저 하자.<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">현재 판단</span><span>세밀한 기억과 일치하지만 원인은 미해결입니다. 시장·모델별 감사를 거친 뒤 공개 훈련셋에서 날짜별 노출을 비교해야 합니다.</span><span class="source">출처: 우리의 해석·다음 검증</span></figcaption>
+    <div class="art"><img src="panels-story/panel-06.webp" alt="달력 경주장 앞에서 예측 기계의 기억을 검사하는 문을 작동하는 소곤날"><span class="num">6</span><div class="speech" data-speaker="sogon-nal" style="--x:4%;--y:4%;--w:43%;--h:24%">과거 경기 전에, AI의 기억부터 검사하자.<svg class="tail" data-side="right" viewBox="0 0 62 58" aria-hidden="true"><path d="M8 1 L54 1 L52 52 Z"/></svg></div></div><figcaption><span class="role">현재 판단</span><span>일별 모의투자는 모델과 시장마다 기억 위험을 따로 검사해야 합니다. 이 결과는 수익 신호가 아니라 누수 경고입니다.</span><span class="source">출처: 논문 §7.2·우리의 적용</span></figcaption>
   </figure>
 </section>
 
-<div class="metrics" aria-label="핵심 수치"><span class="metric">미국 0.65 [0.46, 0.80]</span><span class="metric">0.48bp 대 1.0bp</span><span class="metric">거짓 W 최대 12.2%</span></div>
+<div class="metrics" aria-label="핵심 수치"><span class="metric">대표 오차: 미국·일본 모두 1.0bp</span><span class="metric">잔움직임 겹침: 미국 0.65</span><span class="metric">잔움직임 겹침: 일본 -0.03</span></div>
 <section class="verdict">
-  <div class="box"><strong>오늘의 의문</strong><br>미국의 높은 기울기는 정말 날짜별 값을 더 많이 기억해서일까요?</div>
-  <div class="box"><strong>현재 판단</strong><br>세밀한 기억과 일치하지만 원인은 미해결입니다. 숫자형 확신도 대신 주관적 판단은 중간으로 둡니다.</div>
+  <div class="box"><strong>한 줄로 이해하기</strong><br>AI가 과거 값을 가깝게 맞혔다고 해서, 매일의 변화를 기억했다고 바로 말할 수는 없습니다.</div>
+  <div class="box"><strong>숫자 읽는 법</strong><br>겹침 점수는 0이면 함께 가지 않고, 1이면 거의 같은 움직임입니다. 1bp는 0.01%p입니다.</div>
 </section>
 <footer class="links"><a href="index.html">발표로 돌아가기</a><a href="https://arxiv.org/abs/2612.27852">원문 보기</a><span class="notice">투자 조언 아님</span></footer>
 </main>

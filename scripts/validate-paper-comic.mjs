@@ -15,7 +15,7 @@ const basicChecks = [
   ['comic date', /<meta name="comic-date" content="\d{4}-\d{2}-\d{2}">/],
   ['six-panel label', /aria-label="6컷 논문 만화"/],
   ['primary source', /https:\/\/arxiv\.org\/abs\//],
-  ['question', /없을까\?/],
+  ['question', /\?/],
   ['current judgment', /현재 판단/],
   ['not advice', /투자 조언/],
   ['minimum bubble font', /\.speech\{[^}]*font-size:clamp\(16px/],
@@ -28,6 +28,8 @@ if (/\.art\{[^}]*background-image/.test(html)) failures.push('sprite background 
 const panelDataPath = path.resolve(comicDir, meta('panel-data') || 'panels.json');
 if (!fs.existsSync(panelDataPath)) failures.push('panels.json');
 const panelData = fs.existsSync(panelDataPath) ? JSON.parse(fs.readFileSync(panelDataPath, 'utf8')) : { panels: [] };
+if (panelData.audience !== 'middle-school') failures.push('middle-school audience');
+if (!panelData.learningGoal || !panelData.plainSummary) failures.push('plain-language brief');
 if (!Array.isArray(panelData.keyMetrics) || panelData.keyMetrics.length < 2) {
   failures.push('key metrics');
 } else {
@@ -67,6 +69,11 @@ for (const [index, panel] of panelData.panels.entries()) {
   if (panel.role !== expectedArc[index]) failures.push(`panel ${number} role`);
   if (!characterIds.has(panel.speaker)) failures.push(`panel ${number} speaker`);
   if (!panel.dialogue || !panel.caption || !panel.source) failures.push(`panel ${number} text fields`);
+  if ([...panel.dialogue].length > 36) failures.push(`panel ${number} dialogue too long`);
+  if ([...panel.caption].length > 90) failures.push(`panel ${number} caption too long`);
+  if (/RCRT|above-weekly|MedAE|회귀기울기|잔차 기울기|재구성 공간|bootstrap/i.test(`${panel.dialogue} ${panel.caption}`)) {
+    failures.push(`panel ${number} unexplained jargon`);
+  }
   if (!panel.bubbleBox || !panel.tailTarget || !Array.isArray(panel.protectedBoxes)) failures.push(`panel ${number} geometry`);
 
   const imagePath = path.resolve(comicDir, panel.image || '');
