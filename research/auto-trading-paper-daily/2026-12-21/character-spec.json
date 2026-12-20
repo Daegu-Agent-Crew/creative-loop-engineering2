@@ -1,0 +1,27 @@
+{
+  "version": "future-news-cast-2026-12-20-bamtori-v1-findo",
+  "selectionDate": "2026-12-21",
+  "rosterDate": "2026-12-20",
+  "selectionReason": "2026-12-21 자료가 없어 직전 최신 명단을 사용했다. 논문의 핵심인 연구 기록 정리와 감사 추적을 행동으로 보여 주기 좋고, 최근 7일 논문 만화에 출연한 소곤날을 피해 밤토리를 선택했다.",
+  "sourceRepo": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceRoster": "context/forecasts/characters-2026-12-20.md",
+  "sourcePath": "assets/future-characters-2026-12-20.png",
+  "sourceCommit": "d2a93daa0bd6685a62c633a173dc341951e09a62",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "2880f5636b21ec18091f51d50b213baa16d9fd4193cca4a4ce32dea881125b17",
+  "generationRule": "실제 참조 시트를 각 컷의 이미지 입력으로 전달한다. 밤토리 한 명의 둥근 밤색 고슴도치 몸, 크림색 얼굴과 배, 둥근 잎 묶음 같은 가시, 낮은 반달 눈썹, 작은 어두운 코, 머리와 몸 비율, 네 발과 짧은 꼬리를 유지하고 배경·행동·감정만 바꾼다.",
+  "characters": [
+    {
+      "id": "bamtori",
+      "name": "밤토리",
+      "role": "흩어진 연구 기록을 정리하고 숫자의 의미를 다시 묻는 꼼꼼한 조사자",
+      "lockedTraits": [
+        "둥근 밤색 고슴도치형 몸",
+        "짧은 크림색 주둥이와 크림색 배",
+        "둥근 잎 묶음 같은 밤색 가시",
+        "낮은 반달 눈썹과 작은 어두운 코",
+        "머리:몸 1:1.3, 앞발 둘·뒷발 둘·짧은 꼬리"
+      ]
+    }
+  ]
+}
