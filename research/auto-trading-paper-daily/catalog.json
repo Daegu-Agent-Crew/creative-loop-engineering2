@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-22",
+    "paperId": "arxiv:2612.31148",
+    "title": "Beyond DeepLOB: Novel Deep Learning Architectures for Mid-Price Prediction of Limit Order Book",
+    "titleKo": "예측 점수가 오르면 돈도 더 벌까?",
+    "published": "2026-12-18",
+    "authors": "Sreraman Muralidharan",
+    "url": "2026-12-22/",
+    "comic": "2026-12-22/comic.html",
+    "source": "https://arxiv.org/abs/2612.31148"
+  },
+  {
     "date": "2026-12-21",
     "paperId": "arxiv:2612.25869",
     "title": "FinDO: A Point-in-Time Financial Decision Ontology for Quantitative Research Agents",

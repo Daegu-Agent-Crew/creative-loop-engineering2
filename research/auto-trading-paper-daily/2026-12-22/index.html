@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="paper-id" content="arxiv:2612.31148">
+<meta name="paper-date" content="2026-12-18">
+<meta name="deck-date" content="2026-12-22">
+<meta name="paper-authors" content="Sreraman Muralidharan">
+<title>예측 점수가 오르면 돈도 더 벌까? — Beyond DeepLOB 논문 발표</title>
+<style>
+:root{--ink:#172238;--muted:#5c6879;--paper:#fffdf7;--purple:#8a4d92;--mint:#3eb79a;--gold:#efb74b;--rose:#d95e6d;--blue:#3477c8;--line:#dce4eb}
+*{box-sizing:border-box}html,body{margin:0;background:#111827;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-x:hidden}body{min-height:100vh}.deck{width:min(1180px,100%);margin:auto}.slide{display:none;min-height:100vh;background:var(--paper);padding:clamp(24px,5vw,72px);align-content:center;position:relative}.slide.active{display:grid}.kicker{font-size:clamp(12px,1.4vw,16px);font-weight:900;letter-spacing:.12em;color:#15725e;margin-bottom:13px}.count{position:absolute;right:clamp(18px,4vw,52px);top:clamp(18px,3vw,36px);font-size:14px;color:var(--muted);font-weight:850}h1,h2{margin:0;letter-spacing:-.05em;line-height:1.07}h1{font-size:clamp(42px,8vw,92px);max-width:980px}h2{font-size:clamp(32px,5.5vw,66px);max-width:1000px}h3{font-size:clamp(18px,2.2vw,27px);margin:0 0 7px}.lead{font-size:clamp(18px,2.3vw,28px);line-height:1.5;color:var(--muted);max-width:920px;margin:20px 0 0}.small{font-size:clamp(13px,1.42vw,18px);line-height:1.5;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(11px,2vw,21px);margin-top:25px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{border:2px solid var(--line);border-radius:21px;padding:clamp(14px,2vw,25px);background:#fff}.card strong{font-size:clamp(24px,3.2vw,42px);display:block;margin-bottom:4px}.blue{border-color:#9fbfe6;background:#f2f7ff}.mint{border-color:#8ed5c4;background:#f0fbf8}.gold{border-color:#e7cd80;background:#fff9e8}.rose{border-color:#e49ba4;background:#fff3f4}.purple{border-color:#c5a0ca;background:#faf4fb}.flow{display:flex;align-items:center;gap:9px;margin-top:28px}.node{flex:1;border:2px solid var(--line);border-radius:18px;padding:17px;text-align:center;font-weight:900;background:#fff}.arrow{font-size:28px;color:var(--purple)}.bars{margin-top:26px;display:grid;gap:13px}.barrow{display:grid;grid-template-columns:minmax(92px,150px) 1fr auto;align-items:center;gap:11px;font-weight:850}.track{height:25px;background:#e7ecf2;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:inherit;background:var(--blue)}.fill.m{background:var(--mint)}.fill.p{background:var(--purple)}.big{font-size:clamp(42px,7vw,84px);font-weight:950;letter-spacing:-.06em}.split{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:center}.warning{border:3px solid var(--rose);border-radius:21px;padding:19px;background:#fff4f5}.ok{border:3px solid var(--mint);border-radius:21px;padding:19px;background:#f1fcf9}.badge{display:inline-block;border-radius:999px;padding:6px 10px;background:#eaf0f7;font-size:13px;font-weight:900}.formula{margin-top:25px;padding:20px;border-radius:20px;background:#18243a;color:#fff;font-size:clamp(19px,2.7vw,34px);font-weight:900;text-align:center}.foot{position:absolute;bottom:clamp(13px,2vw,24px);left:clamp(24px,5vw,72px);right:clamp(24px,5vw,72px);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}.foot a,.lead a{color:#185fc4;font-weight:850}.nav{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;z-index:5}.nav button{border:0;border-radius:50%;width:44px;height:44px;background:#15243be8;color:#fff;font-size:21px;cursor:pointer}
+@media(max-width:760px){.slide{padding:60px 17px 68px;min-height:100svh}.grid,.grid.three,.grid.four,.split{grid-template-columns:1fr}.grid.mobile-two{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{display:grid;grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.barrow{grid-template-columns:78px 1fr auto;font-size:12px}.card{border-radius:16px}.card strong{font-size:24px}.foot{left:17px;right:67px}.lead{margin-top:15px}.grid{margin-top:16px;gap:8px}.card,.warning,.ok{padding:12px}.small{font-size:13px}.formula{padding:13px}}
+</style>
+</head>
+<body>
+<main class="deck">
+  <section class="slide active">
+    <span class="count" id="count">01 / 11</span><div class="kicker">LIMIT ORDER BOOK × DEEP LEARNING</div>
+    <h1>예측 점수가 오르면<br>돈도 더 벌까?</h1>
+    <p class="lead">주문장의 <b>가격과 수량을 따로 본 AI</b>가 방향 예측을 개선했습니다. 하지만 실전 수익 시험은 아직입니다.</p>
+    <div class="foot"><span>Sreraman Muralidharan · 2026-12-18</span><a href="https://arxiv.org/abs/2612.31148">원문</a></div>
+  </section>
+  <section class="slide">
+    <div class="kicker">문제</div><h2>매점 줄만 봐도<br>다음 가격을 짐작할 수 있다</h2>
+    <div class="grid">
+      <div class="card blue"><h3>사려는 줄</h3><p>얼마에 얼마나 사고 싶은지</p></div>
+      <div class="card rose"><h3>팔려는 줄</h3><p>얼마에 얼마나 팔고 싶은지</p></div>
+    </div>
+    <div class="formula">중간가격 = 가장 싼 판매가와 가장 비싼 구매가의 가운데</div>
+    <p class="small">AI는 최근 주문장 100장을 보고 10·50·100개 사건 뒤의 상승·정지·하락을 맞힙니다. (§1.2)</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">방법</div><h2>한 반이 아니라<br>서로 다른 세 실험</h2>
+    <div class="grid three">
+      <div class="card mint"><span class="badge">PVSLOB</span><h3>재료 분리</h3><p class="small">가격·수량·파생값을 따로 씻고 합칩니다.</p></div>
+      <div class="card gold"><span class="badge">VGLOB</span><h3>시장 날씨</h3><p class="small">가격 틈과 주문 쏠림을 따로 알려 줍니다.</p></div>
+      <div class="card purple"><span class="badge">SAL</span><h3>중요 순간</h3><p class="small">82개 순간 중 관련 큰 20개를 골라 봅니다.</p></div>
+    </div>
+    <p class="small">Figure 2·3·4. 세 방법을 144개 입력의 DeepLOB 기준선과 비교했습니다.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">공정한 시험</div><h2>같은 오래된 문제집을<br>세 번씩 풀었다</h2>
+    <div class="grid four mobile-two">
+      <div class="card"><strong>5종목</strong><span>핀란드 주식</span></div>
+      <div class="card"><strong>10일</strong><span>학습 7일·시험 3일</span></div>
+      <div class="card"><strong>139,290</strong><span>지평별 시험창</span></div>
+      <div class="card"><strong>3회</strong><span>서로 다른 시작점</span></div>
+    </div>
+    <p class="small">FI-2010 NoAuction, seed 42·1·2. 학습과 검증 사이에는 100창 금지 구간을 뒀습니다. (§3.1·§3.2)</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">논문 결과 · Table 3</div><h2>앞날 길이에 따라<br>우승 방법이 달랐다</h2>
+    <div class="bars">
+      <div class="barrow"><span>10사건</span><div class="track"><div class="fill m" style="width:81.38%"></div></div><b>VGLOB 81.38%</b></div>
+      <div class="barrow"><span>50사건</span><div class="track"><div class="fill m" style="width:90.91%"></div></div><b>VGLOB 90.91%</b></div>
+      <div class="barrow"><span>100사건</span><div class="track"><div class="fill p" style="width:92.41%"></div></div><b>PVSLOB 92.41%</b></div>
+    </div>
+    <div class="grid mobile-two"><div class="card"><strong>89.18%</strong><span>100사건 기준선</span></div><div class="card mint"><strong>+3.23%p</strong><span>PVSLOB 개선</span></div></div>
+    <p class="small">Macro-F1, 평균±표준편차: PVSLOB 92.41±0.12%, 기준선 89.18±0.94%.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">논문 결과 · 오류 구조</div><h2>정반대 방향으로 달린 실수가<br>절반 넘게 줄었다</h2>
+    <div class="split">
+      <div><div class="big">5,890 → 2,468</div><p class="lead">상승을 하락으로, 하락을 상승으로 본 오류</p></div>
+      <div class="ok"><h3>우리의 재계산</h3><p><b>3,422건 감소</b><br>약 <b>58.1%</b> 감소</p></div>
+    </div>
+    <p class="small">k=100, seed 42. 논문 §3.3.2의 두 방향 뒤집기 오류 합계.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">실패 조건도 결과다</div><h2>복잡한 연결 장치는<br>단순히 붙이기보다 못했다</h2>
+    <div class="grid three">
+      <div class="warning"><h3>10사건</h3><p><b>-0.79%p</b></p></div>
+      <div class="warning"><h3>50사건</h3><p><b>-1.23%p</b></p></div>
+      <div class="warning"><h3>100사건</h3><p><b>-0.84%p</b></p></div>
+    </div>
+    <p class="lead"><b>논문 결과:</b> 가격·수량 사이 cross-attention은 단순 연결보다 모든 지평에서 낮았습니다.</p>
+    <p class="small">저자의 가능한 설명: 뒤의 Transformer가 이미 필요한 관계를 배웠을 수 있음. 확인된 원인은 아닙니다. (§3.3·§3.4)</p>
+  </section>
+  <section class="slide" data-inquiry="question">
+    <div class="kicker">읽고 남은 의문</div><h2>예측 점수 개선은<br>거래비용 뒤 순수익도 높일까?</h2>
+    <div class="grid">
+      <div class="ok"><h3>관찰 A</h3><p>Macro-F1은 <b>+3.23%p</b>, 방향 뒤집기 오류는 <b>약 58.1%</b> 줄었습니다.</p></div>
+      <div class="warning"><h3>충돌하는 관찰 B</h3><p>정지를 방향으로 본 오류가 <b>4,825건</b> 남았고, 비용 인식 거래 시험은 없었습니다.</p></div>
+    </div>
+    <p class="small">Table 3·§3.3.2·§4. 방향 신호가 많아지면 회전율·스프레드·수수료가 늘 수 있습니다.</p>
+  </section>
+  <section class="slide" data-inquiry="attempt">
+    <div class="kicker">답을 찾는 시도</div><h2>현재 답: 예측 개선은 확인,<br>순수익 개선은 미해결</h2>
+    <div class="grid">
+      <div class="card blue"><h3>설명 1</h3><p>정반대 거래 감소가 큰 손실을 줄여 비용 뒤에도 유리할 수 있습니다.</p></div>
+      <div class="card gold"><h3>설명 2</h3><p>정지 오판 주문이 비용을 늘려 점수 이득을 지울 수 있습니다.</p></div>
+      <div class="card"><h3>확신도</h3><p>숫자로 만들지 않은 주관적 <b>낮음</b>. 거래 손익 자료가 없습니다.</p></div>
+      <div class="card rose"><h3>다음 검증</h3><p>같은 매매 규칙에 스프레드·수수료·슬리피지·미체결을 넣어 순수익을 비교합니다.</p></div>
+    </div>
+    <p class="small">비용 후 평균·위험조정 수익이 기준선과 같거나 낮으면 “예측 개선=돈벌이 개선” 해석은 틀립니다.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">하지만 바로 돈을 벌 수 있나? · 한계</div><h2>좋은 분류 시험이<br>좋은 자동매매 증명은 아니다</h2>
+    <div class="grid mobile-two">
+      <div class="warning"><h3>실거래 미검증</h3><p>주문·체결·순수익을 시험하지 않았습니다.</p></div>
+      <div class="warning"><h3>비용 없음</h3><p>스프레드·수수료·슬리피지·시장 충격이 없습니다.</p></div>
+      <div class="warning"><h3>한 자료</h3><p>2010년 핀란드 5종목·10일뿐입니다.</p></div>
+      <div class="warning"><h3>학습법 차이</h3><p>모델마다 학습률·배치·멈춤 규칙이 달랐습니다.</p></div>
+    </div>
+    <p class="small">논문 §3.4·§4. 저자도 구조 효과를 분리하려면 같은 학습법과 추가 시장 검증이 필요하다고 밝힙니다.</p>
+  </section>
+  <section class="slide">
+    <div class="kicker">한 문장 결론</div><h2>재료를 나눠 보면<br>예측은 좋아졌다</h2>
+    <p class="lead"><b>논문 결과:</b> 가격·수량 분리 모델이 긴 지평 Macro-F1 92.41%로 기준선보다 3.23%p 높았습니다.<br><b>우리의 해석:</b> 비용 뒤 순수익까지 좋아진다는 증거는 아직 없습니다.</p>
+    <div class="grid"><div class="ok"><h3>확인된 것</h3><p>공통 분류 시험의 예측 개선</p></div><div class="warning"><h3>확인 안 된 것</h3><p>실거래 수익·최근 시장 일반화</p></div></div>
+    <p class="lead"><a href="comic.html">같은 논문 6컷 만화 보기 →</a></p>
+    <div class="foot"><span><b>투자 조언 아님</b></span><a href="https://arxiv.org/abs/2612.31148">원문 전체</a></div>
+  </section>
+</main>
+<nav class="nav" aria-label="슬라이드 이동"><button id="prev" aria-label="이전">←</button><button id="next" aria-label="다음">→</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));document.querySelector('#count').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');slides[i].prepend(document.querySelector('#count'));history.replaceState(null,'','#'+(i+1))}
+document.querySelector('#prev').onclick=()=>show(i-1);document.querySelector('#next').onclick=()=>show(i+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+const start=Number(location.hash.slice(1));if(start>=1&&start<=slides.length)show(start-1);
+</script>
+</body>
+</html>

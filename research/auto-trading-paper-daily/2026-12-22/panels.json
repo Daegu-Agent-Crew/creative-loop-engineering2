@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 3,
+  "audience": "middle-school",
+  "learningGoal": "가격 방향을 더 잘 맞힌 예측기가 실제 거래비용 뒤에도 돈을 더 버는지는 별도 시험이 필요함을 이해한다.",
+  "plainSummary": "주문장의 가격과 수량을 따로 본 AI는 예측 점수와 방향 뒤집기 실수를 개선했지만, 실제 거래비용을 뺀 순수익은 시험하지 않았다.",
+  "characterSpec": "character-spec.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": ["긴 예측 Macro-F1: 92.41% 대 89.18%", "방향 뒤집기 오류: 5,890건 → 2,468건", "시험창: 지평마다 139,290개"],
+  "panels": [
+    {
+      "id": "01",
+      "role": "problem",
+      "image": "panels-story/panel-01.webp",
+      "speaker": "mulneoul",
+      "dialogue": "가격을 더 잘 맞히면 돈도 더 벌까?",
+      "caption": "주문장으로 다음 가격 방향을 더 잘 맞힌 AI가 실제 거래에서도 유리한지 물었습니다.",
+      "source": "논문 §1·§1.2",
+      "bubbleBox": {"x": 56, "y": 4, "width": 40, "height": 24},
+      "tailTarget": {"x": 20, "y": 62},
+      "protectedBoxes": [{"id": "mulneoul-face", "x": 2, "y": 46, "width": 34, "height": 44}]
+    },
+    {
+      "id": "02",
+      "role": "idea",
+      "image": "panels-story/panel-02.webp",
+      "speaker": "mulneoul",
+      "dialogue": "맞혀도 거래비용이 상금을 깎을 수 있어.",
+      "caption": "예측 점수는 높아도 잦은 주문과 실제 체결 비용을 넣으면 돈벌이 결과는 달라질 수 있습니다.",
+      "source": "논문 §4",
+      "bubbleBox": {"x": 4, "y": 4, "width": 43, "height": 24},
+      "tailTarget": {"x": 82, "y": 61},
+      "protectedBoxes": [{"id": "mulneoul-face", "x": 66, "y": 45, "width": 32, "height": 44}]
+    },
+    {
+      "id": "03",
+      "role": "assumption",
+      "image": "panels-story/panel-03.webp",
+      "speaker": "mulneoul",
+      "dialogue": "같은 자료로 예측기를 세 번씩 겨뤄 보자.",
+      "caption": "같은 공개 자료에서 기준 AI와 세 가지 새 AI를 여러 앞날 길이로 비교했습니다.",
+      "source": "논문 §3.1·§3.2",
+      "bubbleBox": {"x": 56, "y": 4, "width": 40, "height": 24},
+      "tailTarget": {"x": 20, "y": 59},
+      "protectedBoxes": [{"id": "mulneoul-face", "x": 2, "y": 44, "width": 34, "height": 45}]
+    },
+    {
+      "id": "04",
+      "role": "counterexample",
+      "image": "panels-story/panel-04.webp",
+      "speaker": "mulneoul",
+      "dialogue": "따로 보니 방향 뒤집기 실수가 크게 줄었어!",
+      "caption": "가격과 수량을 따로 본 AI가 긴 예측에서 가장 높고, 정반대 방향 실수도 줄였습니다.",
+      "source": "논문 Table 3·§3.3.2",
+      "bubbleBox": {"x": 4, "y": 4, "width": 43, "height": 24},
+      "tailTarget": {"x": 82, "y": 60},
+      "protectedBoxes": [{"id": "mulneoul-face", "x": 66, "y": 45, "width": 32, "height": 44}]
+    },
+    {
+      "id": "05",
+      "role": "evidence-limit",
+      "image": "panels-story/panel-05.webp",
+      "speaker": "mulneoul",
+      "dialogue": "하지만 진짜 거래 영수증은 비어 있네.",
+      "caption": "학습법이 달랐고 오래된 한 자료만 썼으며, 비용을 뺀 실제 거래는 시험하지 않았습니다.",
+      "source": "논문 §3.4·§4",
+      "bubbleBox": {"x": 56, "y": 4, "width": 40, "height": 24},
+      "tailTarget": {"x": 20, "y": 62},
+      "protectedBoxes": [{"id": "mulneoul-face", "x": 2, "y": 46, "width": 34, "height": 44}]
+    },
+    {
+      "id": "06",
+      "role": "judgment",
+      "image": "panels-story/panel-06.webp",
+      "speaker": "mulneoul",
+      "dialogue": "점수는 합격, 순수익은 다음 시험이야.",
+      "caption": "현재 판단: 예측 개선은 확인됐지만 거래비용 뒤 순수익 개선은 미해결입니다.",
+      "source": "논문 §4·우리의 해석",
+      "bubbleBox": {"x": 4, "y": 4, "width": 43, "height": 24},
+      "tailTarget": {"x": 82, "y": 60},
+      "protectedBoxes": [{"id": "mulneoul-face", "x": 66, "y": 45, "width": 32, "height": 44}]
+    }
+  ]
+}
