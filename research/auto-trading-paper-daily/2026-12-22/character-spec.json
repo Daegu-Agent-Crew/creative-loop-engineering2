@@ -1,0 +1,27 @@
+{
+  "version": "future-news-cast-2026-12-21-mulneoul-v1-deeplob",
+  "selectionDate": "2026-12-22",
+  "rosterDate": "2026-12-21",
+  "selectionReason": "오늘 자료가 없어 직전 최신 명단을 사용했다. 물너울은 작은 신호를 먼저 알아채지만 성급히 결론 내리는 성격이라 예측 점수와 실제 수익을 구분하는 역할에 맞고, 최근 7일 논문 만화에 출연하지 않았다.",
+  "sourceRepo": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceRoster": "context/forecasts/characters-2026-12-21.md",
+  "sourcePath": "assets/future-characters-2026-12-21.png",
+  "sourceCommit": "7b597591bde6457bcfc2acabdd6c2ac2a096b49b",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "1a9227b5b2c415566da002506f4e0592b15a90ec8d9a49e271823603ea9ac2d0",
+  "generationRule": "실제 참조 시트를 각 컷 이미지 입력으로 전달한다. 물너울 한 명만 사용하고, 낮고 넓은 초승달형 몸·오디색 등·멜론색 배·쉼표 눈썹·짧고 곧은 꼬리·양옆 지느러미·배 아래 두 발을 유지하며 배경·행동·감정만 바꾼다.",
+  "characters": [
+    {
+      "id": "mulneoul",
+      "name": "물너울",
+      "role": "예측 점수와 실제 돈벌이를 성급히 같다고 보지 않고 검사하는 학생 조사자",
+      "lockedTraits": [
+        "낮고 넓은 가오리형 초승달 몸",
+        "오디색 등과 멜론색 배",
+        "안쪽으로 말린 쉼표 눈썹 한 쌍",
+        "양옆 지느러미 둘과 배 아래 착지발 둘",
+        "짧고 곧은 꼬리와 작은 중앙 입"
+      ]
+    }
+  ]
+}
