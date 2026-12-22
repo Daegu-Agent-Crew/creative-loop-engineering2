@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 3,
+  "audience": "middle-school",
+  "learningGoal": "체결마다 주는 보너스는 거래량을 살 수 있지만, 체결이 멈춘 재고 위험은 고정 지급금이 더 잘 보상할 수 있음을 이해한다.",
+  "plainSummary": "시장조성자가 재고를 밖에서 풀 수 없으면 같은 가격과 거래량을 만드는 데 고정 지급금이 93~96% 쌌지만, 능동 재고정리가 가능하면 차이가 크게 줄었다.",
+  "characterSpec": "character-spec.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": [
+    "IG 고정 지급금 96.10% 절감",
+    "HY 고정 지급금 93.14% 절감",
+    "능동 재고정리 뒤 IG 절감 3.61%",
+    "한 설정에서는 리베이트 1.04% 저렴"
+  ],
+  "panels": [
+    {
+      "id": "01", "role": "problem", "image": "panels-story/panel-01.webp", "speaker": "haeso",
+      "dialogue": "거래마다 보너스가 월급보다 쌀까?",
+      "caption": "거래소는 시장조성자에게 체결 보너스나 고정 지급금을 줄 수 있습니다.",
+      "source": "논문 §1·§2",
+      "bubbleBox": {"x": 54, "y": 4, "width": 42, "height": 24}, "tailTarget": {"x": 22, "y": 54},
+      "protectedBoxes": [{"id": "haeso-face", "x": 3, "y": 35, "width": 34, "height": 48}]
+    },
+    {
+      "id": "02", "role": "idea", "image": "panels-story/panel-02.webp", "speaker": "haeso",
+      "dialogue": "재고가 꽉 차면 보너스도 멈춰.",
+      "caption": "쉬운 반례: 팔 물건이 가득 찬 채 손님을 기다리면 체결도 보너스도 없지만 위험은 남습니다.",
+      "source": "논문 Proposition 4.1",
+      "bubbleBox": {"x": 4, "y": 4, "width": 44, "height": 24}, "tailTarget": {"x": 80, "y": 56},
+      "protectedBoxes": [{"id": "haeso-face", "x": 64, "y": 34, "width": 33, "height": 49}]
+    },
+    {
+      "id": "03", "role": "assumption", "image": "panels-story/panel-03.webp", "speaker": "haeso",
+      "dialogue": "같은 가격표와 거래량으로 맞춰 보자.",
+      "caption": "검사 방법: 두 보상 방식이 같은 가격과 거래량을 만들도록 맞춘 뒤 거래소 비용을 비교합니다.",
+      "source": "논문 Proposition 5.1·Table 4",
+      "bubbleBox": {"x": 53, "y": 4, "width": 43, "height": 24}, "tailTarget": {"x": 22, "y": 56},
+      "protectedBoxes": [{"id": "haeso-face", "x": 3, "y": 35, "width": 34, "height": 48}]
+    },
+    {
+      "id": "04", "role": "counterexample", "image": "panels-story/panel-04.webp", "speaker": "haeso",
+      "dialogue": "수동 거래에선 월급이 93~96% 쌌어.",
+      "caption": "핵심 발견: 신용지수 모형에서 고정 지급금은 같은 시장 품질을 훨씬 적은 비용으로 샀습니다.",
+      "source": "논문 Table 4·§7.1",
+      "bubbleBox": {"x": 4, "y": 4, "width": 45, "height": 24}, "tailTarget": {"x": 80, "y": 55},
+      "protectedBoxes": [{"id": "haeso-face", "x": 64, "y": 34, "width": 33, "height": 49}]
+    },
+    {
+      "id": "05", "role": "evidence-limit", "image": "panels-story/panel-05.webp", "speaker": "haeso",
+      "dialogue": "밖에서 재고를 풀면 차이가 확 줄어.",
+      "caption": "능동 재고정리 뒤 절감은 IG 3.61%로 줄었고, 다른 설정에서는 리베이트가 1.04% 쌌습니다.",
+      "source": "논문 Table 4·§7.3",
+      "bubbleBox": {"x": 53, "y": 4, "width": 43, "height": 24}, "tailTarget": {"x": 22, "y": 56},
+      "protectedBoxes": [{"id": "haeso-face", "x": 3, "y": 35, "width": 34, "height": 48}]
+    },
+    {
+      "id": "06", "role": "judgment", "image": "panels-story/panel-06.webp", "speaker": "haeso",
+      "dialogue": "체결 보상과 재고 위험을 따로 설계해.",
+      "caption": "현재 판단: 수동 재고 병목이 크면 고정 지급금, 능동 헤지가 쉬우면 두 방식을 다시 비교해야 합니다.",
+      "source": "논문 §8·우리의 해석",
+      "bubbleBox": {"x": 4, "y": 4, "width": 45, "height": 24}, "tailTarget": {"x": 80, "y": 55},
+      "protectedBoxes": [{"id": "haeso-face", "x": 64, "y": 34, "width": 33, "height": 49}]
+    }
+  ]
+}
