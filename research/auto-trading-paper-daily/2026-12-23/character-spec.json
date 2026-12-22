@@ -1,0 +1,27 @@
+{
+  "version": "future-news-cast-2026-12-22-haeso-v2-maker-rebates",
+  "selectionDate": "2026-12-23",
+  "rosterDate": "2026-12-22",
+  "selectionReason": "당일 자료가 없어 직전 최신 명단을 사용했다. 해소는 정해진 한 가지 보상보다 새 조합을 시험하는 성격이라, 체결 리베이트와 고정 지급금을 재고 위험에 맞춰 비교하는 역할에 잘 맞는다. 최근 7일 논문 만화 출연 기록에도 없다.",
+  "sourceRepo": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceRoster": "context/forecasts/characters-2026-12-22.md",
+  "sourcePath": "assets/future-characters-2026-12-22.png",
+  "sourceCommit": "8a2b5fb7e4add39aaae1d9ed0aac20443f9c61dd",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "d15906fad7c827af218364bcf9b621fe5e78ca7b74bd75457ed6137041696baa",
+  "generationRule": "실제 참조 시트를 각 컷 이미지 입력으로 전달한다. 해소 한 명만 사용하고, 연보랏빛 파랑의 S자 해마 몸·레몬색 배·끝이 들린 관 모양 주둥이·낮은 물결 머리마루·남색 눈꺼풀·가슴지느러미 둘·등지느러미 하나·감기는 꼬리를 고정하며 환경·행동·감정만 바꾼다.",
+  "characters": [
+    {
+      "id": "haeso",
+      "name": "해소",
+      "role": "체결 보상과 재고 위험 보상을 나눠 비교하는 학생 조사자",
+      "lockedTraits": [
+        "연보랏빛 파랑의 곧게 선 S자 해마 몸",
+        "연한 레몬색 배와 남색 눈꺼풀",
+        "끝이 들린 뭉툭한 관 모양 주둥이",
+        "낮은 물결 하나 모양의 머리마루",
+        "가슴지느러미 둘·등지느러미 하나·안으로 감기는 꼬리"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-23",
+    "paperId": "arxiv:2612.34895",
+    "title": "What Maker Rebates Buy: Trading Volume, Inventory Risk, and the Price of Participation",
+    "titleKo": "체결 보너스는 시장조성자를 붙잡을까?",
+    "published": "2026-12-21",
+    "authors": "Jintao Li, Yijiong Zhang",
+    "url": "2026-12-23/",
+    "comic": "2026-12-23/comic.html",
+    "source": "https://arxiv.org/abs/2612.34895"
+  },
+  {
     "date": "2026-12-22",
     "paperId": "arxiv:2612.31148",
     "title": "Beyond DeepLOB: Novel Deep Learning Architectures for Mid-Price Prediction of Limit Order Book",
