@@ -1,0 +1,28 @@
+{
+  "version": "future-news-cast-2026-12-23-bopok-v1-queue-position",
+  "selectionDate": "2026-12-24",
+  "rosterDate": "2026-12-23",
+  "selectionReason": "당일 자료가 없어 직전 최신 명단을 사용했다. 보폭은 줄을 따라 걷고 멈추는 전신 행동이 뚜렷해 주문 대기열의 앞·뒤와 취소 뒤에도 남는 위치를 중학생에게 보여 주기 좋다. 최근 7일 논문 만화 출연 기록에도 없다.",
+  "sourceRepo": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceRoster": "context/forecasts/characters-2026-12-23.md",
+  "sourcePath": "assets/future-characters-2026-12-23.png",
+  "sourceCommit": "7db69bde420dd29287a90b6a2a52d329e4b203e8",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "3858945086c0bac6e0f5768d2a8d3e5f91008d58a757baf7e5332bfb7715bd66",
+  "generationRule": "실제 참조 시트를 각 컷 이미지 입력으로 전달한다. 보폭 한 명만 사용하고, 낮고 긴 수레국화색 보송한 몸·앞의 뭉툭한 얼굴·가까운 둥근 눈·미색 점눈썹·짧은 다리 세 쌍·먹빛 파랑 발을 고정하며 환경·행동·감정만 바꾼다.",
+  "characters": [
+    {
+      "id": "bopok",
+      "name": "보폭",
+      "role": "줄의 움직임과 실제 결과를 끝까지 따로 확인하는 학생 조사자",
+      "lockedTraits": [
+        "낮고 긴 빵덩이 모양의 수레국화색 보송한 몸",
+        "몸 앞쪽의 수직으로 선 뭉툭한 얼굴과 넓고 낮은 입",
+        "가까운 둥근 눈과 그 위 미색 점눈썹 한 쌍",
+        "짧은 다리 세 쌍, 앞발 둘을 들 때 뒤 네 발은 바닥에 고정",
+        "먹빛 파랑 발끝, 날개·더듬이·꼬리 없음"
+      ]
+    }
+  ]
+}
+

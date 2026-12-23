@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-24",
+    "paperId": "arxiv:2612.36065",
+    "title": "Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision",
+    "titleKo": "줄은 더 잘 맞혔는데, 거래도 좋아졌을까?",
+    "published": "2026-12-22",
+    "authors": "Nick Firoozye, Philip Treleaven",
+    "url": "2026-12-24/",
+    "comic": "2026-12-24/comic.html",
+    "source": "https://arxiv.org/abs/2612.36065"
+  },
+  {
     "date": "2026-12-23",
     "paperId": "arxiv:2612.34895",
     "title": "What Maker Rebates Buy: Trading Volume, Inventory Risk, and the Price of Participation",
