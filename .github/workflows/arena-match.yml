@@ -29,7 +29,9 @@ jobs:
         env: { DAYS: '${{ inputs.days }}' }
         run: |
           git config user.name 'arena-bot' && git config user.email 'arena-bot@users.noreply.github.com'
-          DAYS=${DAYS:-$(TZ=Asia/Seoul date -d yesterday +%F)}
+          # 일별 ZIP은 UTC 날짜 기준이다. KST 자정 직후에는 KST '어제'도
+          # 아직 끝나지 않은 UTC 날짜이므로 기본 경기일로 선택하지 않는다.
+          DAYS=${DAYS:-$(date -u -d yesterday +%F)}
           for D in $DAYS; do
             if [ -f "matches/$D-2130.json" ]; then echo "$D 이미 기록됨 — 건너뜀"; continue; fi
             SHA=$(git rev-list -1 --before="$D 20:30:00 +0900" HEAD)
