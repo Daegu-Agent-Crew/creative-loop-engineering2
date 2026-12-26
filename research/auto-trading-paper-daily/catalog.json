@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-27",
+    "paperId": "arxiv:2612.40535",
+    "title": "How Fair Can Auto-Deleveraging Be Without Increasing Risk?",
+    "titleKo": "같은 안전, 더 고른 강제 축소",
+    "published": "2026-12-24",
+    "authors": "Pranay Anchuri",
+    "url": "2026-12-27/",
+    "comic": "2026-12-27/comic.html",
+    "source": "https://arxiv.org/abs/2612.40535"
+  },
+  {
     "date": "2026-12-24",
     "paperId": "arxiv:2612.36065",
     "title": "Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision",
