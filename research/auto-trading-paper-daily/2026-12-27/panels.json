@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 3,
+  "audience": "middle-school",
+  "learningGoal": "거래소의 안전 위험을 같게 두어도 강제 포지션 축소 부담을 더 고르게 나눌 수 있지만, 한 사건의 재현 결과를 실제 운영 보장으로 바꾸면 안 됨을 이해한다.",
+  "plainSummary": "한 거래소 사건에서 같은 안전 수준을 유지하며 강제 축소의 불균형을 크게 줄였지만, 다른 가격 흐름과 실제 교차 마진에서도 같은지는 아직 모른다.",
+  "characterSpec": "character-spec.json",
+  "storyArc": ["problem", "idea", "assumption", "counterexample", "evidence-limit", "judgment"],
+  "keyMetrics": [
+    "18개 시장·39,482개 숏 포지션",
+    "θ=-1과 같은 위험: Gini 0.380 → 0.024",
+    "사건 뒤 일주일 경로: Gini 0.164",
+    "고정 반등 126조합 모두 더 낮은 Gini"
+  ],
+  "panels": [
+    {
+      "id": "01", "role": "problem", "image": "panels-story/panel-01.webp", "speaker": "yeomi",
+      "dialogue": "폭풍 뒤, 누구의 짐부터 덜어야 할까?",
+      "caption": "궁금증: 큰 가격 충격 뒤 거래소는 이긴 쪽의 자리도 강제로 줄여 손실 구멍을 막습니다.",
+      "source": "논문 초록·§1",
+      "bubbleBox": {"x": 54, "y": 4, "width": 42, "height": 24}, "tailTarget": {"x": 23, "y": 56},
+      "protectedBoxes": [{"id": "yeomi-face", "x": 3, "y": 34, "width": 36, "height": 50}]
+    },
+    {
+      "id": "02", "role": "idea", "image": "panels-story/panel-02.webp", "speaker": "yeomi",
+      "dialogue": "한 명만 비우면 빠르지만 너무 억울해.",
+      "caption": "쉬운 반례: 가장 위험한 한 사람에게만 큰 짐을 지우면 안전해도 부담은 한쪽에 몰립니다.",
+      "source": "논문 §1·Figure 2",
+      "bubbleBox": {"x": 4, "y": 4, "width": 44, "height": 24}, "tailTarget": {"x": 80, "y": 56},
+      "protectedBoxes": [{"id": "yeomi-face", "x": 62, "y": 34, "width": 35, "height": 50}]
+    },
+    {
+      "id": "03", "role": "assumption", "image": "panels-story/panel-03.webp", "speaker": "yeomi",
+      "dialogue": "방패는 같게, 짐은 더 고르게 나눠 보자.",
+      "caption": "검사 방법: 거래소가 견딜 손실 한도를 같게 고정하고, 각자 줄어드는 비율의 차이를 최소화합니다.",
+      "source": "논문 Equation 7·9, §2.3",
+      "bubbleBox": {"x": 54, "y": 4, "width": 42, "height": 24}, "tailTarget": {"x": 23, "y": 56},
+      "protectedBoxes": [{"id": "yeomi-face", "x": 3, "y": 34, "width": 36, "height": 50}]
+    },
+    {
+      "id": "04", "role": "counterexample", "image": "panels-story/panel-04.webp", "speaker": "yeomi",
+      "dialogue": "같은 방패인데 쏠림이 아주 작아졌어!",
+      "caption": "핵심 발견: 한 거래소 사건의 같은 위험 비교에서 강제 축소 부담이 훨씬 고르게 바뀌었습니다.",
+      "source": "논문 Table 1·Figure 1",
+      "bubbleBox": {"x": 4, "y": 4, "width": 44, "height": 24}, "tailTarget": {"x": 80, "y": 56},
+      "protectedBoxes": [{"id": "yeomi-face", "x": 62, "y": 34, "width": 35, "height": 50}]
+    },
+    {
+      "id": "05", "role": "evidence-limit", "image": "panels-story/panel-05.webp", "speaker": "yeomi",
+      "dialogue": "다른 폭풍에서도 그대로일까?",
+      "caption": "아직 모르는 것: 더 거친 다음 주 가격에서는 쏠림이 커졌고, 한 거래소의 한 사건만 봤습니다.",
+      "source": "논문 Table 1·§8",
+      "bubbleBox": {"x": 54, "y": 4, "width": 42, "height": 24}, "tailTarget": {"x": 23, "y": 56},
+      "protectedBoxes": [{"id": "yeomi-face", "x": 3, "y": 34, "width": 36, "height": 50}]
+    },
+    {
+      "id": "06", "role": "judgment", "image": "panels-story/panel-06.webp", "speaker": "yeomi",
+      "dialogue": "고르게 나누되, 다음 폭풍도 시험하자.",
+      "caption": "현재 판단: 더 고른 배분은 유망하지만, 실제 운영 전에는 미래 가격과 함께 다시 검사해야 합니다.",
+      "source": "논문 §8·우리의 해석",
+      "bubbleBox": {"x": 4, "y": 4, "width": 44, "height": 24}, "tailTarget": {"x": 80, "y": 56},
+      "protectedBoxes": [{"id": "yeomi-face", "x": 62, "y": 34, "width": 35, "height": 50}]
+    }
+  ]
+}

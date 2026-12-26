@@ -1,0 +1,27 @@
+{
+  "version": "future-news-cast-2026-12-26-yeomi-v1-adl-fairness",
+  "selectionDate": "2026-12-27",
+  "rosterDate": "2026-12-26",
+  "selectionReason": "당일 자료가 없어 직전 최신 명단을 사용했다. 여미는 여러 팔로 종이를 나누는 행동이 뚜렷해, 같은 안전 범위 안에서 강제 축소 부담을 고르게 나누는 논문의 핵심에 맞는다. 최근 7일 논문 만화 출연 기록에도 없다.",
+  "sourceRepo": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceRoster": "context/forecasts/characters-2026-12-26.md",
+  "sourcePath": "assets/future-characters-2026-12-26.png",
+  "sourceCommit": "4b3ca8a4b08b12f9cea152db5b33a7eb348d5bd7",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "6ad2c885c92a8439b466f18375a1dc871067b9db8a1d184148d5ccfce7d45a6c",
+  "generationRule": "실제 참조 시트를 각 컷 이미지 입력으로 전달한다. 여미 한 명만 사용하고, 납작한 마름모 외투막·낮고 멀찍한 W자 동공·여덟 짧은 팔과 긴 촉완 한 쌍·무광 오디색 등·연보라 팔을 고정하며 환경·행동·감정만 바꾼다.",
+  "characters": [
+    {
+      "id": "yeomi",
+      "name": "여미",
+      "role": "같은 안전 범위에서 강제 축소 부담을 더 고르게 나눌 수 있는지 시험하는 학생 조사자",
+      "lockedTraits": [
+        "납작한 마름모꼴 외투막과 낮고 넓은 몸",
+        "멀찍한 두 눈과 W자 동공, 눈 사이 아래의 작은 입",
+        "얼굴 아래 여덟 짧은 팔과 긴 촉완 한 쌍",
+        "무광 오디색 등과 연보라 팔, 자두색 눈",
+        "별도 발 없이 방사형으로 무게를 나누는 자세"
+      ]
+    }
+  ]
+}
