@@ -1,0 +1,27 @@
+{
+  "version": "future-news-cast-2026-12-27-dure-sae-v1-propamm-latency",
+  "selectionDate": "2026-12-28",
+  "rosterDate": "2026-12-27",
+  "selectionReason": "오늘 자료가 없어 오늘 이전 최신 명단을 사용했다. 두레새는 말끝을 듣고 모르는 것을 확인하는 성격과 빠르게 멈춰 듣는 행동이, 새 가격표의 정보 시각과 숨은 조건을 점검하는 논문에 가장 잘 맞는다. 최근 7일 논문 만화 출연 기록에도 없다.",
+  "sourceRepo": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceRoster": "context/forecasts/characters-2026-12-27.md",
+  "sourcePath": "assets/future-characters-2026-12-27.png",
+  "sourceCommit": "cb7b254a2f354f386bc5df619bc5bf1d6ec236dc",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "c1562d3fef32b794e5939f99f5162c032edb06604718e90af229009676084891",
+  "generationRule": "실제 참조 시트를 각 컷 이미지 입력으로 전달한다. 두레새 한 명만 사용하고, 바로 선 아담한 물새 몸·끝이 주걱처럼 넓은 긴 부리·눈 아래 옅은 곡선·물총새빛 무광 깃·옥수수색 부리·짙은 청록 발을 고정하며 배경·행동·감정만 바꾼다.",
+  "characters": [
+    {
+      "id": "dure-sae",
+      "name": "두레새",
+      "role": "호가의 정보 시각과 빌더의 숨은 조건을 점검하는 학생 조사자",
+      "lockedTraits": [
+        "바로 선 아담한 물새 몸과 머리:몸통 높이 1:1.5",
+        "끝이 주걱처럼 넓은 긴 부리와 눈 아래 옅은 곡선",
+        "잔잔한 물총새빛 무광 깃과 옥수수색 부리",
+        "짙은 청록 발, 어깨의 두 날개와 골반의 긴 다리",
+        "앞발가락에 무게를 싣고 부리를 내렸다가 고개를 옆으로 드는 자세"
+      ]
+    }
+  ]
+}
