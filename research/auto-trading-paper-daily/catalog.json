@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-28",
+    "paperId": "arxiv:2612.39489",
+    "title": "Loss-Versus-Rebalancing for Proprietary AMMs: A Local-Time Comparison with Constant-Function Market Makers",
+    "titleKo": "빠른 가격표면 손실이 사라질까?",
+    "published": "2026-12-23",
+    "authors": "Santiago Di Paolo, Agustín Muñoz González, Juan Pablo Pinasco",
+    "url": "2026-12-28/",
+    "comic": "2026-12-28/comic.html",
+    "source": "https://arxiv.org/abs/2612.39489"
+  },
+  {
     "date": "2026-12-27",
     "paperId": "arxiv:2612.40535",
     "title": "How Fair Can Auto-Deleveraging Be Without Increasing Risk?",
