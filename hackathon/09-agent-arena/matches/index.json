@@ -1,5 +1,42 @@
 [
  {
+  "id": "2026-12-27-2130",
+  "kst_start": "2026-12-27 21:30",
+  "ranking": [
+   "house-hold",
+   "daeguru",
+   "laika",
+   "daeguru2",
+   "house-coin"
+  ],
+  "scores": {
+   "daeguru": -0.2401,
+   "daeguru2": -0.4244,
+   "laika": -0.3043,
+   "house-hold": -0.0905,
+   "house-coin": -1.8356
+  },
+  "rets": {
+   "daeguru": -0.16,
+   "daeguru2": -0.2601,
+   "laika": -0.2028,
+   "house-hold": 0.0039,
+   "house-coin": -1.1574
+  },
+  "liquidated": [],
+  "paths": {
+   "distinct": 5,
+   "total": 5
+  },
+  "unique_path_agents": [
+   "daeguru",
+   "daeguru2",
+   "laika",
+   "house-hold",
+   "house-coin"
+  ]
+ },
+ {
   "id": "2026-12-26-2130",
   "kst_start": "2026-12-26 21:30",
   "ranking": [
