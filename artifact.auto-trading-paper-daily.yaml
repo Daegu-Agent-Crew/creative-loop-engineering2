@@ -1,0 +1,130 @@
+schema_version: "1.0"
+name: auto-trading-paper-daily
+title: "자동매매 논문 데일리 발표·6컷 만화"
+description: "최신 논문 발표 자료와 6컷 만화가 존재하고, 열리며, 최신이고, main에 전달됐는지 검증한다."
+repo: Daegu-Agent-Crew/creative-loop-engineering2
+artifact_type: B
+
+checks:
+  files:
+    items:
+      - path: "research/auto-trading-paper-daily/????-??-??/index.html"
+        glob: true
+        pick: latest
+        min_bytes: 5000
+        must_contain:
+          - '<meta name="paper-id"'
+          - '<meta name="deck-date"'
+          - "투자 조언"
+      - path: "research/auto-trading-paper-daily/????-??-??/comic.html"
+        glob: true
+        pick: latest
+        min_bytes: 5000
+        must_contain:
+          - 'aria-label="6컷 논문 만화"'
+          - '<meta name="panel-data"'
+          - "현재 판단"
+      - path: "research/auto-trading-paper-daily/????-??-??/panels.json"
+        glob: true
+        pick: latest
+        min_bytes: 2000
+        must_contain:
+          - '"schemaVersion": 3'
+          - '"audience": "middle-school"'
+          - '"storyArc"'
+      - path: "research/auto-trading-paper-daily/????-??-??/panels-story/panel-01.webp"
+        glob: true
+        pick: latest
+        min_bytes: 50000
+      - path: "research/auto-trading-paper-daily/????-??-??/panels-story/panel-02.webp"
+        glob: true
+        pick: latest
+        min_bytes: 50000
+      - path: "research/auto-trading-paper-daily/????-??-??/panels-story/panel-03.webp"
+        glob: true
+        pick: latest
+        min_bytes: 50000
+      - path: "research/auto-trading-paper-daily/????-??-??/panels-story/panel-04.webp"
+        glob: true
+        pick: latest
+        min_bytes: 50000
+      - path: "research/auto-trading-paper-daily/????-??-??/panels-story/panel-05.webp"
+        glob: true
+        pick: latest
+        min_bytes: 50000
+      - path: "research/auto-trading-paper-daily/????-??-??/panels-story/panel-06.webp"
+        glob: true
+        pick: latest
+        min_bytes: 50000
+      - path: "research/auto-trading-paper-daily/????-??-??/character-spec.json"
+        glob: true
+        pick: latest
+        min_bytes: 500
+        must_contain: '"referenceSha256"'
+      - path: "research/auto-trading-paper-daily/????-??-??/cast-reference.png"
+        glob: true
+        pick: latest
+        min_bytes: 50000
+      - path: "research/auto-trading-paper-daily/????-??-??/research-notes.md"
+        glob: true
+        pick: latest
+        min_bytes: 2000
+        must_contain:
+          - "## 결과와 해석 분리"
+          - "## 선택한 의문에 대한 답 탐색"
+
+  url:
+    timeout_seconds: 20
+    urls:
+      - url: "https://raw.githubusercontent.com/Daegu-Agent-Crew/creative-loop-engineering2/main/{{latest:research/auto-trading-paper-daily/????-??-??/index.html}}"
+        expect_status: 200
+        min_bytes: 5000
+        must_contain:
+          - '<meta name="paper-id"'
+          - "투자 조언"
+      - url: "https://raw.githubusercontent.com/Daegu-Agent-Crew/creative-loop-engineering2/main/{{latest:research/auto-trading-paper-daily/????-??-??/comic.html}}"
+        expect_status: 200
+        min_bytes: 5000
+        must_contain:
+          - 'aria-label="6컷 논문 만화"'
+          - "현재 판단"
+
+  freshness:
+    max_age_hours: 36
+    mode: all
+    sources:
+      - type: text_date
+        path: "research/auto-trading-paper-daily/catalog.json"
+        regex: '"date":\s*"(\d{4}-\d{2}-\d{2})"'
+        timezone: "+09:00"
+      - type: github_commit_time
+        repo: Daegu-Agent-Crew/creative-loop-engineering2
+        branch: main
+        path: "research/auto-trading-paper-daily/????-??-??/index.html"
+        glob: true
+        pick: latest
+
+  delivery:
+    mode: all
+    on_missing: FAIL
+    evidence:
+      - type: commit
+        repo: Daegu-Agent-Crew/creative-loop-engineering2
+        branch: main
+        path: "{{latest:research/auto-trading-paper-daily/????-??-??/index.html}}"
+      - type: commit
+        repo: Daegu-Agent-Crew/creative-loop-engineering2
+        branch: main
+        path: "{{latest:research/auto-trading-paper-daily/????-??-??/comic.html}}"
+
+extensions:
+  character_pack:
+    enabled: true
+    params:
+      character_spec: "character-spec.json"
+      reference_image: "cast-reference.png"
+  scene_pack:
+    enabled: true
+    params:
+      panel_manifest: "panels.json"
+      expected_panels: 6

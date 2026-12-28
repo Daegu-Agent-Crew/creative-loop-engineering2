@@ -1,0 +1,26 @@
+name: artifact-gate · paper daily
+
+on:
+  pull_request:
+    paths:
+      - "artifact.auto-trading-paper-daily.yaml"
+      - ".github/workflows/artifact-gate-paper-daily.yml"
+      - "research/auto-trading-paper-daily/**"
+  push:
+    branches: [main]
+    paths:
+      - "artifact.auto-trading-paper-daily.yaml"
+      - ".github/workflows/artifact-gate-paper-daily.yml"
+      - "research/auto-trading-paper-daily/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    uses: Daegu-Agent-Crew/artifact-gate/.github/workflows/artifact-gate.yml@v1.1.0
+    with:
+      artifact_path: artifact.auto-trading-paper-daily.yaml
+      upload_artifact: true
+      fetch_depth: 0
