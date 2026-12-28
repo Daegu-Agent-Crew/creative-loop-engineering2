@@ -71,7 +71,7 @@ for (const [index, panel] of panelData.panels.entries()) {
   if (!panel.dialogue || !panel.caption || !panel.source) failures.push(`panel ${number} text fields`);
   if ([...panel.dialogue].length > 36) failures.push(`panel ${number} dialogue too long`);
   if ([...panel.caption].length > 90) failures.push(`panel ${number} caption too long`);
-  if (/RCRT|above-weekly|MedAE|회귀기울기|잔차 기울기|재구성 공간|bootstrap/i.test(`${panel.dialogue} ${panel.caption}`)) {
+  if (/RCRT|above-weekly|MedAE|회귀\s*기울기|잔차|재구성\s*공간|bootstrap/i.test(`${panel.dialogue} ${panel.caption}`)) {
     failures.push(`panel ${number} unexplained jargon`);
   }
   if (!panel.bubbleBox || !panel.tailTarget || !Array.isArray(panel.protectedBoxes)) failures.push(`panel ${number} geometry`);
@@ -98,4 +98,4 @@ if (failures.length) {
   console.error(`FAIL ${path.basename(comicDir)}: ${failures.join(', ')}`);
   process.exit(1);
 }
-console.log(`PASS ${path.basename(comicDir)}: panels=6 images=6 bubbles=6 arc=6 character-ref=sha256 dialogue=exact protected=clear`);
+console.log(`PASS ${path.basename(comicDir)}: panels=6 images=6 bubbles=6 arc=6 character-ref=sha256 dialogue=exact protected=clear audience=middle-school jargon=0 lengths=pass`);

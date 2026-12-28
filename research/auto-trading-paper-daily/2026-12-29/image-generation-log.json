@@ -1,0 +1,74 @@
+[
+  {
+    "panel": "01",
+    "taskId": "4e90085b-3bba-48eb-822e-3263f9b7544b",
+    "exactOutputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-29-panel-01---bbad1a4d-e412-48e6-a0db-1470d3061622.webp",
+    "copiedTo": "panels-story/panel-01.webp",
+    "sha256": "3b7f680ea0a3fa861aa7c8f0465c6075d077756a283a66f8d3b8c2474fb5866c",
+    "pathRecovery": "완료 이벤트 미수신. status 비활성 확인 뒤 허용된 media 최상위 최근 10개/10초 조회로 복구.",
+    "referenceInput": "https://raw.githubusercontent.com/Daegu-Agent-Crew/ai-agent-news/134f1406a873997ad6803d8838fd4f9c499b0685/assets/future-characters-2026-12-28.png",
+    "publishedSha256": "338cae543c890b412363ae24cad56486e14c249cb180a52be6a4e34f9e7e3fb9",
+    "publishedBytes": 252288,
+    "transformation": "원화 즉시 복사 후 동일 크기 1536×1024, WebP 품질88 압축"
+  },
+  {
+    "panel": "02",
+    "taskId": "e139c38f-7f0f-4292-a962-e5d8b017582c",
+    "exactOutputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-29-panel-02---d3d920cd-87dd-4ff2-b10b-b221abe702a0.webp",
+    "copiedTo": "panels-story/panel-02.webp",
+    "sha256": "cb238fb178ced5b4b62374b036a6512f22ea74d860897f374923428f092dedaf",
+    "pathRecovery": "Generated media 후 완료 이벤트 미수신. 허용된 최상위 최근 10개/10초 조회.",
+    "publishedSha256": "44978952ec9461aaa624f5dc2b79bf5c090446fba4e3de5e86db56944dc8cd2c",
+    "publishedBytes": 189112,
+    "transformation": "원화 즉시 복사 후 동일 크기 1536×1024, WebP 품질88 압축",
+    "referenceInput": "https://raw.githubusercontent.com/Daegu-Agent-Crew/ai-agent-news/134f1406a873997ad6803d8838fd4f9c499b0685/assets/future-characters-2026-12-28.png"
+  },
+  {
+    "panel": "03",
+    "taskId": "932fb917-c76f-4051-86dd-1d97f05c7524",
+    "exactOutputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-29-panel-03---f26199cf-a85d-466b-8c34-00cc4b4387b1.webp",
+    "copiedTo": "panels-story/panel-03.webp",
+    "sha256": "402edcd357cfd2f57e53cc6249db845dbac8a7f353c20f7843692b3bca379092",
+    "pathRecovery": "생성 완료 상태 뒤 완료 이벤트 미수신. media 최상위 최근10개·10초 이내 제한 조회로 복구.",
+    "publishedSha256": "e8ac5cd061a7266b20c3d84de66fc0d62aefd3f50f10be486bfffabe3a9b2e7b",
+    "publishedBytes": 233608,
+    "transformation": "원화 즉시 복사 후 동일 크기 1536×1024, WebP 품질88 압축",
+    "referenceInput": "https://raw.githubusercontent.com/Daegu-Agent-Crew/ai-agent-news/134f1406a873997ad6803d8838fd4f9c499b0685/assets/future-characters-2026-12-28.png"
+  },
+  {
+    "panel": "04",
+    "taskId": "a79c2521-8942-47ac-a330-76a703d70457",
+    "exactOutputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-29-panel-04---48266db7-8f98-4781-ba63-014ab20172d9.webp",
+    "copiedTo": "panels-story/panel-04.webp",
+    "sha256": "8e9c0e8ba570f7082beae4624172d8d661bbb4b27c8706c421daaff1478c8c4a",
+    "pathRecovery": "생성 완료 상태 뒤 완료 이벤트 미수신. media 최상위 최근10개·10초 이내 제한 조회로 복구.",
+    "publishedSha256": "3c6ceab68d38c12ec1094f27638ee8bc45d9d0af5fd85bc412d7ee889253c450",
+    "publishedBytes": 331124,
+    "transformation": "원화 즉시 복사 후 동일 크기 1536×1024, WebP 품질88 압축",
+    "referenceInput": "https://raw.githubusercontent.com/Daegu-Agent-Crew/ai-agent-news/134f1406a873997ad6803d8838fd4f9c499b0685/assets/future-characters-2026-12-28.png"
+  },
+  {
+    "panel": "05",
+    "taskId": "ed4b0ecf-be8b-4454-a35f-9d768dc3a9e8",
+    "exactOutputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-29-panel-05---934c1a69-c799-4650-8140-4657be58c958.webp",
+    "copiedTo": "panels-story/panel-05.webp",
+    "sha256": "c1d55a57c41fbee4121fce119e8d1d90a5d4b2e33893a23b20356466a5c5cee7",
+    "pathRecovery": "생성 완료 상태 뒤 완료 이벤트 미수신. media 최상위 최근10개·10초 이내 제한 조회로 복구.",
+    "publishedSha256": "3fe75dbfd4ced9885363681758fcdb87506b2f4ab38759c73dbd213bcda0fdc6",
+    "publishedBytes": 200784,
+    "transformation": "원화 즉시 복사 후 동일 크기 1536×1024, WebP 품질88 압축",
+    "referenceInput": "https://raw.githubusercontent.com/Daegu-Agent-Crew/ai-agent-news/134f1406a873997ad6803d8838fd4f9c499b0685/assets/future-characters-2026-12-28.png"
+  },
+  {
+    "panel": "06",
+    "taskId": "4903c324-a47b-4737-b202-56a95189ed66",
+    "exactOutputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-29-panel-06---c5f64075-efdd-4fdc-91b9-5db8c944e7d3.webp",
+    "copiedTo": "panels-story/panel-06.webp",
+    "sha256": "b7b8d85ae995e36b49f249ed2f284e394f6e9cc6d7eb50d329c09731204d4ff7",
+    "pathRecovery": "생성 완료 상태 뒤 완료 이벤트 미수신. media 최상위 최근10개·10초 이내 제한 조회로 복구.",
+    "publishedSha256": "3ee91948133cf5f5bea6cbe42b5f4b442cef843f181fc506f39df3842e1d5d93",
+    "publishedBytes": 280932,
+    "transformation": "원화 즉시 복사 후 동일 크기 1536×1024, WebP 품질88 압축",
+    "referenceInput": "https://raw.githubusercontent.com/Daegu-Agent-Crew/ai-agent-news/134f1406a873997ad6803d8838fd4f9c499b0685/assets/future-characters-2026-12-28.png"
+  }
+]

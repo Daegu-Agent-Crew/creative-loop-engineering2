@@ -1,0 +1,27 @@
+{
+  "deckSlides": 12,
+  "comicPanels": 6,
+  "comicImages": 6,
+  "bubbles": 6,
+  "jargon": 0,
+  "widths": [
+    360,
+    390,
+    768,
+    1440
+  ],
+  "localRenders": 8,
+  "overflow": 0,
+  "textClipping": 0,
+  "faceOverlap": 0,
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "deterministic": [
+    "validate-paper-deck: PASS",
+    "validate-paper-comic: PASS",
+    "audit-paper-comic-layout: PASS"
+  ],
+  "sourcePagesRead": 90,
+  "gitDiffCheck": "PASS",
+  "visualReferenceComparison": "6/6 직접 대조"
+}

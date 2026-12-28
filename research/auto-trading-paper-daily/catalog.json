@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-29",
+    "paperId": "arxiv:2612.41379",
+    "title": "Collective Dynamics and Transitions of Market States in Eigen-Entropy Space",
+    "titleKo": "함께 흔들리면 폭락을 미리 알까?",
+    "published": "2026-12-24",
+    "authors": "Abbinav Sankar Kailasam, Priyanshu Raj, Khushboo Srivastava, Hirdesh K. Pharasi, Anirban Chakraborti",
+    "url": "2026-12-29/",
+    "comic": "2026-12-29/comic.html",
+    "source": "https://arxiv.org/abs/2612.41379"
+  },
+  {
     "date": "2026-12-28",
     "paperId": "arxiv:2612.39489",
     "title": "Loss-Versus-Rebalancing for Proprietary AMMs: A Local-Time Comparison with Constant-Function Market Makers",

@@ -1,0 +1,17 @@
+{
+  "source": "Table 6, Table S4, §2.2",
+  "kind": "원문 집계 재계산; 원시 데이터 실험 아님",
+  "episodesReached": 8,
+  "episodes": 8,
+  "strongAtStart": 0,
+  "strongCrisisWindows": 102,
+  "crisisWindows": 285,
+  "occupancyPercent": 35.78947368421053,
+  "crisisAmongStrongPercent": 66.66666666666666,
+  "notStrongCrisisWindows": 183,
+  "overlapPercent": 77.27272727272727,
+  "monthlyF1DifferenceRounded": 0.026,
+  "monthlyIntervalContainsZero": true,
+  "quarterlyF1DifferenceRounded": -0.064,
+  "quarterlyIntervalContainsZero": true
+}
