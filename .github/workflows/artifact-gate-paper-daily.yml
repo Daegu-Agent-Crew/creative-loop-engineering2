@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   gate:
-    uses: Daegu-Agent-Crew/artifact-gate/.github/workflows/artifact-gate.yml@v1.1.0
+    uses: Daegu-Agent-Crew/artifact-gate/.github/workflows/artifact-gate.yml@v1.1.1
     with:
       artifact_path: artifact.auto-trading-paper-daily.yaml
       upload_artifact: true
