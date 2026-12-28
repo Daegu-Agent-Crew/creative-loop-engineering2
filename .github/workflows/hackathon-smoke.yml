@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: node scripts/check-hackathon-gates.mjs
       - run: node scripts/check-selected-requirements.mjs research
@@ -23,6 +23,6 @@ jobs:
       - run: node hackathon/09-agent-arena/test/engine.test.mjs
       - run: node hackathon/smoke/09-arena.mjs
       - run: node previz/smoke.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: hackathon-screenshots, path: '*.png' }

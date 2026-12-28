@@ -20,7 +20,7 @@ jobs:
   verify-completion-gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: node --test scripts/task-completion.test.js
       - run: node scripts/check-task-completion-workflow.js
 
@@ -32,7 +32,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Complete only evidenced tasks
         run: node scripts/task-completion.js

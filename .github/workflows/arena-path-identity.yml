@@ -30,7 +30,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: node --test hackathon/09-agent-arena/test/path-identity.test.mjs
       - run: node hackathon/09-agent-arena/test/check-2026-11-20.mjs
       - run: node hackathon/09-agent-arena/test/engine.test.mjs
