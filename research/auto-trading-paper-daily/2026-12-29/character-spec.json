@@ -1,0 +1,28 @@
+{
+  "version": "2026-12-29-market-synchronisation",
+  "selectionDate": "2026-12-29",
+  "rosterDate": "2026-12-28",
+  "selectionReason": "오늘 명단·시트가 없어 이전 최신인 12월 28일 자료 사용. 비늘잠은 성급한 결론을 멈추고 다시 확인하는 행동이 관측과 예측을 구분하는 주제에 맞는다. 최근 7일 출연 0회이며, 같은 명단의 딸깍도 0회이므로 주제 적합성으로 선택했다.",
+  "sourceRepo": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceRoster": "context/forecasts/characters-2026-12-28.md",
+  "sourcePath": "assets/future-characters-2026-12-28.png",
+  "sourceCommit": "134f1406a873997ad6803d8838fd4f9c499b0685",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "d183f0de6b95c72c296eb49a73476c02170470ae70cd9421befb79e9ef4705f5",
+  "rosterSha256": "0cf4ea45479294fc7605f4b0eb6fd73f5f35926d00dd00571ba56d0556c3a783",
+  "generationRule": "각 컷에 실제 시트 입력. 비늘잠 한 명만 사용. 솔잎색 겹비늘·긴 계단식 꼬리·옅은 긴 주둥이·가까운 눈·짧은 네 다리·둥근 등·머리와 몸통 길이 1:2·무광 질감 고정. 옷과 새 장신구 없음.",
+  "visualVerification": "실제 참조 시트와 생성 원화 6장을 이미지로 열어 시각 비교 완료. 솔잎색 겹비늘·긴 꼬리·옅은 긴 주둥이·네 다리·무의상 유지. 표정과 행동만 장면별 변화. 무문자 6/6 확인. 얼굴 보호영역을 실제 이미지 위치로 보정.",
+  "characters": [
+    {
+      "id": "bineuljam",
+      "name": "비늘잠",
+      "role": "관측과 예측을 구별하는 학생 조사자",
+      "lockedTraits": [
+        "솔잎색 겹비늘과 긴 계단식 꼬리",
+        "옅은 긴 주둥이와 가까운 눈",
+        "머리:몸통 길이 1:2, 짧은 네 다리",
+        "둥근 등, 무광 질감, 옷 없음"
+      ]
+    }
+  ]
+}

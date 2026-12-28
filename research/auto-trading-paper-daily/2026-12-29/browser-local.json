@@ -1,0 +1,746 @@
+{
+  "date": "2026-12-29",
+  "mode": "local",
+  "expectedSlides": 12,
+  "expectedPanels": 6,
+  "rows": [
+    {
+      "kind": "deck",
+      "width": 360,
+      "height": 844,
+      "http": 200,
+      "overflow": 0,
+      "brokenImages": 0,
+      "count": 12,
+      "slides": [
+        {
+          "slide": 1,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 2,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 3,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 4,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 5,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 6,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 7,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 8,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 9,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 10,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 11,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 12,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        }
+      ],
+      "interaction": true,
+      "comicLink": true
+    },
+    {
+      "kind": "comic",
+      "width": 360,
+      "height": 844,
+      "http": 200,
+      "overflow": 0,
+      "brokenImages": 0,
+      "count": 6,
+      "bubbleCount": 6,
+      "imageCount": 6,
+      "deckLink": true,
+      "bubbles": [
+        {
+          "id": "01",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.99637957317073,
+            "y": 3.994569101043304,
+            "width": 42.99733231707317,
+            "height": 27.897670430184363
+          }
+        },
+        {
+          "id": "02",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.9967606707317076,
+            "y": 3.994569101043304,
+            "width": 43.99771341463415,
+            "height": 27.897670430184363
+          }
+        },
+        {
+          "id": "03",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.99637957317073,
+            "y": 3.994569101043304,
+            "width": 42.99733231707317,
+            "height": 27.897670430184363
+          }
+        },
+        {
+          "id": "04",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.9967606707317076,
+            "y": 3.994569101043304,
+            "width": 43.99771341463415,
+            "height": 27.897670430184363
+          }
+        },
+        {
+          "id": "05",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.99637957317073,
+            "y": 3.994569101043304,
+            "width": 42.99733231707317,
+            "height": 27.897670430184363
+          }
+        },
+        {
+          "id": "06",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.9967606707317076,
+            "y": 3.994569101043304,
+            "width": 43.99771341463415,
+            "height": 27.897670430184363
+          }
+        }
+      ]
+    },
+    {
+      "kind": "deck",
+      "width": 390,
+      "height": 844,
+      "http": 200,
+      "overflow": 0,
+      "brokenImages": 0,
+      "count": 12,
+      "slides": [
+        {
+          "slide": 1,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 2,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 3,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 4,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 5,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 6,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 7,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 8,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 9,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 10,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 11,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 12,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        }
+      ],
+      "interaction": true,
+      "comicLink": true
+    },
+    {
+      "kind": "comic",
+      "width": 390,
+      "height": 844,
+      "http": 200,
+      "overflow": 0,
+      "brokenImages": 0,
+      "count": 6,
+      "bubbleCount": 6,
+      "imageCount": 6,
+      "deckLink": true,
+      "bubbles": [
+        {
+          "id": "01",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.99842877094972,
+            "y": 3.993714809480162,
+            "width": 42.999301675977655,
+            "height": 25.559774780673038
+          }
+        },
+        {
+          "id": "02",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.997905027932961,
+            "y": 3.993714809480162,
+            "width": 43.99877793296089,
+            "height": 25.559774780673038
+          }
+        },
+        {
+          "id": "03",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.99842877094972,
+            "y": 3.993714809480162,
+            "width": 42.999301675977655,
+            "height": 25.559774780673038
+          }
+        },
+        {
+          "id": "04",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.997905027932961,
+            "y": 3.993714809480162,
+            "width": 43.99877793296089,
+            "height": 25.559774780673038
+          }
+        },
+        {
+          "id": "05",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.99842877094972,
+            "y": 3.993714809480162,
+            "width": 42.999301675977655,
+            "height": 25.559774780673038
+          }
+        },
+        {
+          "id": "06",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.997905027932961,
+            "y": 3.993714809480162,
+            "width": 43.99877793296089,
+            "height": 25.559774780673038
+          }
+        }
+      ]
+    },
+    {
+      "kind": "deck",
+      "width": 768,
+      "height": 844,
+      "http": 200,
+      "overflow": 0,
+      "brokenImages": 0,
+      "count": 12,
+      "slides": [
+        {
+          "slide": 1,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 2,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 3,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 4,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 5,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 6,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 7,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 8,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 9,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 10,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 11,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 12,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        }
+      ],
+      "interaction": true,
+      "comicLink": true
+    },
+    {
+      "kind": "comic",
+      "width": 768,
+      "height": 844,
+      "http": 200,
+      "overflow": 0,
+      "brokenImages": 0,
+      "count": 6,
+      "bubbleCount": 6,
+      "imageCount": 6,
+      "deckLink": true,
+      "bubbles": [
+        {
+          "id": "01",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.99951620706338,
+            "y": 3.998548621190131,
+            "width": 42.99951620706338,
+            "height": 28.925979680696663
+          }
+        },
+        {
+          "id": "02",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.9961296565070152,
+            "y": 3.998548621190131,
+            "width": 43.996129656507016,
+            "height": 28.925979680696663
+          }
+        },
+        {
+          "id": "03",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.99951620706338,
+            "y": 3.998548621190131,
+            "width": 42.99951620706338,
+            "height": 28.925979680696663
+          }
+        },
+        {
+          "id": "04",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.9961296565070152,
+            "y": 3.998548621190131,
+            "width": 43.996129656507016,
+            "height": 28.925979680696663
+          }
+        },
+        {
+          "id": "05",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.99951620706338,
+            "y": 3.998548621190131,
+            "width": 42.99951620706338,
+            "height": 28.925979680696663
+          }
+        },
+        {
+          "id": "06",
+          "font": 16,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.9961296565070152,
+            "y": 3.998548621190131,
+            "width": 43.996129656507016,
+            "height": 28.925979680696663
+          }
+        }
+      ]
+    },
+    {
+      "kind": "deck",
+      "width": 1440,
+      "height": 900,
+      "http": 200,
+      "overflow": 0,
+      "brokenImages": 0,
+      "count": 12,
+      "slides": [
+        {
+          "slide": 1,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 2,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 3,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 4,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 5,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 6,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 7,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 8,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 9,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 10,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 11,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        },
+        {
+          "slide": 12,
+          "overflow": 0,
+          "active": 1,
+          "clipped": 0
+        }
+      ],
+      "interaction": true,
+      "comicLink": true
+    },
+    {
+      "kind": "comic",
+      "width": 1440,
+      "height": 900,
+      "http": 200,
+      "overflow": 0,
+      "brokenImages": 0,
+      "count": 6,
+      "bubbleCount": 6,
+      "imageCount": 6,
+      "deckLink": true,
+      "bubbles": [
+        {
+          "id": "01",
+          "font": 21,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.9977509469697,
+            "y": 3.9994673295454546,
+            "width": 42.998342803030305,
+            "height": 22.691761363636363
+          }
+        },
+        {
+          "id": "02",
+          "font": 21,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.9979876893939394,
+            "y": 3.9994673295454546,
+            "width": 43.99857954545455,
+            "height": 22.691761363636363
+          }
+        },
+        {
+          "id": "03",
+          "font": 21,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.9977509469697,
+            "y": 3.9994673295454546,
+            "width": 42.998342803030305,
+            "height": 22.691761363636363
+          }
+        },
+        {
+          "id": "04",
+          "font": 21,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.9979876893939394,
+            "y": 3.9994673295454546,
+            "width": 43.99857954545455,
+            "height": 22.691761363636363
+          }
+        },
+        {
+          "id": "05",
+          "font": 21,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 52.9977509469697,
+            "y": 3.9994673295454546,
+            "width": 42.998342803030305,
+            "height": 22.691761363636363
+          }
+        },
+        {
+          "id": "06",
+          "font": 21,
+          "inside": true,
+          "clipped": false,
+          "protectedHits": 0,
+          "dialogueExact": true,
+          "actual": {
+            "x": 3.9979876893939394,
+            "y": 3.9994673295454546,
+            "width": 43.99857954545455,
+            "height": 22.691761363636363
+          }
+        }
+      ]
+    }
+  ],
+  "hubLinks": {
+    "deck": true,
+    "comic": true
+  },
+  "errors": [],
+  "pass": true
+}
