@@ -1,0 +1,17 @@
+name: Story world tests
+on:
+  push:
+    paths: ['experiments/story-world/**', '.github/workflows/story-world-test.yml']
+  pull_request:
+    paths: ['experiments/story-world/**', '.github/workflows/story-world-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test experiments/story-world/engine.test.mjs
