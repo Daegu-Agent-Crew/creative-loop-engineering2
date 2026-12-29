@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-30",
+    "paperId": "arxiv:2612.44333",
+    "title": "QuantitativeFinance-Bench: Benchmarking AI Agents on Real-World Quantitative Finance Tasks",
+    "titleKo": "AI가 멈추지 않고 계산하면 답도 맞을까?",
+    "published": "2026-12-28",
+    "authors": "Zeyu Cao, Jessica Zhao, Ke Bai 외 26명",
+    "url": "2026-12-30/",
+    "comic": "2026-12-30/comic.html",
+    "source": "https://arxiv.org/abs/2612.44333"
+  },
+  {
     "date": "2026-12-29",
     "paperId": "arxiv:2612.41379",
     "title": "Collective Dynamics and Transitions of Market States in Eigen-Entropy Space",

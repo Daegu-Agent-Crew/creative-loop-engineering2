@@ -1,0 +1,11 @@
+{
+  "deckValidator": "PASS slides=12 source=1 limits=1 inquiry=1 mobile=1",
+  "comicValidator": "PASS panels=6 images=6 bubbles=6 character-ref=sha256 dialogue=exact audience=middle-school jargon=0 lengths=pass",
+  "layoutAudit": "PASS 360/390/768/1440; overflow=0; minimum font=16; insideArt=true; protectedClear=true; console=0; page=0",
+  "localBrowserRenders": 8,
+  "clippedText": 0,
+  "horizontalOverflow": 0,
+  "browserErrors": 0,
+  "faceOverlap": 0,
+  "realReaderComprehensionTest": false
+}
