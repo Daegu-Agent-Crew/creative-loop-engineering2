@@ -1,0 +1,51 @@
+[
+  {
+    "panel": "01",
+    "taskId": "f2baae34-28a7-458c-9558-6064e3331141",
+    "outputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-31-panel-01---c03e7f01-7228-491c-b1d1-92737d0427f0.webp",
+    "destination": "panels-story/panel-01.webp",
+    "sha256": "9d5aabb17b0e8c45645e4be72850ffaa866e50a0fe14371aeaac90d78dfd1748",
+    "recovery": "완료이벤트 미수신. 상태 active없음 확인 후 미디어 최상위최근10개만10초제한 조회하여 즉시 복사.",
+    "referenceInput": "동일시트 원본바이트를 허용미디어 경로로 복사해 전달"
+  },
+  {
+    "panel": "02",
+    "taskId": "1a68c97b-1082-473f-bf47-8ec123c0f24a",
+    "outputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-31-panel-02---3055de4e-0b01-473c-9099-b0d28cecebd8.webp",
+    "destination": "panels-story/panel-02.webp",
+    "sha256": "17c5625cf8ce98e2d339b3cb8b54bd75f55fc82cc0ea8e3b467eaaffa1d98952",
+    "recovery": "완료이벤트 미수신, 최상위최근10개10초제한 조회 후 즉시 복사"
+  },
+  {
+    "panel": "03",
+    "taskId": "b57d35c4-b7a7-46e3-ada7-89b376289d56",
+    "outputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-31-panel-03---a765f10b-cbd4-44ce-8dae-6dcc7ad3b719.webp",
+    "destination": "panels-story/panel-03.webp",
+    "sha256": "79e58b1d6a2ec19d766d4df531cd1e6d385fd9c3aedb0c35cd94030084e1723e",
+    "recovery": "완료이벤트 미수신, 최상위최근10개10초제한 조회 후 즉시 복사"
+  },
+  {
+    "panel": "04",
+    "taskId": "a79469d6-70cb-4a0e-b79c-566e26d6a1b0",
+    "outputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-31-panel-04---99e054d2-1f57-461b-84ef-28f0e862db31.webp",
+    "destination": "panels-story/panel-04.webp",
+    "sha256": "6fea088c1f5055d857116b1bcf453d8ddc17eb28d41ef3e0ff2b590c944b7eb7",
+    "recovery": "완료이벤트 미수신, 최상위최근10개10초제한 조회 후 즉시 복사"
+  },
+  {
+    "panel": "05",
+    "taskId": "f57012c1-82bf-4cb9-a619-8920fe9a1f48",
+    "outputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-31-panel-05---4f3e33e3-f297-4e8e-b495-3cd7e8a0f55f.webp",
+    "destination": "panels-story/panel-05.webp",
+    "sha256": "1a70354d1ebe5bf595684e45034d65bbe79ecad4fbdb2bacbd56460374d959d2",
+    "recovery": "완료이벤트 미수신, 최상위최근10개10초제한 조회 후 즉시 복사"
+  },
+  {
+    "panel": "06",
+    "taskId": "fa0b5cc8-a863-423f-a29e-5543368ea86f",
+    "outputPath": "/data/data/com.termux/files/home/.openclaw/media/tool-image-generation/paper-2026-12-31-panel-06---65103884-ea22-4266-a55d-19079c73b6ce.webp",
+    "destination": "panels-story/panel-06.webp",
+    "sha256": "0b13e1c18aad4f520d98467299ed0acb73e18aa2348017b4ba225de3f89f24f8",
+    "recovery": "완료이벤트 미수신, 최상위최근10개10초제한 조회 후 즉시 복사"
+  }
+]

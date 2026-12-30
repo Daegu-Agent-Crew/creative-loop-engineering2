@@ -1,0 +1,12 @@
+{
+  "sourceRepository": "psc25/PathFeatControl",
+  "commit": "5a832d80ee1a2c3ad4f63abbd633b7e238a85c3c",
+  "path": "pr_imp.py",
+  "sha256": "a46f85e02c4d9e3ddf33cd42d4552df222a0158dbaa4e274aa4a822694fafc84",
+  "pinnedMatchesInitiallyRead": true,
+  "pdfRidge": 1e-06,
+  "codeRidge": 0.001,
+  "trainingTimerLines": "410,441–467",
+  "fullExperimentRun": false,
+  "timeDifferenceCause": "미해결"
+}

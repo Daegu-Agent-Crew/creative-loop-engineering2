@@ -1,0 +1,28 @@
+{
+  "sourceDate": "2026-12-30",
+  "sourceRepository": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceCommit": "4c8fdaeeaec14448e3ad4ff5860e628d5dea978a",
+  "rosterPath": "context/forecasts/characters-2026-12-30.md",
+  "sheetPath": "assets/future-characters-2026-12-30.png",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "0690925d103b50f631c1e3701c0eb0bb2e77419fe658d984c53d1b6792bb5d43",
+  "rosterSha256": "6332a387dc8529841a82bfc99089d3fa7600e03048d32548f1b9caeb7b465236",
+  "selectionReason": "12-31 자료 없음. 이전 최신12-30 문서와 PNG 모두 확인. 디루·먼별 모두 최근7일 출연0회. 보지 못한 것을 정확히 기억하는 관찰자 먼별이 모의실험의 발견과 아직 모르는 것을 구분하는 주제에 더 적합.",
+  "characters": [
+    {
+      "id": "meonbyeol",
+      "name": "먼별",
+      "role": "모의 주식 매도 계획을 검토하는 금융 동아리 관찰자",
+      "lockedTraits": [
+        "짙은 남색 낮고 너른 사다리꼴 개구리 몸",
+        "멀리 떨어진 돌출눈과 가로 동공",
+        "넓은 흰 반달 목주머니",
+        "짧은 앞다리 둘과 접힌 뒷다리 둘",
+        "길고 가는 입선, 옷과 장신구 없음",
+        "무광 카세인·연필 그림책 질감"
+      ]
+    }
+  ],
+  "visualComparison": "실제 참조 PNG와 생성 여섯 컷을 직접 시각 대조. 남색 낮고 넓은 개구리 몸·멀리 떨어진 돌출눈/가로동공·흰 반달 목주머니·짧은 앞다리/접힌 뒷다리·긴 입선·무의상·무광 연필질감 일관성 확인. 다른 캐릭터0, 원화 글자·숫자·말풍선0. 얼굴 보호상자는 각 원화 실제 얼굴 위치에 맞춰 기록.",
+  "localRoster": "character-roster.md"
+}

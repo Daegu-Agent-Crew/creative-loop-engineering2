@@ -1,0 +1,12 @@
+{
+  "deckValidator": "PASS slides=12",
+  "comicValidator": "PASS panels=6 images=6 bubbles=6 jargon=0",
+  "layoutValidator": "PASS 360/390/768/1440",
+  "browserRenders": 8,
+  "overflow": 0,
+  "clipped": 0,
+  "faceHitsIncludingTails": 0,
+  "browserErrors": 0,
+  "gitDiffCheck": "PASS",
+  "readerComprehensionTest": false
+}
