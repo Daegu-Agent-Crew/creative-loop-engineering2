@@ -1,0 +1,9 @@
+{
+  "audience": "middle-school",
+  "panels": 6,
+  "maxDialogueLength": 19,
+  "maxCaptionLength": 81,
+  "sceneJargonCount": 0,
+  "readerComprehensionTest": false,
+  "editorialReview": "연구 질문·모의자료·방법·발견·한계 본문에서 직접 설명 확인"
+}

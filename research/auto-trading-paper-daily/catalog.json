@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-31",
+    "paperId": "arxiv:2612.47177",
+    "title": "Stochastic control without dynamic programming: direct optimization over combinations of path features",
+    "titleKo": "빨리 계산하면 충분히 잘 팔까?",
+    "published": "2026-12-29",
+    "authors": "Anastasis Kratsios, Chong Liu, Giulia Livieri, Philipp Schmocker",
+    "url": "2026-12-31/",
+    "comic": "2026-12-31/comic.html",
+    "source": "https://arxiv.org/abs/2612.47177"
+  },
+  {
     "date": "2026-12-30",
     "paperId": "arxiv:2612.44333",
     "title": "QuantitativeFinance-Bench: Benchmarking AI Agents on Real-World Quantitative Finance Tasks",

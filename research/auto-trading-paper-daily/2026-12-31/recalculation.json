@@ -1,0 +1,18 @@
+{
+  "source": "§6.2.3 p28 · Figure 2(a) p29",
+  "inputApproximate": true,
+  "trainingPaths": 5000,
+  "testPaths": 5000,
+  "referencePaths": 15000,
+  "features": 43,
+  "iterations": 100,
+  "textSeconds": {
+    "static": 6,
+    "deterministic": 10,
+    "stochastic": 330
+  },
+  "textOnlyStochasticToDeterministic": 33.0,
+  "figureStochasticApproxSeconds": 50,
+  "speedupStatus": "본문과 그림 불일치로 확정 불가",
+  "replication": "미실행; 원문 수치의 산술·시각 대조만 수행"
+}
