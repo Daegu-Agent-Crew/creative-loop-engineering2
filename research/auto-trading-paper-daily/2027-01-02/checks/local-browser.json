@@ -1,0 +1,402 @@
+{
+  "mode": "local",
+  "results": [
+    {
+      "file": "index.html",
+      "width": 360,
+      "height": 844,
+      "url": "http://127.0.0.1:41561/research/auto-trading-paper-daily/2027-01-02/index.html",
+      "title": "전체 점수가 좋아도 마지막 순간은 다를 수 있다 | 오늘의 논문",
+      "slides": 11,
+      "panels": 0,
+      "bubbles": 0,
+      "images": 0,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": null,
+      "slideBoxes": [
+        {
+          "x": 0,
+          "y": 58,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 844,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 1630,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 2416,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 3202,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 3988,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 4774,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 5560,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 6346,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 7132,
+          "width": 360,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 7918,
+          "width": 360,
+          "height": 786
+        }
+      ]
+    },
+    {
+      "file": "index.html",
+      "width": 390,
+      "height": 844,
+      "url": "http://127.0.0.1:41561/research/auto-trading-paper-daily/2027-01-02/index.html",
+      "title": "전체 점수가 좋아도 마지막 순간은 다를 수 있다 | 오늘의 논문",
+      "slides": 11,
+      "panels": 0,
+      "bubbles": 0,
+      "images": 0,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": null,
+      "slideBoxes": [
+        {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 844,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 1630,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 2416,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 3202,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 3988,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 4774,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 5560,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 6346,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 7132,
+          "width": 390,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 7918,
+          "width": 390,
+          "height": 786
+        }
+      ]
+    },
+    {
+      "file": "index.html",
+      "width": 768,
+      "height": 844,
+      "url": "http://127.0.0.1:41561/research/auto-trading-paper-daily/2027-01-02/index.html",
+      "title": "전체 점수가 좋아도 마지막 순간은 다를 수 있다 | 오늘의 논문",
+      "slides": 11,
+      "panels": 0,
+      "bubbles": 0,
+      "images": 0,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": null,
+      "slideBoxes": [
+        {
+          "x": 0,
+          "y": 58,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 844,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 1630,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 2416,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 3202,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 3988,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 4774,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 5560,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 6346,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 7132,
+          "width": 768,
+          "height": 786
+        },
+        {
+          "x": 0,
+          "y": 7918,
+          "width": 768,
+          "height": 786
+        }
+      ]
+    },
+    {
+      "file": "index.html",
+      "width": 1440,
+      "height": 900,
+      "url": "http://127.0.0.1:41561/research/auto-trading-paper-daily/2027-01-02/index.html",
+      "title": "전체 점수가 좋아도 마지막 순간은 다를 수 있다 | 오늘의 논문",
+      "slides": 11,
+      "panels": 0,
+      "bubbles": 0,
+      "images": 0,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": null,
+      "slideBoxes": [
+        {
+          "x": 170,
+          "y": 58,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 900,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 1742,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 2584,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 3426,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 4268,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 5110,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 5952,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 6794,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 7636,
+          "width": 1100,
+          "height": 842
+        },
+        {
+          "x": 170,
+          "y": 8478,
+          "width": 1100,
+          "height": 842
+        }
+      ]
+    },
+    {
+      "file": "comic.html",
+      "width": 360,
+      "height": 844,
+      "url": "http://127.0.0.1:41561/research/auto-trading-paper-daily/2027-01-02/comic.html",
+      "title": "마지막 토큰까지 확인할래 | 수메의 6컷 논문 만화",
+      "slides": 0,
+      "panels": 6,
+      "bubbles": 6,
+      "images": 6,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": 16,
+      "slideBoxes": []
+    },
+    {
+      "file": "comic.html",
+      "width": 390,
+      "height": 844,
+      "url": "http://127.0.0.1:41561/research/auto-trading-paper-daily/2027-01-02/comic.html",
+      "title": "마지막 토큰까지 확인할래 | 수메의 6컷 논문 만화",
+      "slides": 0,
+      "panels": 6,
+      "bubbles": 6,
+      "images": 6,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": 16,
+      "slideBoxes": []
+    },
+    {
+      "file": "comic.html",
+      "width": 768,
+      "height": 844,
+      "url": "http://127.0.0.1:41561/research/auto-trading-paper-daily/2027-01-02/comic.html",
+      "title": "마지막 토큰까지 확인할래 | 수메의 6컷 논문 만화",
+      "slides": 0,
+      "panels": 6,
+      "bubbles": 6,
+      "images": 6,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": 16,
+      "slideBoxes": []
+    },
+    {
+      "file": "comic.html",
+      "width": 1440,
+      "height": 900,
+      "url": "http://127.0.0.1:41561/research/auto-trading-paper-daily/2027-01-02/comic.html",
+      "title": "마지막 토큰까지 확인할래 | 수메의 6컷 논문 만화",
+      "slides": 0,
+      "panels": 6,
+      "bubbles": 6,
+      "images": 6,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": 22,
+      "slideBoxes": []
+    }
+  ],
+  "consoleAndPageErrors": []
+}

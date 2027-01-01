@@ -1,0 +1,48 @@
+{
+  "sourceDate": "2026-12-31",
+  "selectionReason": "당일 2027-01-02 자료 없음. 오늘 이전 최신 문서·시트가 함께 있는 12월 31일 명단 사용. 최근 7일 유효 기록 5편에서 자락·수메 모두 0회. 급히 신호를 보내다가 멈춰 확인하는 수메의 성격이 주문 실행·마감 검사의 역할에 더 적합하다.",
+  "sourceRepository": "Daegu-Agent-Crew/ai-agent-news",
+  "sourceCommit": "702d49e5a8faff76a837e31d217d41feb62e74bf",
+  "rosterPath": "context/forecasts/characters-2026-12-31.md",
+  "sheetPath": "assets/future-characters-2026-12-31.png",
+  "rosterLocal": "character-roster.md",
+  "rosterSha256": "ecd9d6a1bb9af7c4336ec8789b6b0a99086c50f1ba4504797d71d6abd15190ca",
+  "referenceImage": "cast-reference.png",
+  "referenceSha256": "15a225c12b80d0a9bb2782f15f2374dfca45e58608952c80380f314439410f4f",
+  "recentSevenDays": {
+    "2026-12-26": "산출물 없음",
+    "2026-12-27": "여미",
+    "2026-12-28": "두레새",
+    "2026-12-29": "비늘잠",
+    "2026-12-30": "다박",
+    "2026-12-31": "먼별",
+    "2027-01-01": "산출물 없음"
+  },
+  "characters": [
+    {
+      "id": "sume",
+      "name": "수메",
+      "role": "주식 매도 모형을 비교하는 금융 동아리 연습자",
+      "lockedTraits": [
+        "낮고 넓은 메기 얼굴과 초승달 입",
+        "입 양 끝의 긴 흰 수염 한 쌍",
+        "입 위 작고 떨어진 검은 눈",
+        "진주 회색 몸과 은빛 배, 머리:몸통 1:2",
+        "짝 가슴지느러미와 짧은 배지느러미, 깊고 가늘어지는 단일 꼬리",
+        "옷·장신구·사람 손발 없음, 무광 크레용·카세인 질감"
+      ]
+    }
+  ],
+  "visualCheck": {
+    "status": "직접 시각 대조 완료",
+    "panels": 6,
+    "matched": [
+      "진주 회색·은빛 배",
+      "작고 떨어진 검은 눈",
+      "초승달 입과 긴 흰 수염 한 쌍",
+      "낮은 메기 몸·단일 꼬리·짝 지느러미",
+      "무문자·단일 인물"
+    ],
+    "method": "참조 시트와 6컷 원화 모음을 직접 열람. 390·1440px HTML 상세 화면도 대조. 실제 독자 이해도 검증 아님"
+  }
+}
