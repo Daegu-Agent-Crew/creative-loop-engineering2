@@ -1,5 +1,12 @@
 # STATUS — AI 게임 제작 11단계 튜토리얼
 
+## 2027-01-01 독립 저장소 이전
+- 제품 코드·재료·테스트 정본: https://github.com/Daegu-Agent-Crew/ai-game-workshop
+- 이전 범위·원본 커밋·검증 이력: https://github.com/Daegu-Agent-Crew/ai-game-workshop/blob/main/MIGRATION.md
+- CLE2 이슈는 요구사항·우선순위·단계 승인 추적용으로 유지한다.
+- 기존 CLE2 PR은 이전 전 검토 기록으로 보존하며 제품 배포를 위해 병합하지 않는다. 후속 코드 변경은 새 저장소에서 진행한다.
+- 선택 UI·완성 아트/효과음·학습자 완주는 아직 미완료. 이번 변경은 저장소 이전이며 웹앱 공개 배포는 포함하지 않는다.
+
 ## 현재 상태
 🚧 Phase 1 코드 초안 작성·L1/L2/L3 검사 통과. 사람 플레이·Pages 공개 전 (2026-12-15)
 
