@@ -1,5 +1,16 @@
 [
   {
+    "date": "2027-01-02",
+    "paperId": "arxiv:2612.50826",
+    "title": "Optimal Execution Games with Power-Law Transient Impact",
+    "titleKo": "전체 점수가 좋아도 마지막 순간은 다를 수 있다",
+    "published": "2026-12-31",
+    "authors": "Steven Campbell, Marcel Nutz, Alessandro Prosperi",
+    "url": "2027-01-02/",
+    "comic": "2027-01-02/comic.html",
+    "source": "https://arxiv.org/abs/2612.50826"
+  },
+  {
     "date": "2026-12-31",
     "paperId": "arxiv:2612.47177",
     "title": "Stochastic control without dynamic programming: direct optimization over combinations of path features",

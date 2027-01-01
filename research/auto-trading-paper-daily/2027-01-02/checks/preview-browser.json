@@ -1,0 +1,70 @@
+{
+  "mode": "preview",
+  "results": [
+    {
+      "file": "preview-before.html",
+      "width": 390,
+      "height": 844,
+      "url": "http://127.0.0.1:42511/research/auto-trading-paper-daily/2027-01-02/preview-before.html",
+      "title": "작화 전 콘티 미리보기",
+      "slides": 0,
+      "panels": 0,
+      "bubbles": 0,
+      "images": 0,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": null,
+      "slideBoxes": []
+    },
+    {
+      "file": "preview-before.html",
+      "width": 1440,
+      "height": 900,
+      "url": "http://127.0.0.1:42511/research/auto-trading-paper-daily/2027-01-02/preview-before.html",
+      "title": "작화 전 콘티 미리보기",
+      "slides": 0,
+      "panels": 0,
+      "bubbles": 0,
+      "images": 0,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": null,
+      "slideBoxes": []
+    },
+    {
+      "file": "preview.html",
+      "width": 390,
+      "height": 844,
+      "url": "http://127.0.0.1:42511/research/auto-trading-paper-daily/2027-01-02/preview.html",
+      "title": "작화 전 콘티 미리보기",
+      "slides": 0,
+      "panels": 0,
+      "bubbles": 0,
+      "images": 0,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": null,
+      "slideBoxes": []
+    },
+    {
+      "file": "preview.html",
+      "width": 1440,
+      "height": 900,
+      "url": "http://127.0.0.1:42511/research/auto-trading-paper-daily/2027-01-02/preview.html",
+      "title": "작화 전 콘티 미리보기",
+      "slides": 0,
+      "panels": 0,
+      "bubbles": 0,
+      "images": 0,
+      "imagesReady": true,
+      "overflow": 0,
+      "clipped": [],
+      "minFont": null,
+      "slideBoxes": []
+    }
+  ],
+  "consoleAndPageErrors": []
+}

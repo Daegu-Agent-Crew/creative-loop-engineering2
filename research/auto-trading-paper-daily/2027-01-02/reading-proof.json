@@ -1,0 +1,248 @@
+{
+  "source": "https://arxiv.org/pdf/2612.50826v1",
+  "paperId": "arxiv:2612.50826",
+  "downloadBytes": 1173672,
+  "pdfSha256": "738f6717c5d3babdce9bfbd657770f0b00565d31e8dcc5bcd74cad3d3a4d42dc",
+  "textSha256": "8f4a0bdc4a3b7224793415d75658d0eb33c1ba5d77855abbd5a1457e330c3f5a",
+  "pdfinfoPages": 39,
+  "readPages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "method": "pdfinfo + pdftotext -layout; 쪽 순서대로 본문·부록 A~J·참고문헌을 읽음. 첫 출력의 잘린 4~6쪽은 별도 재열람.",
+  "pageEvidence": [
+    {
+      "page": 1,
+      "chars": 6806,
+      "sha256": "77b6df7c4b4f5c850a23a544577bf2e7fd96895c19e1829c79c6b5296c6dafe3"
+    },
+    {
+      "page": 2,
+      "chars": 5399,
+      "sha256": "27d34f729ab010034149f29bbc764777368d4ce0261f5ddaaf110652b67961c1"
+    },
+    {
+      "page": 3,
+      "chars": 4865,
+      "sha256": "f1a0fd93665c498411899139ddcbcc1432094c867ea9a022ddf8e025f022767a"
+    },
+    {
+      "page": 4,
+      "chars": 4214,
+      "sha256": "2abb03de46ddcc62246f44eccf2d8e6f640c29c486fc8c2f2113cde21f51ca59"
+    },
+    {
+      "page": 5,
+      "chars": 4553,
+      "sha256": "93e1750fa93e44e38d7b26caecd382ddc55c74375d2e82d98820e57a9fce680e"
+    },
+    {
+      "page": 6,
+      "chars": 3984,
+      "sha256": "74a0343b4367006723fbedd4722ac85da82dbdd32e5508141ebc102b5fa88b7c"
+    },
+    {
+      "page": 7,
+      "chars": 4390,
+      "sha256": "4dba3c35a9edb25a5456eb9559e0272bb6522d2f4aac2785c4adfee6c6d11ffd"
+    },
+    {
+      "page": 8,
+      "chars": 4867,
+      "sha256": "267a7c57a88a3ceabf9f9d895b26121210b9acc7f7bd881974bcfa6afce72275"
+    },
+    {
+      "page": 9,
+      "chars": 4663,
+      "sha256": "0d72b6aafa6b8d38ef683a961d91f09a2d37ce7634733e4b1f29a50c134666b3"
+    },
+    {
+      "page": 10,
+      "chars": 4842,
+      "sha256": "c0f58c69d8d1dd9ad2b534894a12fa97a342bdd321db331ab944d2d56d5b2078"
+    },
+    {
+      "page": 11,
+      "chars": 3869,
+      "sha256": "b2f63dd2c4dee72bd9aaf0790889f538566b6534771087ac2dc72a5179e59c23"
+    },
+    {
+      "page": 12,
+      "chars": 4180,
+      "sha256": "cbc5332816083b344180765ea2fbf4474df6dd2410d5d01dd9a814e5bf2ab843"
+    },
+    {
+      "page": 13,
+      "chars": 4448,
+      "sha256": "9fc70c027161309fe23478948ed44efec7b75208fc35fb784189fdc86bfaac45"
+    },
+    {
+      "page": 14,
+      "chars": 3830,
+      "sha256": "2b5b1cbb1a3fb993be518eaf34a293452d46caf382e30fb40d61f50550f59494"
+    },
+    {
+      "page": 15,
+      "chars": 3932,
+      "sha256": "6864524e40acb971af4ef783334e05c403aa437ec3ef1a20ce3c1d4978f2d36c"
+    },
+    {
+      "page": 16,
+      "chars": 4280,
+      "sha256": "0af5f9e234d6fbd31c3b00a98e0a7dbac9569b01027f3274030744f47dc6cb95"
+    },
+    {
+      "page": 17,
+      "chars": 4836,
+      "sha256": "037b06e46677c5fdffe67a1dc8d7b7e083775956855dc370c619aea73f6813d5"
+    },
+    {
+      "page": 18,
+      "chars": 5718,
+      "sha256": "35e2f719333c61729c79e510819e09046491a60ca1e97f51c4083d457e1c4aef"
+    },
+    {
+      "page": 19,
+      "chars": 4174,
+      "sha256": "3a0b671e232f1fbc73d26b1361400d59718ff4d743cc401ed601702f7e465c9c"
+    },
+    {
+      "page": 20,
+      "chars": 4712,
+      "sha256": "1caa1f8e17e7e8d55dd76d1635b99b26f21c2a32f1ef244d412ae55983532e58"
+    },
+    {
+      "page": 21,
+      "chars": 4446,
+      "sha256": "16110e37fd690c9f655ebb05e8427dc3336476cefe178a7ab6b8bded3a2616d0"
+    },
+    {
+      "page": 22,
+      "chars": 3954,
+      "sha256": "4133e9fa2f7c5ebc88df55a35454cf2cbc8d353830a24512a82a289351077fe0"
+    },
+    {
+      "page": 23,
+      "chars": 5201,
+      "sha256": "7947c18aeb3352b4f6f0c9b3775113d90a60dcd52e857115f21c55a2f9507a27"
+    },
+    {
+      "page": 24,
+      "chars": 4451,
+      "sha256": "1629a4471b5c91edb5d1cc01f4096e08da50fb1e46eb6a169e644249fa2afe91"
+    },
+    {
+      "page": 25,
+      "chars": 5048,
+      "sha256": "68ec086f9b66e412673222d440236e4b114d2de53cd3b0857e3b3c541b34721c"
+    },
+    {
+      "page": 26,
+      "chars": 4447,
+      "sha256": "3b198628d6327ef46286409199d21c0184e1995b37488cb4a7c6c713ab5a8abd"
+    },
+    {
+      "page": 27,
+      "chars": 4899,
+      "sha256": "cf4589e9b7cf1dea5d8e14e3b1b804db97131162ac23febbe987bfe428f515f5"
+    },
+    {
+      "page": 28,
+      "chars": 4048,
+      "sha256": "48068c6db07da60b9f6bf45055c40681d8af32f92d79d306182ef5398cfc20a3"
+    },
+    {
+      "page": 29,
+      "chars": 4013,
+      "sha256": "f385cfae87518ac078a4760bd4570815866b95182a899f6e45781f804cf002fe"
+    },
+    {
+      "page": 30,
+      "chars": 4203,
+      "sha256": "6abd2ac1be73ce0d17f7e67d42a3fd2d982d8acbf698439486d6be68771f6cd6"
+    },
+    {
+      "page": 31,
+      "chars": 6187,
+      "sha256": "55a0f4e7773a52235edb7d2199984b791c0fabb89f3053548fbc79817304f536"
+    },
+    {
+      "page": 32,
+      "chars": 4506,
+      "sha256": "53cb20e104b450b2959aefc989a8ddd2b7dc560b9d2c9b2402a58c84864d5f12"
+    },
+    {
+      "page": 33,
+      "chars": 5195,
+      "sha256": "b21e85e3b70d4a2e71f8d910b4dfca66496009ade00d8ad3c2e3b563e816faad"
+    },
+    {
+      "page": 34,
+      "chars": 4575,
+      "sha256": "ab2e6e5d3ba2a995469ce83655de4454a037233de54f286b1c474770aa93045f"
+    },
+    {
+      "page": 35,
+      "chars": 4596,
+      "sha256": "4e6e61ce55a69610fb8a2975188a01477e044ca7bc7c29568f7ba333cb4ab265"
+    },
+    {
+      "page": 36,
+      "chars": 4319,
+      "sha256": "4bb3d1d3a8667c839f3e6478ea0bd41ea6f399b9219bf875a87e5f7b5ed1f150"
+    },
+    {
+      "page": 37,
+      "chars": 4645,
+      "sha256": "6be6dfeb192971ea73cefa20e1795c8617939e6e291b79b382c78274a4223dc1"
+    },
+    {
+      "page": 38,
+      "chars": 4979,
+      "sha256": "3660d568aa666326c043535ec2c1cc9f5e3a530923b48b8b1635687e0fe9b594"
+    },
+    {
+      "page": 39,
+      "chars": 2707,
+      "sha256": "7ac161a2028f363cef2628a7a9e38eeca81b56906d6e548d1d9a6c2df32163c0"
+    }
+  ],
+  "sourcePDFRedistributed": false
+}

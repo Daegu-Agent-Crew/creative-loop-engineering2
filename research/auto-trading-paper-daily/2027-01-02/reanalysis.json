@@ -1,0 +1,54 @@
+{
+  "source": "원문 11쪽 Remark 5.3",
+  "method": "반올림된 표의 비율·차이 재계산, 수치 모형 재실행 아님",
+  "rows": [
+    {
+      "cells": 2048,
+      "C_error": 3.86e-06,
+      "D_error": 1.37e-05,
+      "D_div_C": 3.549222797927461,
+      "D_minus_C": 9.839999999999999e-06
+    },
+    {
+      "cells": 4096,
+      "C_error": 3.162e-06,
+      "D_error": 1.263e-05,
+      "D_div_C": 3.9943074003795065,
+      "D_minus_C": 9.468e-06
+    },
+    {
+      "cells": 8192,
+      "C_error": 2.861e-06,
+      "D_error": 1.215e-05,
+      "D_div_C": 4.246766864732612,
+      "D_minus_C": 9.289e-06
+    },
+    {
+      "cells": 16384,
+      "C_error": 2.736e-06,
+      "D_error": 1.195e-05,
+      "D_div_C": 4.367690058479532,
+      "D_minus_C": 9.214e-06
+    },
+    {
+      "cells": 32768,
+      "C_error": 2.688e-06,
+      "D_error": 1.187e-05,
+      "D_div_C": 4.4159226190476195,
+      "D_minus_C": 9.182e-06
+    },
+    {
+      "cells": 65536,
+      "C_error": 2.668e-06,
+      "D_error": 1.184e-05,
+      "D_div_C": 4.437781109445277,
+      "D_minus_C": 9.172e-06
+    }
+  ],
+  "all_six_D_larger": true,
+  "last_refinement_C_percent": -0.7440476190476164,
+  "last_refinement_D_percent": -0.2527379949452402,
+  "alpha_threshold_N10": 0.4681157195707401,
+  "effective_mean_coefficient": 0.55,
+  "effective_deviation_coefficient": 0.05
+}
