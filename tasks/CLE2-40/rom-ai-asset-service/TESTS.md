@@ -21,11 +21,13 @@
 ## 현재 결과
 초기 등록 당시에는 기획 문서만 확인했다. 현재 확인된 기능별 검증은 아래 최신 증거를 기준으로 한다.
 
-## 최신 구현 검증 증거 — 2027-01-02
-- 기준 소스: 28f8ec36b41d38f9f2f4630f19e63f6e7613d9f7 (구현 저장소 main).
-- CI: https://github.com/Daegu-Agent-Crew/rom-asset-studio/actions/runs/53232959524
-- 로그 직접 확인: Node tests 5 / pass 5 / fail 0, L2 PASS.
-- 검사 코드 대조: 모바일 뷰포트 D-pad 포인터 슬라이드/대각선, 보기 전환, 스킨/무드/카메라/색조, JSON 설정 팩 입출력, 외부 요청·localStorage 없음.
-- `src/assets-pack.mjs` 확인: rom-asset-pack.v1은 설정 직렬화이며 GLB/AI 생성 파일 번들이 아님.
-- 이번 동기화는 기존 CI 증거 확인이며 테스트를 새로 실행한 것은 아니다. 스크린샷은 구현 PR의 검토 기록을 참조한다.
-- 부분 통과: ROM/입력/UI/설정 팩 검증. 위 전체 제품 체크리스트의 생성·GLB·저장·실기기 항목은 여전히 미실행 또는 미완료다.
+## 최신 구현 검증 증거 — 2027-01-02 오후
+- 기준: 구현 main df1af35875355c71a05a568993371b1fd46344c6.
+- CI: https://github.com/Daegu-Agent-Crew/rom-asset-studio/actions/runs/53253562698
+- 직접 확인한 로그: tests 36 / pass 36 / fail 0, L2 PASS.
+- 코드/검사 대조: PNG/GLB 적용·복원, IndexedDB 설정/스프라이트 저장·새로고침·초기화, 어댑터 JSON 및 OAM, 오프라인 도트 생성, BYOK URL/응답/키 비저장 검사.
+- 실제 AI 키를 사용한 모델 호출, 제공자별 CORS/비용/품질, 상용 ROM 호환은 검증되지 않았다. 외부 요청 0은 오프라인 검사에 한정한다.
+- Pages 배포 CI: https://github.com/Daegu-Agent-Crew/rom-asset-studio/actions/runs/53253562771
+- 배포 URL: https://daegu-agent-crew.github.io/rom-asset-studio/ — HTTP 200 직접 확인. 배포 환경 전체 L2는 이번에 재실행하지 않았다.
+- 이번 동기화는 기존 CI/코드와 HTTP 상태 확인이다. 테스트 재실행 및 새로운 L3 스크린샷 직접 검토는 하지 않았으며 구현 PR의 기존 화면 검토 기록과 구분한다.
+- 전체 제품 체크리스트는 부분 구현으로 유지한다. GLB 로드≠자동 관절 리깅, 작업대 저장≠게임 세이브, 설정 팩≠생성 파일 통합 팩, Pages≠PWA.
