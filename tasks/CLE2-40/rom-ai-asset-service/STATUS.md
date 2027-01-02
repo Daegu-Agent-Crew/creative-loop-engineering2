@@ -1,10 +1,10 @@
 # STATUS — ROM 기반 AI 에셋 웹서비스
 
 ## 현재 상태
-⏸️ 개발 대기 — 요구사항 등록
+🔄 초기 실행 스파이크 진행
 - 개발 Phase: 0/3 완료.
 - 2027-01-02 첨부 URL 재조회 후 다운로드 및 본문 확인 완료.
-- GOAL/PLAN/STATUS/TESTS와 첨부 원문 등록. 구현·배포·AI 호출 미실행.
+- GOAL/PLAN/STATUS/TESTS와 첨부 원문 등록. 구현은 별도 공개 저장소에서 시작. 배포·AI 호출 미실행.
 
 ## 다음 작업
 - 첫 homebrew ROM과 에뮬레이터 코어의 라이선스/상태 노출 인터페이스 확인.
@@ -18,3 +18,7 @@
 
 ## 변경 이력
 - 2027-01-02 대구루: 사용자 요청과 첨부 기반 신규 과제 초기 등록.
+
+## 구현 정본
+- https://github.com/Daegu-Agent-Crew/rom-asset-studio
+- 초기 ROM/WASM 실행 및 2D/3D 브릿지 프로토타입. 전체 Phase 1은 아직 미완료.
